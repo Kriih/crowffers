@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowffers — Plan de Implementación (Valparaíso, Chile)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --text: #132033;
+      --muted: #52637a;
+      --border: #dce4ef;
+      --primary: #0f62fe;
+      --primary-soft: #e8f0ff;
+      --accent: #ff6b35;
+      --accent-soft: #fff0ea;
+      --success: #0e8a5f;
+      --success-soft: #e6f7f0;
+      --warning: #b86b00;
+      --warning-soft: #fff5e0;
+      --danger: #c73642;
+      --danger-soft: #fdecee;
+      --shadow: 0 8px 24px rgba(19, 32, 51, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1420;
+      --surface: #141e2e;
+      --surface-alt: #1b283d;
+      --text: #eef3fa;
+      --muted: #9eb0c8;
+      --border: #263650;
+      --primary: #4d90ff;
+      --primary-soft: rgba(77, 144, 255, 0.16);
+      --accent: #ff8559;
+      --accent-soft: rgba(255, 133, 89, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 18px 2px 6px;
+      margin-top: 10px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(15, 98, 254, 0.25);
+    }
+
+    .section {
+      display: none;
+      margin-top: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card, .stack > * + * {
+      margin-top: 16px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    li:last-child { margin-bottom: 0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 14px;
+    }
+
+    .callout.accent {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Pills & Badges */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-active { background: var(--success-soft); color: var(--success); }
+    .b-soon { background: var(--warning-soft); color: var(--warning); }
+    .b-expired, .b-soldout { background: var(--danger-soft); color: var(--danger); }
+    .b-tne { background: var(--primary-soft); color: var(--primary); }
+    .b-offer { background: var(--accent-soft); color: var(--accent); }
+
+    /* Filters & Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      min-width: 150px;
+    }
+
+    .filter-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 720px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Code / JSON */
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .tree {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .diagram-box {
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    .status-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .status-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    @media print {
+      .actions, .tabs, .filter-bar { display: none !important; }
+      .section { display: block !important; page-break-inside: avoid; margin-top: 20px; }
+      body { background: #fff; color: #000; }
+      .card, .hero { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">Plan de Implementación · MVP v1.1</span>
+          <h1>Crowffers — Valparaíso, Chile</h1>
+          <p class="subtitle">
+            Catálogo y directorio web autocontenido (HTML, CSS, JS y JSON) de cupones y ofertas de verano para universitarios en Valparaíso y Gran Valparaíso, con QR y código de barras offline, vista Cliente + Admin sin PIN y sincronización a Google Drive.
+          </p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="themeToggle" type="button">🌙 Modo oscuro</button>
+          <button class="btn btn-primary" onclick="window.print()" type="button">🖨️ Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Ciudad y Moneda</div>
+          <div class="kpi-value">Valpo · CLP $</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Modo Admin</div>
+          <div class="kpi-value">Directo (Sin PIN)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Persistencia</div>
+          <div class="kpi-value">localStorage + JSON</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Códigos Offline</div>
+          <div class="kpi-value">QR + Code 128</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Catálogo Semilla</div>
+          <div class="kpi-value">12 Cupones</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones del plan">
+      <button class="tab-btn active" data-tab="resumen" role="tab" aria-selected="true">1. Alcance y Vistas</button>
+      <button class="tab-btn" data-tab="dominio" role="tab" aria-selected="false">2. Dominio Valparaíso</button>
+      <button class="tab-btn" data-tab="catalogo" role="tab" aria-selected="false">3. Muestra (12 Cupones)</button>
+      <button class="tab-btn" data-tab="arquitectura" role="tab" aria-selected="false">4. Arquitectura y JSON</button>
+      <button class="tab-btn" data-tab="archivos" role="tab" aria-selected="false">5. Archivos y Pruebas</button>
+    </nav>
+
+    <!-- TAB 1: RESUMEN -->
+    <section class="section active stack" id="tab-resumen">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Vista Cliente / Catálogo</h2>
+          <ul>
+            <li>Explorar ofertas de tiendas y picadas de Valparaíso y Viña del Mar.</li>
+            <li>Buscador en tiempo real + filtros por <strong>categoría</strong>, <strong>sector/barrio</strong>, <strong>tienda</strong>, <strong>tipo de oferta</strong>, <strong>solo TNE</strong>, <strong>guardados</strong> y <strong>estado</strong>.</li>
+            <li>Alertas visuales claras de cupones próximos a vencer (<code>&le; 7 días</code>).</li>
+            <li>Botón de <strong>Guardar (Favoritos)</strong> en <code>localStorage</code> para armar tu ruta de salida.</li>
+            <li>Modal de canje con dirección, horario, compra mínima, enlaces a <strong>Google Maps</strong> e <strong>Instagram/WhatsApp</strong>, botón copiar código, <strong>QR</strong> y <strong>código de barras Code 128</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Vista Administrador (Sin PIN)</h2>
+          <ul>
+            <li>Cambio instantáneo mediante pestaña superior entre <strong>Explorar (Cliente)</strong> y <strong>Administrar</strong>.</li>
+            <li>CRUD completo: crear, editar, activar/desactivar y eliminar cupones con vista previa en vivo.</li>
+            <li><strong>Validador de canjes:</strong> ingresar código, verificar vigencia/cupos y descontar disponibilidad al confirmar canje.</li>
+            <li>Métricas rápidas del catálogo (total, activos, por vencer, canjes acumulados).</li>
+            <li><strong>Importar / Exportar <code>cupones.json</code></strong> y botón para restaurar datos de muestra.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="callout">
+          <strong>Compatibilidad total desde disco (file://) y Google Drive</strong>
+          Al abrir un <code>index.html</code> con doble clic, los navegadores bloquean <code>fetch("data/cupones.json")</code> por CORS. Por eso incluiremos: (1) <code>data/cupones.json</code> editable e importable, (2) <code>js/seed-data.js</code> embebido como arranque automático y (3) <code>crowffers-standalone.html</code> en un solo archivo listo para abrir con un clic.
+        </div>
+        <div class="callout accent">
+          <strong>100% Offline y Estilo Base Re-tematizable</strong>
+          Tanto el generador de <strong>QR (SVG)</strong> como el de <strong>Code 128 (SVG)</strong> funcionan en JavaScript puro sin internet ni CDNs. El estilo inicial usará variables CSS ordenadas (<code>:root</code>) para que puedas cambiar toda la identidad visual de Crowffers cuando la definas.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DOMINIO VALPARAÍSO -->
+    <section class="section stack" id="tab-dominio">
+      <div class="grid-3">
+        <div class="card">
+          <h3>🍔 Comida Rápida y Picadas</h3>
+          <p class="subtitle">Completos, chorrillanas, hamburguesas, sushi y empanadas para salir con amigos.</p>
+        </div>
+        <div class="card">
+          <h3>🍦 Cafés y Helados</h3>
+          <p class="subtitle">Cafeterías de cerro, heladerías artesanales y jugos naturales para el verano.</p>
+        </div>
+        <div class="card">
+          <h3>🎬 Panoramas y Cultura</h3>
+          <p class="subtitle">Cines indie, museos, paseos en lancha por la bahía, tocatas y tardeo.</p>
+        </div>
+        <div class="card">
+          <h3>👕 Ropa y Vintage</h3>
+          <p class="subtitle">Ropa americana, tiendas independientes de cerro, ferias y accesorios de verano.</p>
+        </div>
+        <div class="card">
+          <h3>🏄 Playa y Deporte</h3>
+          <p class="subtitle">Clases y arriendo de surf, kayak, bicicletas por la costa y pases diarios de gym.</p>
+        </div>
+        <div class="card">
+          <h3>✂️ Servicios y Extras</h3>
+          <p class="subtitle">Barberías, impresiones/librería, tattoos/piercing y transporte local.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Tipos de Oferta Soportados</h2>
+          <div class="pills">
+            <span class="pill"><code>percentage</code> · % OFF (ej. 25% OFF)</span>
+            <span class="pill"><code>fixed</code> · Monto fijo CLP (ej. $2.000 OFF)</span>
+            <span class="pill"><code>2x1</code> · 2x1 con amigos</span>
+            <span class="pill"><code>freebie</code> · Extra o producto gratis</span>
+            <span class="pill"><code>combo</code> · Combo / Precio U</span>
+            <span class="pill"><code>group</code> · Oferta Grupal "Crowffer" (3+ amigos)</span>
+            <span class="pill">🎓 Tag y filtro <code>requiresStudentId</code> (TNE)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sectores / Barrios de Filtro</h2>
+          <div class="pills">
+            <span class="pill">Cerro Alegre</span>
+            <span class="pill">Cerro Concepción</span>
+            <span class="pill">Plan / Bellavista</span>
+            <span class="pill">Plaza Victoria / Pedro Montt</span>
+            <span class="pill">Playa Ancha</span>
+            <span class="pill">Viña Centro</span>
+            <span class="pill">Reñaca</span>
+            <span class="pill">Online / Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CATÁLOGO DE MUESTRA -->
+    <section class="section stack" id="tab-catalogo">
+      <div class="card">
+        <h2>Catálogo Inicial Planificado (12 Cupones de Muestra)</h2>
+        <div class="filter-bar">
+          <input type="search" id="searchInput" placeholder="Buscar tienda, oferta o sector..." />
+          <select id="catFilter">
+            <option value="">Todas las categorías</option>
+          </select>
+          <select id="statusFilter">
+            <option value="">Todos los estados</option>
+            <option value="Activo">Activo</option>
+            <option value="Por vencer">Por vencer</option>
+            <option value="Agotado">Agotado</option>
+            <option value="Vencido">Vencido</option>
+          </select>
+          <label>
+            <input type="checkbox" id="tneFilter" />
+            Solo TNE 🎓
+          </label>
+          <span id="countLabel" style="margin-left:auto; font-size:13px; color:var(--muted); font-weight:600;"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tienda</th>
+                <th>Oferta</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Sector</th>
+                <th>TNE</th>
+                <th>Estado prueba</th>
+              </tr>
+            </thead>
+            <tbody id="sampleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARQUITECTURA Y JSON -->
+    <section class="section stack" id="tab-arquitectura">
+      <div class="card">
+        <h2>Flujo y Arquitectura de Crowffers</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 880 310" width="100%" style="min-width:680px; height:auto;" role="img" aria-label="Diagrama de arquitectura de Crowffers">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+              </marker>
+            </defs>
+            <!-- Nodes -->
+            <rect x="330" y="12" width="220" height="44" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="440" y="39" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Navegador · Selector Directo (Sin PIN)</text>
+
+            <rect x="40" y="92" width="340" height="84" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="210" y="116" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">Vista Cliente (Catálogo)</text>
+            <text x="210" y="138" text-anchor="middle" fill="var(--muted)" font-size="12">Filtros (Categoría, Sector, TNE, Favoritos)</text>
+            <text x="210" y="158" text-anchor="middle" fill="var(--muted)" font-size="12">Alertas (&le;7d) · Modal QR + Code 128 + Maps/IG</text>
+
+            <rect x="500" y="92" width="340" height="84" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="670" y="116" text-anchor="middle" fill="var(--accent)" font-size="13.5" font-weight="700">Vista Administrador</text>
+            <text x="670" y="138" text-anchor="middle" fill="var(--muted)" font-size="12">CRUD Cupones + Vista Previa en vivo</text>
+            <text x="670" y="158" text-anchor="middle" fill="var(--muted)" font-size="12">Validador de Canjes · Importar/Exportar JSON</text>
+
+            <rect x="270" y="214" width="340" height="40" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="440" y="239" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Capa de Estado y Lógica (js/store.js)</text>
+
+            <rect x="30" y="268" width="240" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+            <text x="150" y="290" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Generador SVG Offline (js/codes.js)</text>
+
+            <rect x="320" y="268" width="240" height="34" rx="8" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.2" />
+            <text x="440" y="290" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">localStorage (Catálogo + Guardados)</text>
+
+            <rect x="610" y="268" width="240" height="34" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
+            <text x="730" y="290" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">data/cupones.json (Drive / Backup)</text>
+
+            <!-- Connectors -->
+            <path d="M 380 56 L 240 92" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 500 56 L 640 92" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 270 176 L 370 214" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 610 176 L 510 214" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 150 176 L 150 268" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 440 254 L 440 268" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 560 254 L 680 268" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Reglas de Estado Derivado</h2>
+        <div class="status-list">
+          <div class="status-item"><span class="badge b-active">activo</span><p style="margin-top:6px;">Vigente, habilitado y con cupos disponibles.</p></div>
+          <div class="status-item"><span class="badge b-soon">por_vencer</span><p style="margin-top:6px;">Activo y faltan entre 0 y 7 días para expirar.</p></div>
+          <div class="status-item"><span class="badge b-expired">vencido</span><p style="margin-top:6px;">Fecha <code>expiresAt</code> anterior a hoy.</p></div>
+          <div class="status-item"><span class="badge b-soldout">agotado</span><p style="margin-top:6px;"><code>maxRedemptions &gt; 0</code> y alcanzó el límite.</p></div>
+          <div class="status-item"><span class="badge b-tne">inactivo</span><p style="margin-top:6px;">Deshabilitado manualmente en Admin.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="code-head">
+          <h2 style="margin:0;">Esquema JSON (<code>data/cupones.json</code>)</h2>
+          <button class="btn" id="copyJsonBtn" type="button">📋 Copiar JSON</button>
+        </div>
+        <pre id="jsonBlock">{
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-12-04T00:00:00Z",
+  "settings": {
+    "appName": "Crowffers",
+    "city": "Valparaíso, Chile",
+    "currency": "CLP",
+    "expiringSoonDays": 7
+  },
+  "coupons": [
+    {
+      "id": "crw-001",
+      "code": "COMPLETO2X1",
+      "title": "2x1 en Completos Italianos XL",
+      "store": "Fuente Porteña",
+      "category": "Comida Rápida y Picadas",
+      "sector": "Plan / Bellavista",
+      "offerType": "2x1",
+      "discountValue": null,
+      "discountLabel": "2x1",
+      "groupMinPeople": null,
+      "minPurchase": 0,
+      "requiresStudentId": true,
+      "redemptionChannel": "presencial",
+      "validSchedule": "Lun a Jue · 12:00 a 21:00",
+      "address": "Av. Ecuador 142, Valparaíso",
+      "mapsUrl": "https://maps.google.com/?q=Av+Ecuador+Valparaiso",
+      "contactUrl": "https://instagram.com/fuenteportena.ejemplo",
+      "contactLabel": "@fuenteportena",
+      "expiresAt": "2026-12-10",
+      "maxRedemptions": 80,
+      "redemptionCount": 22,
+      "active": true,
+      "featured": true,
+      "notes": "Mostrando TNE o credencial universitaria vigente. Aplica en local.",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-04T10:00:00Z"
+    }
+  ]
+}</pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: ARCHIVOS Y PRUEBAS -->
+    <section class="section stack" id="tab-archivos">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Estructura en Google Drive (<code>Cupones/</code>)</h2>
+          <div class="tree">Cupones/
+├── plan-crowffers.html        (Este plan interactivo)
+├── README.md                  (Guía de uso rápido)
+├── PLAN.md                    (Documentación técnica)
+├── index.html                 (App modular)
+├── styles.css                 (Variables CSS personalizables)
+├── crowffers-standalone.html  (Versión 1 solo archivo)
+├── data/
+│   └── cupones.json           (Catálogo editable/respaldo)
+└── js/
+    ├── seed-data.js           (Semilla compatible file://)
+    ├── codes.js               (Generador QR + Code 128)
+    ├── store.js               (Estado, filtros, CRUD, JSON)
+    └── app.js                 (Interfaz Cliente + Admin)</div>
+        </div>
+
+        <div class="card">
+          <h2>Plan de Verificación</h2>
+          <h3>Pruebas Automatizadas (<code>node tests/run-tests.mjs</code>)</h3>
+          <ul>
+            <li>Cálculo de estados (<code>activo</code>, <code>por_vencer</code>, <code>vencido</code>, <code>agotado</code>, <code>inactivo</code>) y días restantes.</li>
+            <li>CRUD completo y bloqueo de códigos duplicados.</li>
+            <li>Validador y registro de canjes (incremento de usos y rechazo de cupones inválidos).</li>
+            <li>Filtros combinados: búsqueda, categoría, sector, tipo, solo TNE y guardados.</li>
+            <li>Importación/Exportación JSON con validación de formato.</li>
+            <li>Generación SVG válida de <strong>Code 128</strong> y <strong>QR Code</strong> offline.</li>
+          </ul>
+          <h3 style="margin-top:14px;">Verificación Visual y Entrega</h3>
+          <ul>
+            <li>Prueba funcional en escritorio y móvil sin errores en consola.</li>
+            <li>Vista previa interactiva en el chat + confirmación de subida completa en Drive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Crowffers · Plan de Implementación MVP · Valparaíso, Chile · Archivo HTML autocontenido
+    </footer>
+  </div>
+
+  <script>
+    const SAMPLE_COUPONS = [
+      { store: "Fuente Porteña", offer: "2x1 en Completos Italianos XL", type: "2x1", category: "Comida Rápida y Picadas", sector: "Plan / Bellavista", tne: true, status: "Por vencer", note: "3 días" },
+      { store: "Chorrillana del Puerto", offer: "3+ amigos: 30% OFF en Chorrillana Gigante", type: "group", category: "Comida Rápida y Picadas", sector: "Plaza Victoria / Pedro Montt", tne: false, status: "Activo", note: "" },
+      { store: "Café Mirador Alegre", offer: "Café helado + brownie a $3.990", type: "combo", category: "Cafés y Helados", sector: "Cerro Alegre", tne: true, status: "Por vencer", note: "5 días" },
+      { store: "Gelato Concepción", offer: "Topping o barquillo artesanal gratis", type: "freebie", category: "Cafés y Helados", sector: "Cerro Concepción", tne: false, status: "Activo", note: "" },
+      { store: "Cine Insomnia / Sala Indie", offer: "2x1 en funciones de verano trasnoche", type: "2x1", category: "Panoramas y Cultura", sector: "Plan / Bellavista", tne: true, status: "Activo", note: "" },
+      { store: "Lanchas Muelle Prat", offer: "$2.000 OFF en paseo por la bahía", type: "fixed", category: "Panoramas y Cultura", sector: "Plan / Bellavista", tne: false, status: "Por vencer", note: "2 días" },
+      { store: "Ropa Americana El Cerro", offer: "25% OFF en poleras y chaquetas vintage", type: "percentage", category: "Ropa y Vintage", sector: "Cerro Concepción", tne: true, status: "Activo", note: "" },
+      { store: "Feria Costera Store", offer: "$5.000 OFF sobre compras de $20.000", type: "fixed", category: "Ropa y Vintage", sector: "Viña Centro", tne: false, status: "Activo", note: "" },
+      { store: "Valpo Surf School", offer: "20% OFF en clase grupal o arriendo de tabla", type: "percentage", category: "Playa y Deporte", sector: "Reñaca", tne: true, status: "Activo", note: "" },
+      { store: "Bici Paseo Costa", offer: "1 hora extra gratis en arriendo de bici", type: "freebie", category: "Playa y Deporte", sector: "Playa Ancha", tne: false, status: "Activo", note: "" },
+      { store: "Barbería Puerto Nuevo", offer: "Corte universitario a $6.990", type: "combo", category: "Servicios y Extras", sector: "Plan / Bellavista", tne: true, status: "Agotado", note: "prueba filtro" },
+      { store: "Sushi Express Viña", offer: "40% OFF en tablas de 30 piezas", type: "percentage", category: "Comida Rápida y Picadas", sector: "Online / Delivery", tne: false, status: "Vencido", note: "prueba filtro" }
+    ];
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeToggle.textContent = dark ? "🌙 Modo oscuro" : "☀️ Modo claro";
+    });
+
+    // Populate category filter
+    const catFilter = document.getElementById("catFilter");
+    [...new Set(SAMPLE_COUPONS.map((c) => c.category))].forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      catFilter.appendChild(opt);
+    });
+
+    function statusClass(s) {
+      if (s === "Activo") return "b-active";
+      if (s === "Por vencer") return "b-soon";
+      if (s === "Agotado") return "b-soldout";
+      return "b-expired";
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = catFilter.value;
+      const st = document.getElementById("statusFilter").value;
+      const onlyTne = document.getElementById("tneFilter").checked;
+
+      const rows = SAMPLE_COUPONS.filter((c) => {
+        if (cat && c.category !== cat) return false;
+        if (st && c.status !== st) return false;
+        if (onlyTne && !c.tne) return false;
+        if (q && !(c.store + " " + c.offer + " " + c.sector + " " + c.type).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("countLabel").textContent = `${rows.length} de ${SAMPLE_COUPONS.length} cupones`;
+      const tbody = document.getElementById("sampleTableBody");
+      tbody.innerHTML = rows.map((c) => `
+        <tr>
+          <td><strong>${c.store}</strong></td>
+          <td>${c.offer}</td>
+          <td><span class="badge b-offer">${c.type}</span></td>
+          <td>${c.category}</td>
+          <td>${c.sector}</td>
+          <td>${c.tne ? '<span class="badge b-tne">🎓 Sí</span>' : '<span style="color:var(--muted)">No</span>'}</td>
+          <td><span class="badge ${statusClass(c.status)}">${c.status}${c.note ? " (" + c.note + ")" : ""}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">No hay cupones con esos filtros.</td></tr>`;
+    }
+
+    ["searchInput", "catFilter", "statusFilter", "tneFilter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderTable);
+      document.getElementById(id).addEventListener("change", renderTable);
+    });
+    renderTable();
+
+    // Copy JSON
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyJsonBtn");
+      try {
+        await navigator.clipboard.writeText(document.getElementById("jsonBlock").textContent);
+        btn.textContent = "✅ ¡Copiado!";
+        setTimeout(() => (btn.textContent = "📋 Copiar JSON"), 1800);
+      } catch {
+        btn.textContent = "Selecciona y copia";
+      }
+    });
+  </script>
+</body>
+</html>
