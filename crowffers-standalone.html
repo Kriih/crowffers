@@ -863,6 +863,25 @@ a:hover {
   gap: 6px;
 }
 
+.coupon-source-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.coupon-source-line .source-type-tag {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.source-link {
+  color: var(--primary);
+  font-weight: 600;
+  word-break: break-word;
+}
+
 .cupos-wrap {
   display: flex;
   flex-direction: column;
@@ -1696,6 +1715,10 @@ tbody tr:hover {
             <option value="">Todos los tipos de oferta</option>
           </select>
 
+          <select id="filterSourceTypeSelect" class="field-select" aria-label="Filtrar por fuente u origen">
+            <option value="">Todas las fuentes</option>
+          </select>
+
           <select id="filterStatusSelect" class="field-select" aria-label="Filtrar por estado">
             <option value="">Todos los estados</option>
             <option value="disponible">Solo disponibles</option>
@@ -1904,6 +1927,23 @@ tbody tr:hover {
                 <input type="url" id="fieldContactUrl" placeholder="https://instagram.com/... o https://wa.me/..." />
               </div>
 
+              <div class="form-field">
+                <label for="fieldSourceType">Tipo de fuente / origen</label>
+                <select id="fieldSourceType">
+                  <option value="">Sin especificar</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldSource">Fuente del cupón</label>
+                <input type="text" id="fieldSource" placeholder="Ej. Post oficial @local, Convenio directo, Comunidad U" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldSourceUrl">Enlace a la fuente original (opcional)</label>
+                <input type="url" id="fieldSourceUrl" placeholder="https://instagram.com/p/... o sitio donde se publicó" />
+              </div>
+
               <div class="form-field full">
                 <label for="fieldNotes">Condiciones y notas</label>
                 <textarea id="fieldNotes" placeholder="Detalles de canje, restricciones o beneficios extra..."></textarea>
@@ -1962,7 +2002,7 @@ tbody tr:hover {
               id="adminTableSearch"
               class="search-input"
               style="max-width: 280px; padding-left: 14px;"
-              placeholder="Filtrar tabla por tienda o código..."
+              placeholder="Filtrar por tienda, código o fuente..."
             />
           </div>
 
@@ -2056,6 +2096,15 @@ tbody tr:hover {
     { value: 'group', label: 'Grupal "Crowffer"', hint: 'Ej. 30% OFF · 3+ amigos' }
   ];
 
+  const SOURCE_TYPES = [
+    'Convenio directo',
+    'Instagram',
+    'Web oficial',
+    'WhatsApp',
+    'Comunidad',
+    'Afiche / Local'
+  ];
+
   function addDaysISO(baseDate, days) {
     const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
     d.setDate(d.getDate() + days);
@@ -2070,7 +2119,7 @@ tbody tr:hover {
     const nowISO = now.toISOString();
 
     return {
-      schemaVersion: '1.1',
+      schemaVersion: '1.2',
       updatedAt: nowISO,
       settings: {
         appName: 'Crowffers',
@@ -2098,6 +2147,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Av+Ecuador+142+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/fuenteportena.valpo',
           contactLabel: '@fuenteportena.valpo',
+          sourceType: 'Instagram',
+          source: 'Post oficial @fuenteportena.valpo',
+          sourceUrl: 'https://instagram.com/fuenteportena.valpo',
           expiresAt: addDaysISO(now, 3),
           maxRedemptions: 80,
           redemptionCount: 22,
@@ -2126,6 +2178,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Av+Pedro+Montt+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/chorrillanadelpuerto',
           contactLabel: '@chorrillanadelpuerto',
+          sourceType: 'Convenio directo',
+          source: 'Convenio directo Crowffers × Local',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 86),
           maxRedemptions: 120,
           redemptionCount: 34,
@@ -2154,6 +2209,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Montealegre+Cerro+Alegre+Valparaiso',
           contactUrl: 'https://instagram.com/cafemiradoralegre',
           contactLabel: '@cafemiradoralegre',
+          sourceType: 'Instagram',
+          source: 'Historias destacadas @cafemiradoralegre',
+          sourceUrl: 'https://instagram.com/cafemiradoralegre',
           expiresAt: addDaysISO(now, 5),
           maxRedemptions: 60,
           redemptionCount: 19,
@@ -2182,6 +2240,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Paseo+Gervasoni+Cerro+Concepcion+Valparaiso',
           contactUrl: 'https://instagram.com/gelatoconcepcion',
           contactLabel: '@gelatoconcepcion',
+          sourceType: 'Afiche / Local',
+          source: 'Pizarra promocional en Paseo Gervasoni',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 73),
           maxRedemptions: 0,
           redemptionCount: 41,
@@ -2210,6 +2271,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Teatro+Condell+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/insomniacine',
           contactLabel: '@insomniacine',
+          sourceType: 'Web oficial',
+          source: 'Cartelera oficial Insomnia Teatro Condell',
+          sourceUrl: 'https://insomniacine.cl',
           expiresAt: addDaysISO(now, 96),
           maxRedemptions: 100,
           redemptionCount: 27,
@@ -2238,6 +2302,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Muelle+Prat+Valparaiso+Chile',
           contactUrl: 'https://wa.me/56900000001',
           contactLabel: 'WhatsApp Muelle Prat',
+          sourceType: 'WhatsApp',
+          source: 'Difusión WhatsApp Embarcadero 2',
+          sourceUrl: 'https://wa.me/56900000001',
           expiresAt: addDaysISO(now, 2),
           maxRedemptions: 50,
           redemptionCount: 31,
@@ -2266,6 +2333,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Almirante+Montt+Cerro+Concepcion+Valparaiso',
           contactUrl: 'https://instagram.com/ropaamericanaelcerro',
           contactLabel: '@ropaamericanaelcerro',
+          sourceType: 'Comunidad',
+          source: 'Aporte comunidad universitaria Valpo',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 78),
           maxRedemptions: 75,
           redemptionCount: 18,
@@ -2294,6 +2364,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Av+Valparaiso+520+Vina+del+Mar',
           contactUrl: 'https://instagram.com/feriacosterastore',
           contactLabel: '@feriacosterastore',
+          sourceType: 'Instagram',
+          source: 'Reel verano @feriacosterastore',
+          sourceUrl: 'https://instagram.com/feriacosterastore',
           expiresAt: addDaysISO(now, 87),
           maxRedemptions: 90,
           redemptionCount: 14,
@@ -2322,6 +2395,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Playa+Renaca+Sector+5+Vina+del+Mar',
           contactUrl: 'https://instagram.com/valposurfschool',
           contactLabel: '@valposurfschool',
+          sourceType: 'Convenio directo',
+          source: 'Alianza verano Crowffers × Valpo Surf School',
+          sourceUrl: 'https://instagram.com/valposurfschool',
           expiresAt: addDaysISO(now, 101),
           maxRedemptions: 60,
           redemptionCount: 12,
@@ -2350,6 +2426,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Av+Altamirano+Playa+Ancha+Valparaiso',
           contactUrl: 'https://instagram.com/bicipaseocosta',
           contactLabel: '@bicipaseocosta',
+          sourceType: 'Comunidad',
+          source: 'Dato verificado comunidad Playa Ancha',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 83),
           maxRedemptions: 0,
           redemptionCount: 9,
@@ -2378,6 +2457,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Calle+Blanco+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/barberiapuertonuevo',
           contactLabel: '@barberiapuertonuevo',
+          sourceType: 'Convenio directo',
+          source: 'Convenio universitario Barbería Puerto Nuevo',
+          sourceUrl: 'https://instagram.com/barberiapuertonuevo',
           expiresAt: addDaysISO(now, 68),
           maxRedemptions: 40,
           redemptionCount: 40,
@@ -2406,6 +2488,9 @@ tbody tr:hover {
           mapsUrl: 'https://maps.google.com/?q=Vina+del+Mar+Centro+Chile',
           contactUrl: 'https://wa.me/56900000012',
           contactLabel: 'WhatsApp Pedidos',
+          sourceType: 'WhatsApp',
+          source: 'Catálogo WhatsApp Sushi Express Viña',
+          sourceUrl: 'https://wa.me/56900000012',
           expiresAt: addDaysISO(now, -9),
           maxRedemptions: 100,
           redemptionCount: 68,
@@ -2423,6 +2508,7 @@ tbody tr:hover {
     CATEGORIES,
     SECTORS,
     OFFER_TYPES,
+    SOURCE_TYPES,
     addDaysISO,
     createSeedCatalog
   };
@@ -3226,6 +3312,9 @@ tbody tr:hover {
       mapsUrl: sanitizeUrl(raw.mapsUrl),
       contactUrl: sanitizeUrl(raw.contactUrl),
       contactLabel: String(raw.contactLabel || '').trim(),
+      sourceType: String(raw.sourceType || '').trim(),
+      source: String(raw.source || '').trim(),
+      sourceUrl: sanitizeUrl(raw.sourceUrl),
       expiresAt: String(raw.expiresAt || '').trim(),
       maxRedemptions,
       redemptionCount,
@@ -3331,7 +3420,7 @@ tbody tr:hover {
     return {
       ok: true,
       catalog: {
-        schemaVersion: String(parsed.schemaVersion || '1.1'),
+        schemaVersion: String(parsed.schemaVersion || '1.2'),
         updatedAt: new Date().toISOString(),
         settings,
         coupons: normalizedCoupons
@@ -3380,7 +3469,28 @@ tbody tr:hover {
       const saved = storage.getItem(STORAGE_KEYS.catalog);
       if (saved) {
         const check = validateImportPayload(saved);
-        if (check.ok) return check.catalog;
+        if (check.ok) {
+          const loaded = check.catalog;
+          // Migración no destructiva v1.1 -> v1.2: completa fuente/origen en cupones semilla sin sobrescribir ediciones
+          if (loaded.schemaVersion === '1.1') {
+            const seedById = new Map(
+              Seed.createSeedCatalog(initialRefDate || new Date()).coupons.map((c) => [c.id, c])
+            );
+            let migrated = false;
+            loaded.coupons.forEach((c) => {
+              const seedMatch = seedById.get(c.id);
+              if (seedMatch && !c.source && !c.sourceType && !c.sourceUrl) {
+                c.sourceType = seedMatch.sourceType;
+                c.source = seedMatch.source;
+                c.sourceUrl = seedMatch.sourceUrl;
+                migrated = true;
+              }
+            });
+            loaded.schemaVersion = '1.2';
+            if (migrated) persistCatalog(loaded);
+          }
+          return loaded;
+        }
       }
       const seeded = Seed.createSeedCatalog(initialRefDate || new Date());
       persistCatalog(seeded);
@@ -3587,6 +3697,7 @@ tbody tr:hover {
         if (f.sector && coupon.sector !== f.sector) return false;
         if (f.store && coupon.store !== f.store) return false;
         if (f.offerType && coupon.offerType !== f.offerType) return false;
+        if (f.sourceType && coupon.sourceType !== f.sourceType) return false;
         if (f.onlyTne && !coupon.requiresStudentId) return false;
         if (f.onlyFavorites && !favorite) return false;
         if (f.status) {
@@ -3604,6 +3715,8 @@ tbody tr:hover {
             coupon.category,
             coupon.sector,
             coupon.discountLabel,
+            coupon.sourceType,
+            coupon.source,
             coupon.notes,
             coupon.address
           ]
@@ -3677,7 +3790,7 @@ tbody tr:hover {
 
     function exportJSON() {
       const payload = Object.assign({}, catalog, {
-        schemaVersion: '1.1',
+        schemaVersion: '1.2',
         updatedAt: new Date().toISOString()
       });
       return JSON.stringify(payload, null, 2);
@@ -3766,6 +3879,7 @@ tbody tr:hover {
       sector: '',
       store: '',
       offerType: '',
+      sourceType: '',
       status: '',
       onlyTne: false,
       onlyFavorites: false,
@@ -3806,6 +3920,18 @@ tbody tr:hover {
     if (ch === 'online') return 'Online / Delivery';
     if (ch === 'ambos') return 'Presencial y Online';
     return 'Presencial en local';
+  }
+
+  function sourceIcon(sourceType) {
+    switch (sourceType) {
+      case 'Convenio directo': return '🤝';
+      case 'Instagram': return '📸';
+      case 'Web oficial': return '🌐';
+      case 'WhatsApp': return '💬';
+      case 'Comunidad': return '🎓';
+      case 'Afiche / Local': return '📌';
+      default: return '🔗';
+    }
   }
 
   function formatDisplayDate(iso) {
@@ -3939,6 +4065,20 @@ tbody tr:hover {
         ? `<div class="coupon-detail-line"><span>💳</span><span>Compra mín. ${esc(StoreLib.formatCLP(coupon.minPurchase))}</span></div>`
         : '';
 
+    const sourceUrl = safeHref(coupon.sourceUrl);
+    const sourceText = coupon.source || coupon.sourceType;
+    let sourceLine = '';
+    if (sourceText) {
+      const prefix = coupon.sourceType && coupon.source && !coupon.source.toLowerCase().includes(coupon.sourceType.toLowerCase())
+        ? `<span class="source-type-tag">${esc(coupon.sourceType)}:</span> `
+        : '';
+      const labelHTML =
+        !isPreview && sourceUrl
+          ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceText)} ↗</a>`
+          : `<span>${esc(sourceText)}</span>`;
+      sourceLine = `<div class="coupon-source-line"><span>${sourceIcon(coupon.sourceType)}</span><span>${prefix}${labelHTML}</span></div>`;
+    }
+
     const favButtonHTML = isPreview
       ? `<span class="fav-btn" aria-hidden="true">♡</span>`
       : `<button class="fav-btn ${isFav ? 'saved' : ''}" type="button" data-action="fav" data-id="${esc(coupon.id)}" aria-label="${isFav ? 'Quitar de guardados' : 'Guardar en favoritos'}" title="${isFav ? 'Guardado' : 'Guardar cupón'}">${isFav ? '♥' : '♡'}</button>`;
@@ -3980,6 +4120,7 @@ tbody tr:hover {
             <div class="coupon-detail-line"><span>🕒</span><span>${esc(coupon.validSchedule || 'Consultar horario')}</span></div>
             <div class="coupon-detail-line"><span>📅</span><span>Válido hasta ${esc(formatDisplayDate(coupon.expiresAt))}</span></div>
             ${minPurchaseLine}
+            ${sourceLine}
           </div>
 
           ${cuposHTML}
@@ -4027,6 +4168,16 @@ tbody tr:hover {
     fieldOffer.innerHTML = Seed.OFFER_TYPES.map(
       (o) => `<option value="${esc(o.value)}">${esc(o.label)} (${esc(o.hint)})</option>`
     ).join('');
+
+    // Tipos de fuente (cliente + admin)
+    const filterSource = document.getElementById('filterSourceTypeSelect');
+    const fieldSourceType = document.getElementById('fieldSourceType');
+    filterSource.innerHTML =
+      '<option value="">Todas las fuentes</option>' +
+      Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    fieldSourceType.innerHTML =
+      '<option value="">Sin especificar</option>' +
+      Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   }
 
   function populateDynamicStoreSelect() {
@@ -4047,7 +4198,15 @@ tbody tr:hover {
   function hasActiveFilters() {
     const f = state.filters;
     return Boolean(
-      f.query || f.category || f.sector || f.store || f.offerType || f.status || f.onlyTne || f.onlyFavorites
+      f.query ||
+        f.category ||
+        f.sector ||
+        f.store ||
+        f.offerType ||
+        f.sourceType ||
+        f.status ||
+        f.onlyTne ||
+        f.onlyFavorites
     );
   }
 
@@ -4056,6 +4215,7 @@ tbody tr:hover {
     document.getElementById('filterSectorSelect').value = state.filters.sector;
     document.getElementById('filterStoreSelect').value = state.filters.store;
     document.getElementById('filterOfferTypeSelect').value = state.filters.offerType;
+    document.getElementById('filterSourceTypeSelect').value = state.filters.sourceType;
     document.getElementById('filterStatusSelect').value = state.filters.status;
     document.getElementById('sortSelect').value = state.filters.sortBy;
 
@@ -4104,6 +4264,7 @@ tbody tr:hover {
     if (state.filters.sector) summaryParts.push(state.filters.sector);
     if (state.filters.store) summaryParts.push(state.filters.store);
     if (state.filters.offerType) summaryParts.push(offerTypeLabel(state.filters.offerType));
+    if (state.filters.sourceType) summaryParts.push(`Fuente: ${state.filters.sourceType}`);
     if (state.filters.onlyTne) summaryParts.push('Solo TNE');
     if (state.filters.onlyFavorites) summaryParts.push('Guardados');
     if (state.filters.status) summaryParts.push(`Estado: ${state.filters.status.replace('_', ' ')}`);
@@ -4135,6 +4296,7 @@ tbody tr:hover {
       sector: '',
       store: '',
       offerType: '',
+      sourceType: '',
       status: '',
       onlyTne: false,
       onlyFavorites: false,
@@ -4166,6 +4328,9 @@ tbody tr:hover {
 
     const mapsUrl = safeHref(coupon.mapsUrl);
     const contactUrl = safeHref(coupon.contactUrl);
+    const sourceUrl = safeHref(coupon.sourceUrl);
+    const sourceDisplay =
+      [coupon.sourceType, coupon.source].filter(Boolean).join(' · ') || 'No especificada';
     const cuposText =
       coupon.maxRedemptions > 0
         ? `${coupon.redemptionCount} usados de ${coupon.maxRedemptions} (${Math.max(0, coupon.maxRedemptions - coupon.redemptionCount)} disp.)`
@@ -4223,6 +4388,13 @@ tbody tr:hover {
           <div class="info-cell-label">Vigencia y cupos</div>
           <div class="info-cell-val">Hasta ${esc(formatDisplayDate(coupon.expiresAt))} · ${esc(cuposText)}</div>
         </div>
+        <div class="info-cell" style="grid-column: 1 / -1;">
+          <div class="info-cell-label">Fuente / Origen del cupón</div>
+          <div class="info-cell-val">
+            ${sourceIcon(coupon.sourceType)} ${esc(sourceDisplay)}
+            ${sourceUrl ? ` — <a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver fuente original ↗</a>` : ''}
+          </div>
+        </div>
       </div>
 
       ${coupon.notes ? `<div class="modal-notes"><strong>Condiciones:</strong> ${esc(coupon.notes)}</div>` : ''}
@@ -4230,6 +4402,7 @@ tbody tr:hover {
       <div class="modal-links">
         ${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Abrir en Google Maps</a>` : ''}
         ${contactUrl ? `<a class="btn" href="${esc(contactUrl)}" target="_blank" rel="noopener noreferrer">💬 ${esc(coupon.contactLabel || 'Contacto / Redes')}</a>` : ''}
+        ${sourceUrl && sourceUrl !== contactUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">🔗 Ver fuente original</a>` : ''}
         <button class="btn btn-ghost" type="button" id="modalGoValidateBtn">Ir a validar en Admin →</button>
       </div>
     `;
@@ -4403,6 +4576,9 @@ tbody tr:hover {
       mapsUrl: document.getElementById('fieldMapsUrl').value.trim(),
       contactLabel: document.getElementById('fieldContactLabel').value.trim(),
       contactUrl: document.getElementById('fieldContactUrl').value.trim(),
+      sourceType: document.getElementById('fieldSourceType').value,
+      source: document.getElementById('fieldSource').value.trim(),
+      sourceUrl: document.getElementById('fieldSourceUrl').value.trim(),
       notes: document.getElementById('fieldNotes').value.trim(),
       requiresStudentId: document.getElementById('fieldRequiresStudentId').checked,
       active: document.getElementById('fieldActive').checked,
@@ -4475,6 +4651,9 @@ tbody tr:hover {
     document.getElementById('fieldMapsUrl').value = c.mapsUrl || '';
     document.getElementById('fieldContactLabel').value = c.contactLabel || '';
     document.getElementById('fieldContactUrl').value = c.contactUrl || '';
+    document.getElementById('fieldSourceType').value = c.sourceType || '';
+    document.getElementById('fieldSource').value = c.source || '';
+    document.getElementById('fieldSourceUrl').value = c.sourceUrl || '';
     document.getElementById('fieldNotes').value = c.notes || '';
     document.getElementById('fieldRequiresStudentId').checked = Boolean(c.requiresStudentId);
     document.getElementById('fieldActive').checked = c.active !== false;
@@ -4533,7 +4712,9 @@ tbody tr:hover {
     const soonDays = store.getCatalog().settings.expiringSoonDays;
     const rows = store.getCoupons().filter((c) => {
       if (!q) return true;
-      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category}`.toLowerCase().includes(q);
+      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category} ${c.sourceType} ${c.source}`
+        .toLowerCase()
+        .includes(q);
     });
 
     if (rows.length === 0) {
@@ -4546,12 +4727,14 @@ tbody tr:hover {
         const st = StoreLib.getCouponStatus(c, new Date(), soonDays);
         const cupos = c.maxRedemptions > 0 ? `${c.redemptionCount}/${c.maxRedemptions}` : `${c.redemptionCount}/∞`;
         const isPendingDel = state.pendingDeleteId === c.id;
+        const sourceSummary = [c.sourceType, c.source].filter(Boolean).join(' · ');
         return `
           <tr>
             <td><span class="code-chip">${esc(c.code)}</span></td>
             <td>
               <strong>${esc(c.store)}</strong>
               <div style="color:var(--muted); font-size:12.5px;">${esc(c.title)}</div>
+              ${sourceSummary ? `<div style="color:var(--text-secondary); font-size:11.5px; margin-top:2px;">${sourceIcon(c.sourceType)} ${esc(sourceSummary)}</div>` : ''}
             </td>
             <td>${esc(c.sector)}</td>
             <td>
@@ -4656,6 +4839,11 @@ tbody tr:hover {
 
     document.getElementById('filterOfferTypeSelect').addEventListener('change', (e) => {
       state.filters.offerType = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterSourceTypeSelect').addEventListener('change', (e) => {
+      state.filters.sourceType = e.target.value;
       renderClient();
     });
 

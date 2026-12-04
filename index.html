@@ -144,6 +144,10 @@
             <option value="">Todos los tipos de oferta</option>
           </select>
 
+          <select id="filterSourceTypeSelect" class="field-select" aria-label="Filtrar por fuente u origen">
+            <option value="">Todas las fuentes</option>
+          </select>
+
           <select id="filterStatusSelect" class="field-select" aria-label="Filtrar por estado">
             <option value="">Todos los estados</option>
             <option value="disponible">Solo disponibles</option>
@@ -352,6 +356,23 @@
                 <input type="url" id="fieldContactUrl" placeholder="https://instagram.com/... o https://wa.me/..." />
               </div>
 
+              <div class="form-field">
+                <label for="fieldSourceType">Tipo de fuente / origen</label>
+                <select id="fieldSourceType">
+                  <option value="">Sin especificar</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldSource">Fuente del cupón</label>
+                <input type="text" id="fieldSource" placeholder="Ej. Post oficial @local, Convenio directo, Comunidad U" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldSourceUrl">Enlace a la fuente original (opcional)</label>
+                <input type="url" id="fieldSourceUrl" placeholder="https://instagram.com/p/... o sitio donde se publicó" />
+              </div>
+
               <div class="form-field full">
                 <label for="fieldNotes">Condiciones y notas</label>
                 <textarea id="fieldNotes" placeholder="Detalles de canje, restricciones o beneficios extra..."></textarea>
@@ -410,7 +431,7 @@
               id="adminTableSearch"
               class="search-input"
               style="max-width: 280px; padding-left: 14px;"
-              placeholder="Filtrar tabla por tienda o código..."
+              placeholder="Filtrar por tienda, código o fuente..."
             />
           </div>
 

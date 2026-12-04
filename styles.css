@@ -855,6 +855,25 @@ a:hover {
   gap: 6px;
 }
 
+.coupon-source-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.coupon-source-line .source-type-tag {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.source-link {
+  color: var(--primary);
+  font-weight: 600;
+  word-break: break-word;
+}
+
 .cupos-wrap {
   display: flex;
   flex-direction: column;

@@ -40,6 +40,15 @@
     { value: 'group', label: 'Grupal "Crowffer"', hint: 'Ej. 30% OFF · 3+ amigos' }
   ];
 
+  const SOURCE_TYPES = [
+    'Convenio directo',
+    'Instagram',
+    'Web oficial',
+    'WhatsApp',
+    'Comunidad',
+    'Afiche / Local'
+  ];
+
   function addDaysISO(baseDate, days) {
     const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
     d.setDate(d.getDate() + days);
@@ -54,7 +63,7 @@
     const nowISO = now.toISOString();
 
     return {
-      schemaVersion: '1.1',
+      schemaVersion: '1.2',
       updatedAt: nowISO,
       settings: {
         appName: 'Crowffers',
@@ -82,6 +91,9 @@
           mapsUrl: 'https://maps.google.com/?q=Av+Ecuador+142+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/fuenteportena.valpo',
           contactLabel: '@fuenteportena.valpo',
+          sourceType: 'Instagram',
+          source: 'Post oficial @fuenteportena.valpo',
+          sourceUrl: 'https://instagram.com/fuenteportena.valpo',
           expiresAt: addDaysISO(now, 3),
           maxRedemptions: 80,
           redemptionCount: 22,
@@ -110,6 +122,9 @@
           mapsUrl: 'https://maps.google.com/?q=Av+Pedro+Montt+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/chorrillanadelpuerto',
           contactLabel: '@chorrillanadelpuerto',
+          sourceType: 'Convenio directo',
+          source: 'Convenio directo Crowffers × Local',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 86),
           maxRedemptions: 120,
           redemptionCount: 34,
@@ -138,6 +153,9 @@
           mapsUrl: 'https://maps.google.com/?q=Montealegre+Cerro+Alegre+Valparaiso',
           contactUrl: 'https://instagram.com/cafemiradoralegre',
           contactLabel: '@cafemiradoralegre',
+          sourceType: 'Instagram',
+          source: 'Historias destacadas @cafemiradoralegre',
+          sourceUrl: 'https://instagram.com/cafemiradoralegre',
           expiresAt: addDaysISO(now, 5),
           maxRedemptions: 60,
           redemptionCount: 19,
@@ -166,6 +184,9 @@
           mapsUrl: 'https://maps.google.com/?q=Paseo+Gervasoni+Cerro+Concepcion+Valparaiso',
           contactUrl: 'https://instagram.com/gelatoconcepcion',
           contactLabel: '@gelatoconcepcion',
+          sourceType: 'Afiche / Local',
+          source: 'Pizarra promocional en Paseo Gervasoni',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 73),
           maxRedemptions: 0,
           redemptionCount: 41,
@@ -194,6 +215,9 @@
           mapsUrl: 'https://maps.google.com/?q=Teatro+Condell+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/insomniacine',
           contactLabel: '@insomniacine',
+          sourceType: 'Web oficial',
+          source: 'Cartelera oficial Insomnia Teatro Condell',
+          sourceUrl: 'https://insomniacine.cl',
           expiresAt: addDaysISO(now, 96),
           maxRedemptions: 100,
           redemptionCount: 27,
@@ -222,6 +246,9 @@
           mapsUrl: 'https://maps.google.com/?q=Muelle+Prat+Valparaiso+Chile',
           contactUrl: 'https://wa.me/56900000001',
           contactLabel: 'WhatsApp Muelle Prat',
+          sourceType: 'WhatsApp',
+          source: 'Difusión WhatsApp Embarcadero 2',
+          sourceUrl: 'https://wa.me/56900000001',
           expiresAt: addDaysISO(now, 2),
           maxRedemptions: 50,
           redemptionCount: 31,
@@ -250,6 +277,9 @@
           mapsUrl: 'https://maps.google.com/?q=Almirante+Montt+Cerro+Concepcion+Valparaiso',
           contactUrl: 'https://instagram.com/ropaamericanaelcerro',
           contactLabel: '@ropaamericanaelcerro',
+          sourceType: 'Comunidad',
+          source: 'Aporte comunidad universitaria Valpo',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 78),
           maxRedemptions: 75,
           redemptionCount: 18,
@@ -278,6 +308,9 @@
           mapsUrl: 'https://maps.google.com/?q=Av+Valparaiso+520+Vina+del+Mar',
           contactUrl: 'https://instagram.com/feriacosterastore',
           contactLabel: '@feriacosterastore',
+          sourceType: 'Instagram',
+          source: 'Reel verano @feriacosterastore',
+          sourceUrl: 'https://instagram.com/feriacosterastore',
           expiresAt: addDaysISO(now, 87),
           maxRedemptions: 90,
           redemptionCount: 14,
@@ -306,6 +339,9 @@
           mapsUrl: 'https://maps.google.com/?q=Playa+Renaca+Sector+5+Vina+del+Mar',
           contactUrl: 'https://instagram.com/valposurfschool',
           contactLabel: '@valposurfschool',
+          sourceType: 'Convenio directo',
+          source: 'Alianza verano Crowffers × Valpo Surf School',
+          sourceUrl: 'https://instagram.com/valposurfschool',
           expiresAt: addDaysISO(now, 101),
           maxRedemptions: 60,
           redemptionCount: 12,
@@ -334,6 +370,9 @@
           mapsUrl: 'https://maps.google.com/?q=Av+Altamirano+Playa+Ancha+Valparaiso',
           contactUrl: 'https://instagram.com/bicipaseocosta',
           contactLabel: '@bicipaseocosta',
+          sourceType: 'Comunidad',
+          source: 'Dato verificado comunidad Playa Ancha',
+          sourceUrl: '',
           expiresAt: addDaysISO(now, 83),
           maxRedemptions: 0,
           redemptionCount: 9,
@@ -362,6 +401,9 @@
           mapsUrl: 'https://maps.google.com/?q=Calle+Blanco+Valparaiso+Chile',
           contactUrl: 'https://instagram.com/barberiapuertonuevo',
           contactLabel: '@barberiapuertonuevo',
+          sourceType: 'Convenio directo',
+          source: 'Convenio universitario Barbería Puerto Nuevo',
+          sourceUrl: 'https://instagram.com/barberiapuertonuevo',
           expiresAt: addDaysISO(now, 68),
           maxRedemptions: 40,
           redemptionCount: 40,
@@ -390,6 +432,9 @@
           mapsUrl: 'https://maps.google.com/?q=Vina+del+Mar+Centro+Chile',
           contactUrl: 'https://wa.me/56900000012',
           contactLabel: 'WhatsApp Pedidos',
+          sourceType: 'WhatsApp',
+          source: 'Catálogo WhatsApp Sushi Express Viña',
+          sourceUrl: 'https://wa.me/56900000012',
           expiresAt: addDaysISO(now, -9),
           maxRedemptions: 100,
           redemptionCount: 68,
@@ -407,6 +452,7 @@
     CATEGORIES,
     SECTORS,
     OFFER_TYPES,
+    SOURCE_TYPES,
     addDaysISO,
     createSeedCatalog
   };

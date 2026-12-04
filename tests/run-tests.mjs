@@ -245,10 +245,19 @@ test('Filtros combinados: búsqueda, categoría, sector, tipo, solo TNE, guardad
   const expiredOnly = store.filterCoupons({ status: 'vencido' }, REF_DATE);
   assert.equal(expiredOnly.length, 1);
   assert.equal(expiredOnly[0].coupon.code, 'SUSHIVINA40');
+
+  // Filtro por tipo de fuente y búsqueda por texto de fuente
+  const igOnly = store.filterCoupons({ sourceType: 'Instagram' }, REF_DATE);
+  assert.equal(igOnly.length, 3);
+  assert.ok(igOnly.every((x) => x.coupon.sourceType === 'Instagram'));
+
+  const bySourceQuery = store.filterCoupons({ query: 'Teatro Condell' }, REF_DATE);
+  assert.equal(bySourceQuery.length, 1);
+  assert.equal(bySourceQuery[0].coupon.code, 'INSOMNIA2X1');
 });
 
 // 6. Importación / Exportación JSON y validación de data/cupones.json
-test('Exportación/Importación JSON valida formato y archivo data/cupones.json', () => {
+test('Exportación/Importación JSON valida formato, fuente/origen y migración v1.1 -> v1.2', () => {
   const store = StoreLib.createStore({
     storage: StoreLib.createMemoryStorage(),
     referenceDate: REF_DATE
@@ -256,14 +265,62 @@ test('Exportación/Importación JSON valida formato y archivo data/cupones.json'
 
   const exported = store.exportJSON();
   const parsed = JSON.parse(exported);
-  assert.equal(parsed.schemaVersion, '1.1');
+  assert.equal(parsed.schemaVersion, '1.2');
   assert.equal(parsed.coupons.length, 12);
+  assert.ok(parsed.coupons.every((c) => Boolean(c.sourceType && c.source)));
 
   // Archivo estático data/cupones.json
   const diskJson = fs.readFileSync(path.join(rootDir, 'data/cupones.json'), 'utf8');
   const importDisk = store.importJSON(diskJson);
   assert.equal(importDisk.ok, true);
   assert.equal(importDisk.count, 12);
+
+  // Migración no destructiva desde v1.1 guardado en localStorage sin campos de fuente
+  const legacyStorage = StoreLib.createMemoryStorage();
+  legacyStorage.setItem(
+    StoreLib.STORAGE_KEYS.catalog,
+    JSON.stringify({
+      schemaVersion: '1.1',
+      coupons: [
+        {
+          id: 'crw-001',
+          code: 'COMPLETO2X1',
+          title: '2x1 en Completos Italianos XL',
+          store: 'Fuente Porteña',
+          category: 'Comida Rápida y Picadas',
+          sector: 'Plan / Bellavista',
+          offerType: '2x1',
+          expiresAt: '2026-12-07',
+          redemptionCount: 25
+        }
+      ]
+    })
+  );
+  const migratedStore = StoreLib.createStore({ storage: legacyStorage, referenceDate: REF_DATE });
+  const migratedCoupon = migratedStore.getCouponById('crw-001');
+  assert.equal(migratedStore.getCatalog().schemaVersion, '1.2');
+  assert.equal(migratedCoupon.redemptionCount, 25); // preserva edición del usuario
+  assert.equal(migratedCoupon.sourceType, 'Instagram'); // completa fuente
+  assert.ok(migratedCoupon.source.includes('@fuenteportena.valpo'));
+
+  // CRUD con campos de fuente personalizados
+  const custom = migratedStore.createCoupon({
+    code: 'ORIGEN99',
+    store: 'Café del Puerto',
+    title: '10% OFF en café filtrado',
+    category: 'Cafés y Helados',
+    sector: 'Cerro Alegre',
+    offerType: 'percentage',
+    discountValue: 10,
+    expiresAt: '2027-02-01',
+    sourceType: 'Comunidad',
+    source: 'Dato grupo WhatsApp UTFSM',
+    sourceUrl: 'ejemplo.cl/post-cafe'
+  });
+  assert.equal(custom.ok, true);
+  assert.equal(custom.coupon.sourceType, 'Comunidad');
+  assert.equal(custom.coupon.source, 'Dato grupo WhatsApp UTFSM');
+  assert.equal(custom.coupon.sourceUrl, 'https://ejemplo.cl/post-cafe');
 
   // Rechaza JSON malformado
   const badSyntax = store.importJSON('{ invalid json');

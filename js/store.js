@@ -193,6 +193,9 @@
       mapsUrl: sanitizeUrl(raw.mapsUrl),
       contactUrl: sanitizeUrl(raw.contactUrl),
       contactLabel: String(raw.contactLabel || '').trim(),
+      sourceType: String(raw.sourceType || '').trim(),
+      source: String(raw.source || '').trim(),
+      sourceUrl: sanitizeUrl(raw.sourceUrl),
       expiresAt: String(raw.expiresAt || '').trim(),
       maxRedemptions,
       redemptionCount,
@@ -298,7 +301,7 @@
     return {
       ok: true,
       catalog: {
-        schemaVersion: String(parsed.schemaVersion || '1.1'),
+        schemaVersion: String(parsed.schemaVersion || '1.2'),
         updatedAt: new Date().toISOString(),
         settings,
         coupons: normalizedCoupons
@@ -347,7 +350,28 @@
       const saved = storage.getItem(STORAGE_KEYS.catalog);
       if (saved) {
         const check = validateImportPayload(saved);
-        if (check.ok) return check.catalog;
+        if (check.ok) {
+          const loaded = check.catalog;
+          // Migración no destructiva v1.1 -> v1.2: completa fuente/origen en cupones semilla sin sobrescribir ediciones
+          if (loaded.schemaVersion === '1.1') {
+            const seedById = new Map(
+              Seed.createSeedCatalog(initialRefDate || new Date()).coupons.map((c) => [c.id, c])
+            );
+            let migrated = false;
+            loaded.coupons.forEach((c) => {
+              const seedMatch = seedById.get(c.id);
+              if (seedMatch && !c.source && !c.sourceType && !c.sourceUrl) {
+                c.sourceType = seedMatch.sourceType;
+                c.source = seedMatch.source;
+                c.sourceUrl = seedMatch.sourceUrl;
+                migrated = true;
+              }
+            });
+            loaded.schemaVersion = '1.2';
+            if (migrated) persistCatalog(loaded);
+          }
+          return loaded;
+        }
       }
       const seeded = Seed.createSeedCatalog(initialRefDate || new Date());
       persistCatalog(seeded);
@@ -554,6 +578,7 @@
         if (f.sector && coupon.sector !== f.sector) return false;
         if (f.store && coupon.store !== f.store) return false;
         if (f.offerType && coupon.offerType !== f.offerType) return false;
+        if (f.sourceType && coupon.sourceType !== f.sourceType) return false;
         if (f.onlyTne && !coupon.requiresStudentId) return false;
         if (f.onlyFavorites && !favorite) return false;
         if (f.status) {
@@ -571,6 +596,8 @@
             coupon.category,
             coupon.sector,
             coupon.discountLabel,
+            coupon.sourceType,
+            coupon.source,
             coupon.notes,
             coupon.address
           ]
@@ -644,7 +671,7 @@
 
     function exportJSON() {
       const payload = Object.assign({}, catalog, {
-        schemaVersion: '1.1',
+        schemaVersion: '1.2',
         updatedAt: new Date().toISOString()
       });
       return JSON.stringify(payload, null, 2);

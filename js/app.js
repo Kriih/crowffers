@@ -19,6 +19,7 @@
       sector: '',
       store: '',
       offerType: '',
+      sourceType: '',
       status: '',
       onlyTne: false,
       onlyFavorites: false,
@@ -59,6 +60,18 @@
     if (ch === 'online') return 'Online / Delivery';
     if (ch === 'ambos') return 'Presencial y Online';
     return 'Presencial en local';
+  }
+
+  function sourceIcon(sourceType) {
+    switch (sourceType) {
+      case 'Convenio directo': return '🤝';
+      case 'Instagram': return '📸';
+      case 'Web oficial': return '🌐';
+      case 'WhatsApp': return '💬';
+      case 'Comunidad': return '🎓';
+      case 'Afiche / Local': return '📌';
+      default: return '🔗';
+    }
   }
 
   function formatDisplayDate(iso) {
@@ -192,6 +205,20 @@
         ? `<div class="coupon-detail-line"><span>💳</span><span>Compra mín. ${esc(StoreLib.formatCLP(coupon.minPurchase))}</span></div>`
         : '';
 
+    const sourceUrl = safeHref(coupon.sourceUrl);
+    const sourceText = coupon.source || coupon.sourceType;
+    let sourceLine = '';
+    if (sourceText) {
+      const prefix = coupon.sourceType && coupon.source && !coupon.source.toLowerCase().includes(coupon.sourceType.toLowerCase())
+        ? `<span class="source-type-tag">${esc(coupon.sourceType)}:</span> `
+        : '';
+      const labelHTML =
+        !isPreview && sourceUrl
+          ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceText)} ↗</a>`
+          : `<span>${esc(sourceText)}</span>`;
+      sourceLine = `<div class="coupon-source-line"><span>${sourceIcon(coupon.sourceType)}</span><span>${prefix}${labelHTML}</span></div>`;
+    }
+
     const favButtonHTML = isPreview
       ? `<span class="fav-btn" aria-hidden="true">♡</span>`
       : `<button class="fav-btn ${isFav ? 'saved' : ''}" type="button" data-action="fav" data-id="${esc(coupon.id)}" aria-label="${isFav ? 'Quitar de guardados' : 'Guardar en favoritos'}" title="${isFav ? 'Guardado' : 'Guardar cupón'}">${isFav ? '♥' : '♡'}</button>`;
@@ -233,6 +260,7 @@
             <div class="coupon-detail-line"><span>🕒</span><span>${esc(coupon.validSchedule || 'Consultar horario')}</span></div>
             <div class="coupon-detail-line"><span>📅</span><span>Válido hasta ${esc(formatDisplayDate(coupon.expiresAt))}</span></div>
             ${minPurchaseLine}
+            ${sourceLine}
           </div>
 
           ${cuposHTML}
@@ -280,6 +308,16 @@
     fieldOffer.innerHTML = Seed.OFFER_TYPES.map(
       (o) => `<option value="${esc(o.value)}">${esc(o.label)} (${esc(o.hint)})</option>`
     ).join('');
+
+    // Tipos de fuente (cliente + admin)
+    const filterSource = document.getElementById('filterSourceTypeSelect');
+    const fieldSourceType = document.getElementById('fieldSourceType');
+    filterSource.innerHTML =
+      '<option value="">Todas las fuentes</option>' +
+      Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    fieldSourceType.innerHTML =
+      '<option value="">Sin especificar</option>' +
+      Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   }
 
   function populateDynamicStoreSelect() {
@@ -300,7 +338,15 @@
   function hasActiveFilters() {
     const f = state.filters;
     return Boolean(
-      f.query || f.category || f.sector || f.store || f.offerType || f.status || f.onlyTne || f.onlyFavorites
+      f.query ||
+        f.category ||
+        f.sector ||
+        f.store ||
+        f.offerType ||
+        f.sourceType ||
+        f.status ||
+        f.onlyTne ||
+        f.onlyFavorites
     );
   }
 
@@ -309,6 +355,7 @@
     document.getElementById('filterSectorSelect').value = state.filters.sector;
     document.getElementById('filterStoreSelect').value = state.filters.store;
     document.getElementById('filterOfferTypeSelect').value = state.filters.offerType;
+    document.getElementById('filterSourceTypeSelect').value = state.filters.sourceType;
     document.getElementById('filterStatusSelect').value = state.filters.status;
     document.getElementById('sortSelect').value = state.filters.sortBy;
 
@@ -357,6 +404,7 @@
     if (state.filters.sector) summaryParts.push(state.filters.sector);
     if (state.filters.store) summaryParts.push(state.filters.store);
     if (state.filters.offerType) summaryParts.push(offerTypeLabel(state.filters.offerType));
+    if (state.filters.sourceType) summaryParts.push(`Fuente: ${state.filters.sourceType}`);
     if (state.filters.onlyTne) summaryParts.push('Solo TNE');
     if (state.filters.onlyFavorites) summaryParts.push('Guardados');
     if (state.filters.status) summaryParts.push(`Estado: ${state.filters.status.replace('_', ' ')}`);
@@ -388,6 +436,7 @@
       sector: '',
       store: '',
       offerType: '',
+      sourceType: '',
       status: '',
       onlyTne: false,
       onlyFavorites: false,
@@ -419,6 +468,9 @@
 
     const mapsUrl = safeHref(coupon.mapsUrl);
     const contactUrl = safeHref(coupon.contactUrl);
+    const sourceUrl = safeHref(coupon.sourceUrl);
+    const sourceDisplay =
+      [coupon.sourceType, coupon.source].filter(Boolean).join(' · ') || 'No especificada';
     const cuposText =
       coupon.maxRedemptions > 0
         ? `${coupon.redemptionCount} usados de ${coupon.maxRedemptions} (${Math.max(0, coupon.maxRedemptions - coupon.redemptionCount)} disp.)`
@@ -476,6 +528,13 @@
           <div class="info-cell-label">Vigencia y cupos</div>
           <div class="info-cell-val">Hasta ${esc(formatDisplayDate(coupon.expiresAt))} · ${esc(cuposText)}</div>
         </div>
+        <div class="info-cell" style="grid-column: 1 / -1;">
+          <div class="info-cell-label">Fuente / Origen del cupón</div>
+          <div class="info-cell-val">
+            ${sourceIcon(coupon.sourceType)} ${esc(sourceDisplay)}
+            ${sourceUrl ? ` — <a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver fuente original ↗</a>` : ''}
+          </div>
+        </div>
       </div>
 
       ${coupon.notes ? `<div class="modal-notes"><strong>Condiciones:</strong> ${esc(coupon.notes)}</div>` : ''}
@@ -483,6 +542,7 @@
       <div class="modal-links">
         ${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Abrir en Google Maps</a>` : ''}
         ${contactUrl ? `<a class="btn" href="${esc(contactUrl)}" target="_blank" rel="noopener noreferrer">💬 ${esc(coupon.contactLabel || 'Contacto / Redes')}</a>` : ''}
+        ${sourceUrl && sourceUrl !== contactUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">🔗 Ver fuente original</a>` : ''}
         <button class="btn btn-ghost" type="button" id="modalGoValidateBtn">Ir a validar en Admin →</button>
       </div>
     `;
@@ -656,6 +716,9 @@
       mapsUrl: document.getElementById('fieldMapsUrl').value.trim(),
       contactLabel: document.getElementById('fieldContactLabel').value.trim(),
       contactUrl: document.getElementById('fieldContactUrl').value.trim(),
+      sourceType: document.getElementById('fieldSourceType').value,
+      source: document.getElementById('fieldSource').value.trim(),
+      sourceUrl: document.getElementById('fieldSourceUrl').value.trim(),
       notes: document.getElementById('fieldNotes').value.trim(),
       requiresStudentId: document.getElementById('fieldRequiresStudentId').checked,
       active: document.getElementById('fieldActive').checked,
@@ -728,6 +791,9 @@
     document.getElementById('fieldMapsUrl').value = c.mapsUrl || '';
     document.getElementById('fieldContactLabel').value = c.contactLabel || '';
     document.getElementById('fieldContactUrl').value = c.contactUrl || '';
+    document.getElementById('fieldSourceType').value = c.sourceType || '';
+    document.getElementById('fieldSource').value = c.source || '';
+    document.getElementById('fieldSourceUrl').value = c.sourceUrl || '';
     document.getElementById('fieldNotes').value = c.notes || '';
     document.getElementById('fieldRequiresStudentId').checked = Boolean(c.requiresStudentId);
     document.getElementById('fieldActive').checked = c.active !== false;
@@ -786,7 +852,9 @@
     const soonDays = store.getCatalog().settings.expiringSoonDays;
     const rows = store.getCoupons().filter((c) => {
       if (!q) return true;
-      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category}`.toLowerCase().includes(q);
+      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category} ${c.sourceType} ${c.source}`
+        .toLowerCase()
+        .includes(q);
     });
 
     if (rows.length === 0) {
@@ -799,12 +867,14 @@
         const st = StoreLib.getCouponStatus(c, new Date(), soonDays);
         const cupos = c.maxRedemptions > 0 ? `${c.redemptionCount}/${c.maxRedemptions}` : `${c.redemptionCount}/∞`;
         const isPendingDel = state.pendingDeleteId === c.id;
+        const sourceSummary = [c.sourceType, c.source].filter(Boolean).join(' · ');
         return `
           <tr>
             <td><span class="code-chip">${esc(c.code)}</span></td>
             <td>
               <strong>${esc(c.store)}</strong>
               <div style="color:var(--muted); font-size:12.5px;">${esc(c.title)}</div>
+              ${sourceSummary ? `<div style="color:var(--text-secondary); font-size:11.5px; margin-top:2px;">${sourceIcon(c.sourceType)} ${esc(sourceSummary)}</div>` : ''}
             </td>
             <td>${esc(c.sector)}</td>
             <td>
@@ -909,6 +979,11 @@
 
     document.getElementById('filterOfferTypeSelect').addEventListener('change', (e) => {
       state.filters.offerType = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterSourceTypeSelect').addEventListener('change', (e) => {
+      state.filters.sourceType = e.target.value;
       renderClient();
     });
 
