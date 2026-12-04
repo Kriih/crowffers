@@ -1,0 +1,4831 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowffers — Cupones y Ofertas de Verano en Valparaíso, Chile</title>
+  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con QR y código de barras offline." />
+  <style>
+/* ==========================================================================
+   Crowffers — Estilos Base Re-tematizables (Valparaíso, Chile)
+   Cambia las variables en :root y [data-theme="dark"] para adaptar
+   rápidamente la identidad visual completa de Crowffers.
+   ========================================================================== */
+
+:root {
+  /* Colores principales (Paleta Costera Valparaíso) */
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0ede6;
+  --surface-hover: #eae5dc;
+  --text: #132030;
+  --text-secondary: #394b60;
+  --muted: #5d6e82;
+  --border: #dfd9ce;
+  --border-strong: #cbc3b4;
+
+  /* Marca */
+  --primary: #0b5fd6;
+  --primary-hover: #084db0;
+  --primary-soft: #e7f0ff;
+  --accent: #e05a2b;
+  --accent-hover: #c5491e;
+  --accent-soft: #ffefe8;
+
+  /* Estados */
+  --success: #0d8255;
+  --success-soft: #e5f6ee;
+  --warning: #a85f00;
+  --warning-soft: #fff3db;
+  --danger: #c4303e;
+  --danger-soft: #fdebed;
+  --neutral-badge-bg: #e7eaef;
+  --neutral-badge-fg: #4b5a6c;
+
+  /* Tipografía y radios */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 6px rgba(19, 32, 48, 0.05);
+  --shadow-md: 0 8px 24px rgba(19, 32, 48, 0.08);
+  --shadow-lg: 0 20px 50px rgba(19, 32, 48, 0.18);
+
+  --container-max: 1180px;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1621;
+  --surface: #152030;
+  --surface-alt: #1c2a3e;
+  --surface-hover: #23344d;
+  --text: #eef3f9;
+  --text-secondary: #c7d4e3;
+  --muted: #93a6bc;
+  --border: #263850;
+  --border-strong: #354c6b;
+
+  --primary: #5298ff;
+  --primary-hover: #70abff;
+  --primary-soft: rgba(82, 152, 255, 0.16);
+  --accent: #ff7e4f;
+  --accent-hover: #ff946d;
+  --accent-soft: rgba(255, 126, 79, 0.16);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.15);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.15);
+  --neutral-badge-bg: #243347;
+  --neutral-badge-fg: #a9bbd0;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Barra superior (Sticky Header)
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Selector directo Cliente / Admin (Sin PIN) */
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+}
+
+.mode-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-btn[data-mode="admin"].active {
+  color: var(--accent);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Botones reutilizables
+   ========================================================================== */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.btn-icon {
+  padding: 8px 10px;
+}
+
+/* ==========================================================================
+   Contenedor principal y vistas
+   ========================================================================== */
+.main-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 22px 18px 64px;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.active {
+  display: block;
+  animation: fadeSlide 0.2s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Encabezado compacto Vista Cliente + Alerta Por Vencer
+   ========================================================================== */
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.catalog-header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 3.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.catalog-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 620px;
+}
+
+.quick-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 102px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-chip-val {
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat-chip-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.stat-chip.warn .stat-chip-val {
+  color: var(--warning);
+}
+
+/* Banner de urgencia (<= 7 días) */
+.expiring-banner {
+  background: var(--warning-soft);
+  border: 1px solid rgba(168, 95, 0, 0.24);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.expiring-banner[hidden] {
+  display: none;
+}
+
+.expiring-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.expiring-banner-text strong {
+  color: var(--warning);
+}
+
+/* ==========================================================================
+   Barra de búsqueda y filtros
+   ========================================================================== */
+.filters-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  font-size: 14px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.search-input:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+  outline: none;
+}
+
+.toggle-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toggle-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.toggle-pill:hover {
+  border-color: var(--primary);
+}
+
+.toggle-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.toggle-pill.fav-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Chips de categorías */
+.category-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.cat-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.cat-chip.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+/* Filtros secundarios */
+.selects-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.field-select {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.field-select:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  outline: none;
+}
+
+.results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.results-meta strong {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Grilla de Cupones (Diseño Ticket)
+   ========================================================================== */
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.coupon-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.coupon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.coupon-card.is-unavailable {
+  opacity: 0.72;
+}
+
+.coupon-card.is-unavailable:hover {
+  opacity: 0.92;
+}
+
+.coupon-top {
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coupon-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.coupon-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.coupon-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.fav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fav-btn.saved {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.discount-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.discount-hero {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.coupon-card.is-soon .discount-hero {
+  color: var(--accent);
+}
+
+.coupon-card.is-unavailable .discount-hero {
+  color: var(--muted);
+}
+
+.coupon-store {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.coupon-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-activo {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-por_vencer {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.badge-vencido,
+.badge-agotado {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge-inactivo {
+  background: var(--neutral-badge-bg);
+  color: var(--neutral-badge-fg);
+}
+
+.badge-tne {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-group {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-sector {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Separador perforado tipo cupón */
+.ticket-divider {
+  position: relative;
+  border-top: 1.5px dashed var(--border-strong);
+  margin: 0 14px;
+  height: 1px;
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.ticket-divider::before {
+  left: -23px;
+}
+
+.ticket-divider::after {
+  right: -23px;
+}
+
+.coupon-bottom {
+  padding: 13px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.coupon-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.coupon-detail-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cupos-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cupos-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cupos-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.cupos-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.cupos-fill.low {
+  background: var(--warning);
+}
+
+.cupos-fill.full {
+  background: var(--danger);
+}
+
+.coupon-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.code-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estado vacío */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 44px 20px;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Modal de Canje (QR + Code 128 + Links + Copiar)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 18, 30, 0.62);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  animation: modalPop 0.18s ease;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-head-info h2 {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.modal-store-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.modal-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-discount-banner {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-discount-val {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.code-copy-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface-alt);
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.code-copy-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+/* Paneles escaneables (siempre fondo blanco para lectura segura) */
+.codes-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.scan-panel {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.scan-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #52637a;
+}
+
+.scan-svg-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scan-svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.info-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.info-cell-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.info-cell-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 3px;
+  color: var(--text);
+}
+
+.modal-notes {
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Vista Administrador
+   ========================================================================== */
+.admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.admin-header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-card-value {
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.kpi-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.panel-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Validador de canjes */
+.validator-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.validator-input {
+  flex: 1 1 240px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.validator-input:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+  outline: none;
+}
+
+.validator-result {
+  margin-top: 14px;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.validator-result[hidden] {
+  display: none;
+}
+
+.validator-result.is-valid {
+  background: var(--success-soft);
+  border-color: rgba(13, 130, 85, 0.35);
+}
+
+.validator-result.is-invalid {
+  background: var(--danger-soft);
+  border-color: rgba(196, 48, 62, 0.35);
+}
+
+/* Editor CRUD + Vista previa en vivo */
+.crud-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="date"],
+.form-field input[type="url"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  font-size: 13.5px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+  outline: none;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.checkbox-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
+/* Columna Vista Previa */
+.preview-sticky {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.preview-codes-mini {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+}
+
+/* Tabla de gestión Admin */
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  background: var(--surface-alt);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Toast y Footer
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+.toast {
+  background: var(--text);
+  color: var(--surface);
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: fadeSlide 0.2s ease;
+}
+
+.toast.success {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.toast.error {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.app-footer {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 20px 18px 36px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 920px) {
+  .crud-layout {
+    grid-template-columns: 1fr;
+  }
+  .preview-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar-inner {
+    padding: 10px 14px;
+  }
+  .mode-switch {
+    order: 3;
+    width: 100%;
+  }
+  .mode-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .codes-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .coupon-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-codes-mini {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .topbar,
+  .filters-shell,
+  .expiring-banner,
+  .toast-container,
+  .app-footer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Barra superior con selector directo Cliente / Admin (Sin PIN) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Volver al catálogo de Crowffers">
+        <span class="brand-mark" aria-hidden="true">Cr</span>
+        <span class="brand-text">
+          <span class="brand-name">Crowffers</span>
+          <span class="brand-sub">Valparaíso · Verano CLP $</span>
+        </span>
+      </button>
+
+      <nav class="mode-switch" role="tablist" aria-label="Modo de la aplicación">
+        <button
+          class="mode-btn active"
+          id="modeClientBtn"
+          data-mode="client"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="clientView"
+        >
+          Explorar
+        </button>
+        <button
+          class="mode-btn"
+          id="modeAdminBtn"
+          data-mode="admin"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="adminView"
+        >
+          Administrar
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="topFavoritesBtn" type="button" title="Ver mis cupones guardados">
+          ♥ <span id="topFavoritesCount">0</span>
+        </button>
+        <a class="btn btn-sm" href="plan-crowffers.html" title="Ver Plan de Implementación">
+          Plan
+        </a>
+        <button class="btn btn-sm btn-icon" id="themeToggleBtn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ===================================================================
+         VISTA CLIENTE / CATÁLOGO
+         =================================================================== -->
+    <section class="view-panel active" id="clientView" role="tabpanel" aria-labelledby="modeClientBtn">
+      <div class="catalog-header">
+        <div>
+          <h1>Cupones de verano en Valparaíso</h1>
+          <p class="catalog-lead">
+            Picadas, cafés de cerro, panoramas y ofertas grupales Crowffer en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
+          </p>
+        </div>
+        <div class="quick-stats" aria-label="Resumen rápido del catálogo">
+          <div class="stat-chip">
+            <span class="stat-chip-val" id="statAvailable">0</span>
+            <span class="stat-chip-label">Disponibles</span>
+          </div>
+          <div class="stat-chip warn">
+            <span class="stat-chip-val" id="statExpiring">0</span>
+            <span class="stat-chip-label">Por vencer (&le;7d)</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-val" id="statSaved">0</span>
+            <span class="stat-chip-label">Guardados</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerta de cupones próximos a vencer (<= 7 días) -->
+      <div class="expiring-banner" id="expiringBanner" hidden>
+        <div class="expiring-banner-text">
+          <span aria-hidden="true">⏳</span>
+          <span id="expiringBannerMsg"></span>
+        </div>
+        <button class="btn btn-sm btn-accent" id="filterExpiringQuickBtn" type="button">
+          Ver por vencer
+        </button>
+      </div>
+
+      <!-- Buscador y filtros combinados -->
+      <section class="filters-shell" aria-label="Filtros del catálogo">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="clientSearchInput"
+              class="search-input"
+              placeholder="Buscar tienda, oferta, barrio o código (ej. completos, Cerro Alegre, TNE)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="toggle-pills">
+            <button class="toggle-pill" id="filterTneBtn" type="button" aria-pressed="false">
+              🎓 Solo TNE
+            </button>
+            <button class="toggle-pill fav-pill" id="filterFavBtn" type="button" aria-pressed="false">
+              ♥ Guardados
+            </button>
+            <button class="btn btn-ghost btn-sm" id="clearFiltersBtn" type="button" hidden>
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Categorías rápidas -->
+        <div class="category-strip" id="categoryStrip" role="group" aria-label="Filtrar por categoría"></div>
+
+        <!-- Filtros por sector, tienda, tipo de oferta, estado y orden -->
+        <div class="selects-row">
+          <select id="filterSectorSelect" class="field-select" aria-label="Filtrar por sector o barrio">
+            <option value="">Todos los sectores</option>
+          </select>
+
+          <select id="filterStoreSelect" class="field-select" aria-label="Filtrar por tienda">
+            <option value="">Todas las tiendas</option>
+          </select>
+
+          <select id="filterOfferTypeSelect" class="field-select" aria-label="Filtrar por tipo de oferta">
+            <option value="">Todos los tipos de oferta</option>
+          </select>
+
+          <select id="filterStatusSelect" class="field-select" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="disponible">Solo disponibles</option>
+            <option value="por_vencer">Por vencer (&le;7 días)</option>
+            <option value="activo">Activos (&gt;7 días)</option>
+            <option value="agotado">Agotados</option>
+            <option value="vencido">Vencidos</option>
+            <option value="inactivo">Inactivos</option>
+          </select>
+
+          <select id="sortSelect" class="field-select" aria-label="Ordenar cupones">
+            <option value="recommended">Orden: Recomendados</option>
+            <option value="expiring">Orden: Próximos a vencer</option>
+            <option value="newest">Orden: Más recientes</option>
+            <option value="az">Orden: Tienda (A–Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="results-meta">
+        <span id="resultsCountLabel">Cargando cupones...</span>
+        <span id="activeFiltersSummary"></span>
+      </div>
+
+      <!-- Grilla de tarjetas de cupones -->
+      <div class="coupon-grid" id="couponGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA ADMINISTRADOR (SIN PIN)
+         =================================================================== -->
+    <section class="view-panel" id="adminView" role="tabpanel" aria-labelledby="modeAdminBtn">
+      <div class="admin-stack">
+        <div class="admin-header">
+          <div>
+            <h2 style="font-size: clamp(22px, 3vw, 28px); margin: 0 0 4px;">Administración Crowffers</h2>
+            <p class="catalog-lead">
+              Gestiona cupones, valida canjes en caja e importa o exporta <code>cupones.json</code> para respaldar en Google Drive.
+            </p>
+          </div>
+          <div class="admin-toolbar">
+            <button class="btn btn-primary" id="exportJsonBtn" type="button">⬇ Exportar cupones.json</button>
+            <button class="btn" id="importJsonBtn" type="button">⬆ Importar JSON</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+            <button class="btn btn-danger" id="resetSeedBtn" type="button">↺ Restaurar muestra</button>
+          </div>
+        </div>
+
+        <!-- Métricas rápidas -->
+        <div class="kpi-strip" id="adminKpiStrip" aria-label="Métricas del catálogo">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Total cupones</div>
+            <div class="kpi-card-value" id="kpiTotal">0</div>
+            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo local</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Disponibles</div>
+            <div class="kpi-card-value" id="kpiAvailable" style="color: var(--success);">0</div>
+            <div class="kpi-card-sub" id="kpiInactiveSub">Activos + por vencer</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Por vencer (&le;7d)</div>
+            <div class="kpi-card-value" id="kpiExpiring" style="color: var(--warning);">0</div>
+            <div class="kpi-card-sub">Atención próxima semana</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Canjes acumulados</div>
+            <div class="kpi-card-value" id="kpiRedemptions" style="color: var(--primary);">0</div>
+            <div class="kpi-card-sub" id="kpiExpiredSub">Registrados en catálogo</div>
+          </div>
+        </div>
+
+        <!-- Validador de canjes -->
+        <section class="panel-card" aria-labelledby="validatorHeading">
+          <h2 id="validatorHeading">Validador de canjes en local</h2>
+          <p class="panel-desc">
+            Ingresa o escanea el código del cupón para verificar vigencia, TNE y cupos disponibles antes de confirmar el canje.
+          </p>
+          <form class="validator-form" id="validatorForm">
+            <input
+              type="text"
+              id="validatorCodeInput"
+              class="validator-input"
+              placeholder="Ej. COMPLETO2X1"
+              list="couponCodesDatalist"
+              autocomplete="off"
+              aria-label="Código del cupón a validar"
+            />
+            <datalist id="couponCodesDatalist"></datalist>
+            <button class="btn btn-primary" id="validatorCheckBtn" type="submit">Verificar código</button>
+            <button class="btn btn-ghost" id="validatorClearBtn" type="button">Limpiar</button>
+          </form>
+          <div class="validator-result" id="validatorResult" hidden></div>
+        </section>
+
+        <!-- Editor CRUD + Vista previa en vivo -->
+        <section class="panel-card" aria-labelledby="editorHeading">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:4px;">
+            <h2 id="editorHeading">Crear nuevo cupón</h2>
+            <button class="btn btn-sm" id="newCouponResetBtn" type="button" hidden>+ Volver a nuevo cupón</button>
+          </div>
+          <p class="panel-desc" id="editorSubheading">
+            Completa los datos de la oferta y revisa cómo se verá la tarjeta junto a su QR y código de barras en tiempo real.
+          </p>
+
+          <div class="crud-layout">
+            <form id="couponForm" class="form-grid" novalidate>
+              <input type="hidden" id="fieldId" />
+
+              <div class="form-field">
+                <label for="fieldCode">Código del cupón *</label>
+                <input type="text" id="fieldCode" placeholder="EJ: COMPLETO2X1" required maxlength="32" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldStore">Tienda / Local *</label>
+                <input type="text" id="fieldStore" placeholder="Ej. Fuente Porteña" required />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldTitle">Título de la oferta *</label>
+                <input type="text" id="fieldTitle" placeholder="Ej. 2x1 en Completos Italianos XL" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldCategory">Categoría *</label>
+                <select id="fieldCategory" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldSector">Sector / Barrio *</label>
+                <select id="fieldSector" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldOfferType">Tipo de oferta *</label>
+                <select id="fieldOfferType" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldDiscountValue">Valor numérico (opcional, % o CLP)</label>
+                <input type="number" id="fieldDiscountValue" min="0" step="1" placeholder="Ej. 25 o 2000" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldDiscountLabel">Etiqueta destacada (auto o manual)</label>
+                <input type="text" id="fieldDiscountLabel" placeholder="Ej. 25% OFF, 2x1, Combo $3.990" />
+              </div>
+
+              <div class="form-field" id="groupMinFieldWrap">
+                <label for="fieldGroupMinPeople">Mínimo de personas (Grupal Crowffer)</label>
+                <input type="number" id="fieldGroupMinPeople" min="2" max="20" placeholder="Ej. 3" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMinPurchase">Compra mínima (CLP $)</label>
+                <input type="number" id="fieldMinPurchase" min="0" step="500" value="0" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldChannel">Canal de canje</label>
+                <select id="fieldChannel">
+                  <option value="presencial">Presencial en local</option>
+                  <option value="online">Online / Delivery</option>
+                  <option value="ambos">Presencial y Online</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldExpiresAt">Fecha de vencimiento *</label>
+                <input type="date" id="fieldExpiresAt" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldValidSchedule">Horario válido</label>
+                <input type="text" id="fieldValidSchedule" placeholder="Ej. Lun a Jue · 12:00 a 21:00" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMaxRedemptions">Cupo máximo (0 = ilimitado)</label>
+                <input type="number" id="fieldMaxRedemptions" min="0" step="1" value="50" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldRedemptionCount">Canjes usados</label>
+                <input type="number" id="fieldRedemptionCount" min="0" step="1" value="0" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldAddress">Dirección / Referencia</label>
+                <input type="text" id="fieldAddress" placeholder="Ej. Av. Ecuador 142, Valparaíso" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMapsUrl">Enlace Google Maps</label>
+                <input type="url" id="fieldMapsUrl" placeholder="https://maps.google.com/?q=..." />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldContactLabel">Etiqueta Instagram / WhatsApp</label>
+                <input type="text" id="fieldContactLabel" placeholder="Ej. @fuenteportena" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldContactUrl">Enlace Instagram / WhatsApp</label>
+                <input type="url" id="fieldContactUrl" placeholder="https://instagram.com/... o https://wa.me/..." />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldNotes">Condiciones y notas</label>
+                <textarea id="fieldNotes" placeholder="Detalles de canje, restricciones o beneficios extra..."></textarea>
+              </div>
+
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldRequiresStudentId" />
+                  🎓 Requiere TNE / credencial U
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldActive" checked />
+                  Cupón activo
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldFeatured" />
+                  ★ Destacado en catálogo
+                </label>
+              </div>
+
+              <div class="form-error" id="formErrorBox" hidden role="alert"></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" id="saveCouponBtn" type="submit">Guardar cupón</button>
+                <button class="btn" id="cancelEditBtn" type="button">Limpiar formulario</button>
+              </div>
+            </form>
+
+            <!-- Vista previa en vivo -->
+            <aside class="preview-sticky" aria-label="Vista previa en vivo del cupón">
+              <span class="preview-label">Vista previa en vivo</span>
+              <div id="livePreviewCard"></div>
+              <div class="preview-codes-mini">
+                <div class="scan-panel">
+                  <span class="scan-panel-title">QR Offline</span>
+                  <div class="scan-svg-wrap" id="livePreviewQr"></div>
+                </div>
+                <div class="scan-panel">
+                  <span class="scan-panel-title">Code 128</span>
+                  <div class="scan-svg-wrap" id="livePreviewBarcode"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Tabla de gestión -->
+        <section class="panel-card" aria-labelledby="tableHeading">
+          <div class="table-controls">
+            <div>
+              <h2 id="tableHeading">Catálogo completo</h2>
+              <p class="panel-desc" style="margin-bottom:0;">Activa, edita, prueba el modal de canje o elimina cupones.</p>
+            </div>
+            <input
+              type="search"
+              id="adminTableSearch"
+              class="search-input"
+              style="max-width: 280px; padding-left: 14px;"
+              placeholder="Filtrar tabla por tienda o código..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Tienda y oferta</th>
+                  <th>Sector</th>
+                  <th>Estado / Vence</th>
+                  <th>Cupos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Crowffers · Catálogo de cupones universitarios · Valparaíso, Chile · 100% Offline</span>
+    <span>
+      <a href="plan-crowffers.html">Ver plan interactivo</a> ·
+      <a href="index.html">Versión modular</a>
+    </span>
+  </footer>
+
+  <!-- Modal de Canje -->
+  <div class="modal-backdrop" id="redeemModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <div class="modal-store-label" id="modalStore"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="btn btn-sm btn-icon" id="closeModalBtn" type="button" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Versión autocontenida (1 solo archivo, 100% offline) -->
+  <!-- Inlined: js/seed-data.js -->
+  <script>
+/**
+ * Crowffers — Datos semilla compatibles con file:// (sin CORS)
+ * Genera fechas relativas a la fecha actual del navegador para que los
+ * estados de muestra (por vencer en 2, 3 y 5 días, activos, agotado y vencido)
+ * siempre sean visibles sin importar cuándo se abra la aplicación.
+ */
+(function (root, factory) {
+  const exportsObj = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = exportsObj;
+  }
+  root.CrowffersSeed = exportsObj;
+})(typeof globalThis !== 'undefined' ? globalThis : window, function () {
+  const CATEGORIES = [
+    'Comida Rápida y Picadas',
+    'Cafés y Helados',
+    'Panoramas y Cultura',
+    'Ropa y Vintage',
+    'Playa y Deporte',
+    'Servicios y Extras'
+  ];
+
+  const SECTORS = [
+    'Cerro Alegre',
+    'Cerro Concepción',
+    'Plan / Bellavista',
+    'Plaza Victoria / Pedro Montt',
+    'Playa Ancha',
+    'Viña Centro',
+    'Reñaca',
+    'Online / Delivery'
+  ];
+
+  const OFFER_TYPES = [
+    { value: 'percentage', label: '% OFF', hint: 'Ej. 25% OFF' },
+    { value: 'fixed', label: 'Monto fijo CLP', hint: 'Ej. $2.000 OFF' },
+    { value: '2x1', label: '2x1 con amigos', hint: 'Ej. 2x1' },
+    { value: 'freebie', label: 'Extra gratis', hint: 'Ej. Topping gratis' },
+    { value: 'combo', label: 'Combo / Precio U', hint: 'Ej. Combo $3.990' },
+    { value: 'group', label: 'Grupal "Crowffer"', hint: 'Ej. 30% OFF · 3+ amigos' }
+  ];
+
+  function addDaysISO(baseDate, days) {
+    const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+    d.setDate(d.getDate() + days);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function createSeedCatalog(referenceDate) {
+    const now = referenceDate instanceof Date ? referenceDate : new Date();
+    const nowISO = now.toISOString();
+
+    return {
+      schemaVersion: '1.1',
+      updatedAt: nowISO,
+      settings: {
+        appName: 'Crowffers',
+        city: 'Valparaíso, Chile',
+        currency: 'CLP',
+        expiringSoonDays: 7
+      },
+      coupons: [
+        {
+          id: 'crw-001',
+          code: 'COMPLETO2X1',
+          title: '2x1 en Completos Italianos XL',
+          store: 'Fuente Porteña',
+          category: 'Comida Rápida y Picadas',
+          sector: 'Plan / Bellavista',
+          offerType: '2x1',
+          discountValue: null,
+          discountLabel: '2x1',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Lun a Jue · 12:00 a 21:00',
+          address: 'Av. Ecuador 142, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Av+Ecuador+142+Valparaiso+Chile',
+          contactUrl: 'https://instagram.com/fuenteportena.valpo',
+          contactLabel: '@fuenteportena.valpo',
+          expiresAt: addDaysISO(now, 3),
+          maxRedemptions: 80,
+          redemptionCount: 22,
+          active: true,
+          featured: true,
+          notes: 'Mostrando TNE o credencial universitaria vigente. Aplica para consumo en local o retiro.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-002',
+          code: 'CHORRI3AMIGOS',
+          title: '3+ amigos: 30% OFF en Chorrillana Gigante',
+          store: 'Chorrillana del Puerto',
+          category: 'Comida Rápida y Picadas',
+          sector: 'Plaza Victoria / Pedro Montt',
+          offerType: 'group',
+          discountValue: 30,
+          discountLabel: '30% OFF · 3+ amigos',
+          groupMinPeople: 3,
+          minPurchase: 0,
+          requiresStudentId: false,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Mar a Dom · 18:00 a 00:30',
+          address: 'Av. Pedro Montt 1845, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Av+Pedro+Montt+Valparaiso+Chile',
+          contactUrl: 'https://instagram.com/chorrillanadelpuerto',
+          contactLabel: '@chorrillanadelpuerto',
+          expiresAt: addDaysISO(now, 86),
+          maxRedemptions: 120,
+          redemptionCount: 34,
+          active: true,
+          featured: true,
+          notes: 'Oferta grupal Crowffer: válida para mesas de 3 o más personas en Chorrillana Gigante clásica o mechada.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-003',
+          code: 'MIRADOR3990',
+          title: 'Café helado + brownie a $3.990',
+          store: 'Café Mirador Alegre',
+          category: 'Cafés y Helados',
+          sector: 'Cerro Alegre',
+          offerType: 'combo',
+          discountValue: 3990,
+          discountLabel: 'Combo $3.990',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Lun a Vie · 10:00 a 19:30',
+          address: 'Montealegre 385, Cerro Alegre, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Montealegre+Cerro+Alegre+Valparaiso',
+          contactUrl: 'https://instagram.com/cafemiradoralegre',
+          contactLabel: '@cafemiradoralegre',
+          expiresAt: addDaysISO(now, 5),
+          maxRedemptions: 60,
+          redemptionCount: 19,
+          active: true,
+          featured: true,
+          notes: 'Incluye iced latte o cold brew (leche normal o avena) + brownie artesanal. Presentar TNE.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-004',
+          code: 'GELATOFREE',
+          title: 'Topping o barquillo artesanal gratis',
+          store: 'Gelato Concepción',
+          category: 'Cafés y Helados',
+          sector: 'Cerro Concepción',
+          offerType: 'freebie',
+          discountValue: null,
+          discountLabel: 'Extra Gratis',
+          groupMinPeople: null,
+          minPurchase: 3500,
+          requiresStudentId: false,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Todos los días · 12:30 a 21:00',
+          address: 'Paseo Gervasoni 412, Cerro Concepción, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Paseo+Gervasoni+Cerro+Concepcion+Valparaiso',
+          contactUrl: 'https://instagram.com/gelatoconcepcion',
+          contactLabel: '@gelatoconcepcion',
+          expiresAt: addDaysISO(now, 73),
+          maxRedemptions: 0,
+          redemptionCount: 41,
+          active: true,
+          featured: false,
+          notes: 'Por la compra de cualquier helado simple o doble desde $3.500, llévate barquillo artesanal o topping premium gratis.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-005',
+          code: 'INSOMNIA2X1',
+          title: '2x1 en funciones de verano trasnoche',
+          store: 'Cine Insomnia / Sala Indie',
+          category: 'Panoramas y Cultura',
+          sector: 'Plan / Bellavista',
+          offerType: '2x1',
+          discountValue: null,
+          discountLabel: '2x1 Entradas',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Vie y Sáb · Funciones 22:30',
+          address: 'Condell 1585, Teatro Condell, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Teatro+Condell+Valparaiso+Chile',
+          contactUrl: 'https://instagram.com/insomniacine',
+          contactLabel: '@insomniacine',
+          expiresAt: addDaysISO(now, 96),
+          maxRedemptions: 100,
+          redemptionCount: 27,
+          active: true,
+          featured: true,
+          notes: 'Válido en boletería hasta 15 minutos antes de la función. Sujeto a disponibilidad de butacas con TNE.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-006',
+          code: 'BAHIA2000',
+          title: '$2.000 OFF en paseo por la bahía',
+          store: 'Lanchas Muelle Prat',
+          category: 'Panoramas y Cultura',
+          sector: 'Plan / Bellavista',
+          offerType: 'fixed',
+          discountValue: 2000,
+          discountLabel: '$2.000 OFF',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: false,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Todos los días · 10:30 a 19:00',
+          address: 'Muelle Prat, Embarcadero 2, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Muelle+Prat+Valparaiso+Chile',
+          contactUrl: 'https://wa.me/56900000001',
+          contactLabel: 'WhatsApp Muelle Prat',
+          expiresAt: addDaysISO(now, 2),
+          maxRedemptions: 50,
+          redemptionCount: 31,
+          active: true,
+          featured: false,
+          notes: 'Recorrido guiado de 35 minutos por la bahía de Valparaíso. Mostrar cupón antes de abordar.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-007',
+          code: 'VINTAGE25',
+          title: '25% OFF en poleras y chaquetas vintage',
+          store: 'Ropa Americana El Cerro',
+          category: 'Ropa y Vintage',
+          sector: 'Cerro Concepción',
+          offerType: 'percentage',
+          discountValue: 25,
+          discountLabel: '25% OFF',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Mar a Sáb · 11:30 a 20:00',
+          address: 'Almirante Montt 248, Cerro Concepción, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Almirante+Montt+Cerro+Concepcion+Valparaiso',
+          contactUrl: 'https://instagram.com/ropaamericanaelcerro',
+          contactLabel: '@ropaamericanaelcerro',
+          expiresAt: addDaysISO(now, 78),
+          maxRedemptions: 75,
+          redemptionCount: 18,
+          active: true,
+          featured: false,
+          notes: 'Aplica en toda la selección de poleras 90s, cortavientos y chaquetas denim. Mostrar TNE en caja.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-008',
+          code: 'COSTERA5000',
+          title: '$5.000 OFF sobre compras de $20.000',
+          store: 'Feria Costera Store',
+          category: 'Ropa y Vintage',
+          sector: 'Viña Centro',
+          offerType: 'fixed',
+          discountValue: 5000,
+          discountLabel: '$5.000 OFF',
+          groupMinPeople: null,
+          minPurchase: 20000,
+          requiresStudentId: false,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Lun a Sáb · 11:00 a 20:30',
+          address: 'Av. Valparaíso 520, Galería Costera, Viña del Mar',
+          mapsUrl: 'https://maps.google.com/?q=Av+Valparaiso+520+Vina+del+Mar',
+          contactUrl: 'https://instagram.com/feriacosterastore',
+          contactLabel: '@feriacosterastore',
+          expiresAt: addDaysISO(now, 87),
+          maxRedemptions: 90,
+          redemptionCount: 14,
+          active: true,
+          featured: false,
+          notes: 'No acumulable con remates finales. Válido en accesorios de verano, lentes, tote bags y prendas independientes.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-009',
+          code: 'SURFRENACA20',
+          title: '20% OFF en clase grupal o arriendo de tabla',
+          store: 'Valpo Surf School',
+          category: 'Playa y Deporte',
+          sector: 'Reñaca',
+          offerType: 'percentage',
+          discountValue: 20,
+          discountLabel: '20% OFF',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Todos los días · 09:00 a 18:30',
+          address: 'Sector 5, Playa Reñaca, Viña del Mar',
+          mapsUrl: 'https://maps.google.com/?q=Playa+Renaca+Sector+5+Vina+del+Mar',
+          contactUrl: 'https://instagram.com/valposurfschool',
+          contactLabel: '@valposurfschool',
+          expiresAt: addDaysISO(now, 101),
+          maxRedemptions: 60,
+          redemptionCount: 12,
+          active: true,
+          featured: true,
+          notes: 'Incluye traje neopreno y tabla softboard. Se recomienda reservar por WhatsApp o Instagram con 24h de anticipación.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-010',
+          code: 'BICIEXTRA1H',
+          title: '1 hora extra gratis en arriendo de bici',
+          store: 'Bici Paseo Costa',
+          category: 'Playa y Deporte',
+          sector: 'Playa Ancha',
+          offerType: 'freebie',
+          discountValue: null,
+          discountLabel: '+1h Gratis',
+          groupMinPeople: null,
+          minPurchase: 4500,
+          requiresStudentId: false,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Mar a Dom · 10:00 a 19:00',
+          address: 'Av. Altamirano 1240, Playa Ancha, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Av+Altamirano+Playa+Ancha+Valparaiso',
+          contactUrl: 'https://instagram.com/bicipaseocosta',
+          contactLabel: '@bicipaseocosta',
+          expiresAt: addDaysISO(now, 83),
+          maxRedemptions: 0,
+          redemptionCount: 9,
+          active: true,
+          featured: false,
+          notes: 'Al arrendar 1 hora de bicicleta urbana o cruiser por el borde costero, recibes 1 hora adicional gratis con casco y candado.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-011',
+          code: 'BARBERU6990',
+          title: 'Corte universitario a $6.990',
+          store: 'Barbería Puerto Nuevo',
+          category: 'Servicios y Extras',
+          sector: 'Plan / Bellavista',
+          offerType: 'combo',
+          discountValue: 6990,
+          discountLabel: 'Precio U $6.990',
+          groupMinPeople: null,
+          minPurchase: 0,
+          requiresStudentId: true,
+          redemptionChannel: 'presencial',
+          validSchedule: 'Lun a Vie · 10:00 a 17:00',
+          address: 'Blanco 1190, Local 4, Valparaíso',
+          mapsUrl: 'https://maps.google.com/?q=Calle+Blanco+Valparaiso+Chile',
+          contactUrl: 'https://instagram.com/barberiapuertonuevo',
+          contactLabel: '@barberiapuertonuevo',
+          expiresAt: addDaysISO(now, 68),
+          maxRedemptions: 40,
+          redemptionCount: 40,
+          active: true,
+          featured: false,
+          notes: 'Cupo mensual promocional para estudiantes con TNE. Incluye fade o corte clásico + lavado.',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        },
+        {
+          id: 'crw-012',
+          code: 'SUSHIVINA40',
+          title: '40% OFF en tablas de 30 piezas',
+          store: 'Sushi Express Viña',
+          category: 'Comida Rápida y Picadas',
+          sector: 'Online / Delivery',
+          offerType: 'percentage',
+          discountValue: 40,
+          discountLabel: '40% OFF',
+          groupMinPeople: null,
+          minPurchase: 12000,
+          requiresStudentId: false,
+          redemptionChannel: 'online',
+          validSchedule: 'Lun a Dom · 17:00 a 23:00',
+          address: 'Despacho en Viña del Mar y Valparaíso Plan',
+          mapsUrl: 'https://maps.google.com/?q=Vina+del+Mar+Centro+Chile',
+          contactUrl: 'https://wa.me/56900000012',
+          contactLabel: 'WhatsApp Pedidos',
+          expiresAt: addDaysISO(now, -9),
+          maxRedemptions: 100,
+          redemptionCount: 68,
+          active: true,
+          featured: false,
+          notes: 'Promoción flash de apertura (cupón de prueba vencido para validar filtros).',
+          createdAt: nowISO,
+          updatedAt: nowISO
+        }
+      ]
+    };
+  }
+
+  return {
+    CATEGORIES,
+    SECTORS,
+    OFFER_TYPES,
+    addDaysISO,
+    createSeedCatalog
+  };
+});
+
+  </script>
+
+  <!-- Inlined: js/codes.js -->
+  <script>
+/**
+ * Crowffers — Generador 100% Offline de QR Code (ISO/IEC 18004) y Code 128 (ISO/IEC 15417) en SVG
+ * Sin dependencias externas ni acceso a red.
+ */
+(function (root, factory) {
+  const exportsObj = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = exportsObj;
+  }
+  root.CrowffersCodes = exportsObj;
+})(typeof globalThis !== 'undefined' ? globalThis : window, function () {
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* =========================================================================
+   * 1. CODE 128 (Set B) — ISO/IEC 15417
+   * ========================================================================= */
+  const CODE128_PATTERNS = [
+    '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+    '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+    '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+    '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+    '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+    '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+    '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+    '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+    '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+    '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+    '114131','311141','411131','211412','211214','211232','2331112'
+  ];
+
+  function sanitizeCode128Text(raw) {
+    const clean = String(raw == null ? '' : raw)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\x20-\x7E]/g, '')
+      .trim();
+    return clean || 'CROWFFERS';
+  }
+
+  function encodeCode128B(rawText) {
+    const text = sanitizeCode128Text(rawText);
+    const START_B = 104;
+    const STOP = 106;
+    const codes = [START_B];
+    let checksum = START_B;
+
+    for (let i = 0; i < text.length; i++) {
+      const value = text.charCodeAt(i) - 32;
+      codes.push(value);
+      checksum += value * (i + 1);
+    }
+
+    const checkValue = checksum % 103;
+    codes.push(checkValue);
+    codes.push(STOP);
+
+    const widths = codes.map((c) => CODE128_PATTERNS[c]).join('');
+    let totalModules = 0;
+    for (let i = 0; i < widths.length; i++) {
+      totalModules += Number(widths[i]);
+    }
+
+    return {
+      text,
+      codes,
+      checksum: checkValue,
+      widths,
+      totalModules
+    };
+  }
+
+  function generateCode128SVG(rawText, options) {
+    const opts = options || {};
+    const barHeight = opts.barHeight || 64;
+    const moduleWidth = opts.moduleWidth || 2;
+    const quietModules = opts.quietModules != null ? opts.quietModules : 10;
+    const showText = opts.showText !== false;
+    const encoded = encodeCode128B(rawText);
+
+    const totalModules = encoded.totalModules + quietModules * 2;
+    const width = totalModules * moduleWidth;
+    const topPad = 10;
+    const textArea = showText ? 24 : 10;
+    const height = topPad + barHeight + textArea;
+
+    let x = quietModules * moduleWidth;
+    let pathParts = [];
+
+    for (let i = 0; i < encoded.widths.length; i++) {
+      const w = Number(encoded.widths[i]) * moduleWidth;
+      if (i % 2 === 0) {
+        pathParts.push(`M${x},${topPad}h${w}v${barHeight}h-${w}z`);
+      }
+      x += w;
+    }
+
+    const labelEl = showText
+      ? `<text x="${width / 2}" y="${topPad + barHeight + 17}" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">${escapeXml(encoded.text)}</text>`
+      : '';
+
+    return [
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Código de barras Code 128: ${escapeXml(encoded.text)}" shape-rendering="crispEdges">`,
+      `<rect width="${width}" height="${height}" fill="#ffffff" rx="6"/>`,
+      `<path d="${pathParts.join('')}" fill="#111827"/>`,
+      labelEl,
+      `</svg>`
+    ].join('');
+  }
+
+  /* =========================================================================
+   * 2. QR CODE (ISO/IEC 18004, Byte Mode, ECC Level M, Versions 1..8)
+   * ========================================================================= */
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (function initGaloisField() {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) {
+      GF_EXP[i] = GF_EXP[i - 255];
+    }
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = [1];
+    for (let i = 0; i < degree; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecCount) {
+    const gen = rsGeneratorPoly(ecCount);
+    const rem = new Uint8Array(ecCount);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      for (let j = 0; j < ecCount - 1; j++) {
+        rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], factor);
+      }
+      rem[ecCount - 1] = gfMul(gen[ecCount], factor);
+    }
+    return rem;
+  }
+
+  // ECC Level M table (ISO/IEC 18004 Table 9), Versions 1..8
+  const QR_VERSIONS_M = [
+    null,
+    { version: 1, size: 21, totalData: 16, ecPerBlock: 10, groups: [[1, 16]], align: [] },
+    { version: 2, size: 25, totalData: 28, ecPerBlock: 16, groups: [[1, 28]], align: [6, 18] },
+    { version: 3, size: 29, totalData: 44, ecPerBlock: 26, groups: [[1, 44]], align: [6, 22] },
+    { version: 4, size: 33, totalData: 64, ecPerBlock: 18, groups: [[2, 32]], align: [6, 26] },
+    { version: 5, size: 37, totalData: 86, ecPerBlock: 24, groups: [[2, 43]], align: [6, 30] },
+    { version: 6, size: 41, totalData: 108, ecPerBlock: 16, groups: [[4, 27]], align: [6, 34] },
+    { version: 7, size: 45, totalData: 124, ecPerBlock: 18, groups: [[4, 31]], align: [6, 22, 38] },
+    { version: 8, size: 49, totalData: 154, ecPerBlock: 22, groups: [[2, 38], [2, 39]], align: [6, 24, 42] }
+  ];
+
+  function toUtf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const encoded = unescape(encodeURIComponent(str));
+    const bytes = [];
+    for (let i = 0; i < encoded.length; i++) {
+      bytes.push(encoded.charCodeAt(i));
+    }
+    return bytes;
+  }
+
+  function selectQrVersion(byteLen) {
+    // Byte mode header for V1..V9: 4 bits mode + 8 bits count = 12 bits (+4 terminator = 2 bytes overhead)
+    for (let v = 1; v < QR_VERSIONS_M.length; v++) {
+      const capacityBytes = QR_VERSIONS_M[v].totalData - 2;
+      if (byteLen <= capacityBytes) return QR_VERSIONS_M[v];
+    }
+    return QR_VERSIONS_M[QR_VERSIONS_M.length - 1];
+  }
+
+  function buildQrCodewords(bytes, spec) {
+    const maxPayload = spec.totalData - 2;
+    const payload = bytes.length > maxPayload ? bytes.slice(0, maxPayload) : bytes;
+
+    const bits = [];
+    function pushBits(val, count) {
+      for (let i = count - 1; i >= 0; i--) {
+        bits.push((val >>> i) & 1);
+      }
+    }
+
+    // Mode: Byte (0100), Length: 8 bits (for V1..V9)
+    pushBits(0b0100, 4);
+    pushBits(payload.length, 8);
+    for (let i = 0; i < payload.length; i++) {
+      pushBits(payload[i], 8);
+    }
+
+    const totalBits = spec.totalData * 8;
+    const terminatorLen = Math.min(4, totalBits - bits.length);
+    pushBits(0, terminatorLen);
+
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCodewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCodewords.push(b);
+    }
+
+    const padBytes = [0xec, 0x11];
+    let padIdx = 0;
+    while (dataCodewords.length < spec.totalData) {
+      dataCodewords.push(padBytes[padIdx % 2]);
+      padIdx++;
+    }
+
+    // Split into RS blocks & interleave
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    let maxDataLen = 0;
+    for (const [blockCount, dataPerBlock] of spec.groups) {
+      for (let b = 0; b < blockCount; b++) {
+        const block = dataCodewords.slice(offset, offset + dataPerBlock);
+        offset += dataPerBlock;
+        dataBlocks.push(block);
+        ecBlocks.push(rsEncode(block, spec.ecPerBlock));
+        if (dataPerBlock > maxDataLen) maxDataLen = dataPerBlock;
+      }
+    }
+
+    const result = [];
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let b = 0; b < dataBlocks.length; b++) {
+        if (i < dataBlocks[b].length) result.push(dataBlocks[b][i]);
+      }
+    }
+    for (let i = 0; i < spec.ecPerBlock; i++) {
+      for (let b = 0; b < ecBlocks.length; b++) {
+        result.push(ecBlocks[b][i]);
+      }
+    }
+
+    return result;
+  }
+
+  function computeFormatBits(mask) {
+    // ECC Level M = 00
+    const data = (0b00 << 3) | (mask & 0b111);
+    let rem = data << 10;
+    const poly = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >>> i) & 1) {
+        rem ^= poly << (i - 10);
+      }
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function computeVersionBits(version) {
+    let rem = version << 12;
+    const poly = 0x1f25;
+    for (let i = 17; i >= 12; i--) {
+      if ((rem >>> i) & 1) {
+        rem ^= poly << (i - 12);
+      }
+    }
+    return (version << 12) | rem;
+  }
+
+  function applyMaskPredicate(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function evaluatePenalty(grid, size) {
+    let penalty = 0;
+
+    // N1: adjacent same-color modules in rows & cols
+    for (let r = 0; r < size; r++) {
+      let runColor = grid[r][0];
+      let runLen = 1;
+      for (let c = 1; c < size; c++) {
+        if (grid[r][c] === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = grid[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+    }
+    for (let c = 0; c < size; c++) {
+      let runColor = grid[0][c];
+      let runLen = 1;
+      for (let r = 1; r < size; r++) {
+        if (grid[r][c] === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = grid[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+    }
+
+    // N2: 2x2 blocks of same color
+    for (let r = 0; r < size - 1; r++) {
+      for (let c = 0; c < size - 1; c++) {
+        const v = grid[r][c];
+        if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) {
+          penalty += 3;
+        }
+      }
+    }
+
+    // N3: finder-like pattern 10111010000 or 00001011101
+    function matchFinderLike(arr) {
+      let hits = 0;
+      for (let i = 0; i <= arr.length - 11; i++) {
+        const p1 =
+          arr[i] === 1 && arr[i + 1] === 0 && arr[i + 2] === 1 && arr[i + 3] === 1 &&
+          arr[i + 4] === 1 && arr[i + 5] === 0 && arr[i + 6] === 1 &&
+          arr[i + 7] === 0 && arr[i + 8] === 0 && arr[i + 9] === 0 && arr[i + 10] === 0;
+        const p2 =
+          arr[i] === 0 && arr[i + 1] === 0 && arr[i + 2] === 0 && arr[i + 3] === 0 &&
+          arr[i + 4] === 1 && arr[i + 5] === 0 && arr[i + 6] === 1 && arr[i + 7] === 1 &&
+          arr[i + 8] === 1 && arr[i + 9] === 0 && arr[i + 10] === 1;
+        if (p1 || p2) hits++;
+      }
+      return hits * 40;
+    }
+    for (let r = 0; r < size; r++) penalty += matchFinderLike(grid[r]);
+    const colBuf = new Uint8Array(size);
+    for (let c = 0; c < size; c++) {
+      for (let r = 0; r < size; r++) colBuf[r] = grid[r][c];
+      penalty += matchFinderLike(colBuf);
+    }
+
+    // N4: dark ratio balance
+    let dark = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (grid[r][c] === 1) dark++;
+      }
+    }
+    const pct = (dark * 100) / (size * size);
+    const k = Math.floor(Math.abs(pct - 50) / 5);
+    penalty += k * 10;
+
+    return penalty;
+  }
+
+  function encodeQRMatrix(rawText) {
+    const text = String(rawText == null ? '' : rawText).trim() || 'CROWFFERS';
+    const bytes = toUtf8Bytes(text);
+    const spec = selectQrVersion(bytes.length);
+    const size = spec.size;
+    const codewords = buildQrCodewords(bytes, spec);
+
+    const isFunction = Array.from({ length: size }, () => new Uint8Array(size));
+    const base = Array.from({ length: size }, () => new Uint8Array(size));
+
+    function setFunctionModule(r, c, dark) {
+      if (r < 0 || r >= size || c < 0 || c >= size) return;
+      base[r][c] = dark ? 1 : 0;
+      isFunction[r][c] = 1;
+    }
+
+    // Finder patterns + 1-module white separators
+    function drawFinder(top, left) {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = top + dr;
+          const c = left + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setFunctionModule(r, c, inOuter && (onBorder || inInner));
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Alignment patterns (V2+)
+    const centers = spec.align;
+    for (let i = 0; i < centers.length; i++) {
+      for (let j = 0; j < centers.length; j++) {
+        const rCenter = centers[i];
+        const cCenter = centers[j];
+        // Skip overlaps with finder patterns
+        if (
+          (rCenter <= 8 && cCenter <= 8) ||
+          (rCenter <= 8 && cCenter >= size - 9) ||
+          (rCenter >= size - 9 && cCenter <= 8)
+        ) {
+          continue;
+        }
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dist = Math.max(Math.abs(dr), Math.abs(dc));
+            setFunctionModule(rCenter + dr, cCenter + dc, dist !== 1);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      if (!isFunction[6][i]) setFunctionModule(6, i, i % 2 === 0);
+      if (!isFunction[i][6]) setFunctionModule(i, 6, i % 2 === 0);
+    }
+
+    // Reserve format information cells + fixed dark module
+    for (let i = 0; i <= 8; i++) {
+      if (i !== 6) {
+        isFunction[8][i] = 1;
+        isFunction[i][8] = 1;
+      }
+    }
+    for (let i = size - 8; i < size; i++) {
+      isFunction[8][i] = 1;
+      isFunction[i][8] = 1;
+    }
+    setFunctionModule(size - 8, 8, true);
+
+    // Version info for V7+
+    if (spec.version >= 7) {
+      const vBits = computeVersionBits(spec.version);
+      for (let i = 0; i < 18; i++) {
+        const bit = ((vBits >>> i) & 1) === 1;
+        const a = size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setFunctionModule(b, a, bit);
+        setFunctionModule(a, b, bit);
+      }
+    }
+
+    // Place data bits in 2-column zigzag
+    const dataBits = [];
+    for (let i = 0; i < codewords.length; i++) {
+      for (let bit = 7; bit >= 0; bit--) {
+        dataBits.push((codewords[i] >>> bit) & 1);
+      }
+    }
+
+    let bitIdx = 0;
+    let upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5; // skip vertical timing column
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = right - dx;
+          if (!isFunction[r][c]) {
+            base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx] : 0;
+            bitIdx++;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    function applyFormat(grid, mask) {
+      const fmt = computeFormatBits(mask);
+      // Copy 1: around top-left finder
+      const topLeftCoords = [
+        [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+        [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >>> (14 - i)) & 1;
+        const [r, c] = topLeftCoords[i];
+        grid[r][c] = bit;
+      }
+      // Copy 2: bottom-left vertical (bits 14..8) & top-right horizontal (bits 7..0)
+      for (let i = 0; i < 7; i++) {
+        grid[size - 1 - i][8] = (fmt >>> (14 - i)) & 1;
+      }
+      for (let i = 0; i < 8; i++) {
+        grid[8][size - 8 + i] = (fmt >>> (7 - i)) & 1;
+      }
+    }
+
+    // Try all 8 masks and pick the lowest penalty
+    let bestMask = 0;
+    let bestPenalty = Infinity;
+    let bestGrid = null;
+
+    for (let mask = 0; mask < 8; mask++) {
+      const candidate = Array.from({ length: size }, (_, r) => {
+        const row = new Uint8Array(size);
+        for (let c = 0; c < size; c++) {
+          const v = base[r][c];
+          row[c] = !isFunction[r][c] && applyMaskPredicate(mask, r, c) ? v ^ 1 : v;
+        }
+        return row;
+      });
+      applyFormat(candidate, mask);
+      const score = evaluatePenalty(candidate, size);
+      if (score < bestPenalty) {
+        bestPenalty = score;
+        bestMask = mask;
+        bestGrid = candidate;
+      }
+    }
+
+    return {
+      text,
+      version: spec.version,
+      size,
+      mask: bestMask,
+      matrix: bestGrid
+    };
+  }
+
+  function generateQRCodeSVG(rawText, options) {
+    const opts = options || {};
+    const quietZone = opts.quietZone != null ? opts.quietZone : 4;
+    const pixelSize = opts.size || 200;
+    const qr = encodeQRMatrix(rawText);
+    const totalModules = qr.size + quietZone * 2;
+
+    const pathParts = [];
+    for (let r = 0; r < qr.size; r++) {
+      const row = qr.matrix[r];
+      let c = 0;
+      while (c < qr.size) {
+        if (row[c] === 1) {
+          let run = 1;
+          while (c + run < qr.size && row[c + run] === 1) run++;
+          pathParts.push(`M${c + quietZone},${r + quietZone}h${run}v1h-${run}z`);
+          c += run;
+        } else {
+          c++;
+        }
+      }
+    }
+
+    return [
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalModules} ${totalModules}" width="${pixelSize}" height="${pixelSize}" role="img" aria-label="Código QR: ${escapeXml(qr.text)}" shape-rendering="crispEdges">`,
+      `<rect width="${totalModules}" height="${totalModules}" fill="#ffffff"/>`,
+      `<path d="${pathParts.join('')}" fill="#111827"/>`,
+      `</svg>`
+    ].join('');
+  }
+
+  return {
+    sanitizeCode128Text,
+    encodeCode128B,
+    generateCode128SVG,
+    encodeQRMatrix,
+    generateQRCodeSVG
+  };
+});
+
+  </script>
+
+  <!-- Inlined: js/store.js -->
+  <script>
+/**
+ * Crowffers — Capa de Estado, Reglas de Negocio, Filtros, CRUD, Validador de Canjes e Import/Export JSON
+ * Compatible con navegador (file:// y HTTP) y Node.js (pruebas automatizadas).
+ */
+(function (root, factory) {
+  const seedMod =
+    typeof module === 'object' && module.exports
+      ? require('./seed-data.js')
+      : root.CrowffersSeed;
+  const exportsObj = factory(seedMod);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = exportsObj;
+  }
+  root.CrowffersStore = exportsObj;
+})(typeof globalThis !== 'undefined' ? globalThis : window, function (Seed) {
+  const STORAGE_KEYS = {
+    catalog: 'crowffers_catalog_v1',
+    favorites: 'crowffers_favorites_v1',
+    theme: 'crowffers_theme_v1'
+  };
+
+  function normalizeCode(code) {
+    return String(code == null ? '' : code)
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, '');
+  }
+
+  function formatCLP(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num <= 0) return '$0';
+    return '
+</body>
+</html>
+ + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function parseISODateLocal(isoStr) {
+    if (typeof isoStr !== 'string') return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoStr.trim());
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const d = new Date(year, month, day);
+    if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) {
+      return null;
+    }
+    return d;
+  }
+
+  function startOfLocalDay(date) {
+    const d = date instanceof Date ? date : new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  function diffDaysLocal(targetDate, refDate) {
+    const msPerDay = 86400000;
+    const t = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+    const r = Date.UTC(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+    return Math.round((t - r) / msPerDay);
+  }
+
+  function getCouponStatus(coupon, referenceDate, expiringSoonDays) {
+    const soonThreshold = Number.isFinite(Number(expiringSoonDays)) ? Number(expiringSoonDays) : 7;
+    const ref = startOfLocalDay(referenceDate instanceof Date ? referenceDate : new Date());
+    const expDate = parseISODateLocal(coupon && coupon.expiresAt);
+    const daysLeft = expDate ? diffDaysLocal(expDate, ref) : null;
+    const maxR = Number(coupon && coupon.maxRedemptions) || 0;
+    const usedR = Number(coupon && coupon.redemptionCount) || 0;
+    const remaining = maxR > 0 ? Math.max(0, maxR - usedR) : null;
+
+    if (!coupon || coupon.active === false) {
+      return {
+        status: 'inactivo',
+        label: 'Inactivo',
+        shortLabel: 'Inactivo',
+        daysLeft,
+        remaining,
+        canRedeem: false
+      };
+    }
+
+    if (daysLeft !== null && daysLeft < 0) {
+      return {
+        status: 'vencido',
+        label: 'Vencido',
+        shortLabel: 'Vencido',
+        daysLeft,
+        remaining,
+        canRedeem: false
+      };
+    }
+
+    if (maxR > 0 && usedR >= maxR) {
+      return {
+        status: 'agotado',
+        label: 'Agotado',
+        shortLabel: 'Agotado',
+        daysLeft,
+        remaining: 0,
+        canRedeem: false
+      };
+    }
+
+    if (daysLeft !== null && daysLeft >= 0 && daysLeft <= soonThreshold) {
+      let label = `Vence en ${daysLeft} días`;
+      if (daysLeft === 0) label = 'Vence hoy';
+      else if (daysLeft === 1) label = 'Vence mañana';
+      return {
+        status: 'por_vencer',
+        label,
+        shortLabel: 'Por vencer',
+        daysLeft,
+        remaining,
+        canRedeem: true
+      };
+    }
+
+    return {
+      status: 'activo',
+      label: 'Activo',
+      shortLabel: 'Activo',
+      daysLeft,
+      remaining,
+      canRedeem: true
+    };
+  }
+
+  function suggestDiscountLabel(offerType, discountValue, groupMinPeople) {
+    const val = Number(discountValue);
+    switch (offerType) {
+      case 'percentage':
+        return Number.isFinite(val) && val > 0 ? `${val}% OFF` : '% OFF';
+      case 'fixed':
+        return Number.isFinite(val) && val > 0 ? `${formatCLP(val)} OFF` : 'Descuento CLP';
+      case '2x1':
+        return '2x1';
+      case 'freebie':
+        return 'Extra Gratis';
+      case 'combo':
+        return Number.isFinite(val) && val > 0 ? `Combo ${formatCLP(val)}` : 'Combo U';
+      case 'group': {
+        const people = Number(groupMinPeople) >= 2 ? Number(groupMinPeople) : 3;
+        if (Number.isFinite(val) && val > 0) return `${val}% OFF · ${people}+ amigos`;
+        return `Grupal ${people}+`;
+      }
+      default:
+        return 'Oferta';
+    }
+  }
+
+  function sanitizeUrl(url) {
+    const trimmed = String(url == null ? '' : url).trim();
+    if (!trimmed) return '';
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return 'https://' + trimmed;
+  }
+
+  function normalizeCoupon(raw, fallbackId) {
+    const nowISO = new Date().toISOString();
+    const offerType = String(raw.offerType || 'percentage').trim();
+    const discountValue =
+      raw.discountValue === '' || raw.discountValue === null || raw.discountValue === undefined
+        ? null
+        : Number(raw.discountValue);
+    const groupMinPeople =
+      offerType === 'group' && raw.groupMinPeople !== '' && raw.groupMinPeople != null
+        ? Math.max(2, Math.round(Number(raw.groupMinPeople)))
+        : null;
+    const minPurchase = Math.max(0, Math.round(Number(raw.minPurchase) || 0));
+    const maxRedemptions = Math.max(0, Math.round(Number(raw.maxRedemptions) || 0));
+    const redemptionCount = Math.max(0, Math.round(Number(raw.redemptionCount) || 0));
+    const discountLabel =
+      String(raw.discountLabel || '').trim() ||
+      suggestDiscountLabel(offerType, discountValue, groupMinPeople);
+
+    return {
+      id: String(raw.id || fallbackId || `crw-${Date.now()}-${Math.floor(Math.random() * 1000)}`),
+      code: normalizeCode(raw.code),
+      title: String(raw.title || '').trim(),
+      store: String(raw.store || '').trim(),
+      category: String(raw.category || Seed.CATEGORIES[0]).trim(),
+      sector: String(raw.sector || Seed.SECTORS[0]).trim(),
+      offerType,
+      discountValue: Number.isFinite(discountValue) ? discountValue : null,
+      discountLabel,
+      groupMinPeople: Number.isFinite(groupMinPeople) ? groupMinPeople : null,
+      minPurchase,
+      requiresStudentId: Boolean(raw.requiresStudentId),
+      redemptionChannel: ['presencial', 'online', 'ambos'].includes(raw.redemptionChannel)
+        ? raw.redemptionChannel
+        : 'presencial',
+      validSchedule: String(raw.validSchedule || 'Consultar horario en local').trim(),
+      address: String(raw.address || '').trim(),
+      mapsUrl: sanitizeUrl(raw.mapsUrl),
+      contactUrl: sanitizeUrl(raw.contactUrl),
+      contactLabel: String(raw.contactLabel || '').trim(),
+      expiresAt: String(raw.expiresAt || '').trim(),
+      maxRedemptions,
+      redemptionCount,
+      active: raw.active !== false,
+      featured: Boolean(raw.featured),
+      notes: String(raw.notes || '').trim(),
+      createdAt: raw.createdAt || nowISO,
+      updatedAt: nowISO
+    };
+  }
+
+  function validateCouponFields(coupon) {
+    const errors = [];
+    if (!coupon.code || coupon.code.length < 3) {
+      errors.push('El código del cupón debe tener al menos 3 caracteres.');
+    }
+    if (!/^[A-Z0-9_-]+$/.test(coupon.code)) {
+      errors.push('El código solo puede contener letras, números, guiones (-) o guion bajo (_).');
+    }
+    if (!coupon.title) errors.push('El título de la oferta es obligatorio.');
+    if (!coupon.store) errors.push('El nombre de la tienda es obligatorio.');
+    if (!coupon.category) errors.push('La categoría es obligatoria.');
+    if (!coupon.sector) errors.push('El sector/barrio es obligatorio.');
+    if (!parseISODateLocal(coupon.expiresAt)) {
+      errors.push('La fecha de vencimiento debe tener formato válido (AAAA-MM-DD).');
+    }
+    const validOfferTypes = Seed.OFFER_TYPES.map((o) => o.value);
+    if (!validOfferTypes.includes(coupon.offerType)) {
+      errors.push(`Tipo de oferta no reconocido: ${coupon.offerType}`);
+    }
+    if (coupon.offerType === 'percentage' && coupon.discountValue != null) {
+      if (coupon.discountValue <= 0 || coupon.discountValue > 100) {
+        errors.push('El porcentaje de descuento debe estar entre 1 y 100.');
+      }
+    }
+    if (coupon.maxRedemptions > 0 && coupon.redemptionCount > coupon.maxRedemptions) {
+      errors.push('Los canjes usados no pueden superar el cupo máximo.');
+    }
+    return errors;
+  }
+
+  function validateImportPayload(raw) {
+    let parsed;
+    if (typeof raw === 'string') {
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        return { ok: false, errors: [`JSON inválido: ${err.message}`] };
+      }
+    } else if (raw && typeof raw === 'object') {
+      parsed = raw;
+    } else {
+      return { ok: false, errors: ['El archivo debe contener un objeto JSON válido.'] };
+    }
+
+    if (!Array.isArray(parsed.coupons)) {
+      return { ok: false, errors: ['El JSON debe incluir un arreglo "coupons".'] };
+    }
+
+    const errors = [];
+    const seenCodes = new Set();
+    const seenIds = new Set();
+    const normalizedCoupons = [];
+
+    parsed.coupons.forEach((item, index) => {
+      if (!item || typeof item !== 'object') {
+        errors.push(`Cupón #${index + 1}: formato inválido.`);
+        return;
+      }
+      const fallbackId = `crw-imp-${String(index + 1).padStart(3, '0')}`;
+      const normalized = normalizeCoupon(item, fallbackId);
+      const itemErrors = validateCouponFields(normalized);
+      if (itemErrors.length > 0) {
+        errors.push(`Cupón #${index + 1} (${normalized.code || 'sin código'}): ${itemErrors.join(' ')}`);
+      }
+      if (normalized.code) {
+        if (seenCodes.has(normalized.code)) {
+          errors.push(`Código duplicado en el archivo: ${normalized.code}`);
+        }
+        seenCodes.add(normalized.code);
+      }
+      if (seenIds.has(normalized.id)) {
+        normalized.id = `${normalized.id}-${index + 1}`;
+      }
+      seenIds.add(normalized.id);
+      normalizedCoupons.push(normalized);
+    });
+
+    if (errors.length > 0) {
+      return { ok: false, errors };
+    }
+
+    const settings = Object.assign(
+      {
+        appName: 'Crowffers',
+        city: 'Valparaíso, Chile',
+        currency: 'CLP',
+        expiringSoonDays: 7
+      },
+      parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}
+    );
+
+    return {
+      ok: true,
+      catalog: {
+        schemaVersion: String(parsed.schemaVersion || '1.1'),
+        updatedAt: new Date().toISOString(),
+        settings,
+        coupons: normalizedCoupons
+      }
+    };
+  }
+
+  function createMemoryStorage() {
+    const map = new Map();
+    return {
+      getItem(k) {
+        return map.has(k) ? map.get(k) : null;
+      },
+      setItem(k, v) {
+        map.set(k, String(v));
+      },
+      removeItem(k) {
+        map.delete(k);
+      }
+    };
+  }
+
+  function getDefaultStorage() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) {
+        const testKey = '__crowffers_test__';
+        localStorage.setItem(testKey, '1');
+        localStorage.removeItem(testKey);
+        return localStorage;
+      }
+    } catch (_e) {
+      // Fallback to in-memory storage if storage is blocked
+    }
+    return createMemoryStorage();
+  }
+
+  function createStore(options) {
+    const opts = options || {};
+    const storage = opts.storage || getDefaultStorage();
+    const initialRefDate = opts.referenceDate || null;
+
+    let catalog = loadCatalog();
+    let favorites = loadFavorites();
+
+    function loadCatalog() {
+      const saved = storage.getItem(STORAGE_KEYS.catalog);
+      if (saved) {
+        const check = validateImportPayload(saved);
+        if (check.ok) return check.catalog;
+      }
+      const seeded = Seed.createSeedCatalog(initialRefDate || new Date());
+      persistCatalog(seeded);
+      return seeded;
+    }
+
+    function loadFavorites() {
+      try {
+        const raw = storage.getItem(STORAGE_KEYS.favorites);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    function persistCatalog(cat) {
+      cat.updatedAt = new Date().toISOString();
+      storage.setItem(STORAGE_KEYS.catalog, JSON.stringify(cat));
+    }
+
+    function persistFavorites(favs) {
+      storage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favs));
+    }
+
+    function getCatalog() {
+      return catalog;
+    }
+
+    function getCoupons() {
+      return catalog.coupons.slice();
+    }
+
+    function getCouponById(id) {
+      return catalog.coupons.find((c) => c.id === id) || null;
+    }
+
+    function getCouponByCode(code) {
+      const norm = normalizeCode(code);
+      if (!norm) return null;
+      return catalog.coupons.find((c) => normalizeCode(c.code) === norm) || null;
+    }
+
+    function getStores() {
+      return Array.from(new Set(catalog.coupons.map((c) => c.store))).sort((a, b) =>
+        a.localeCompare(b, 'es')
+      );
+    }
+
+    function createCoupon(input) {
+      const nextNum = catalog.coupons.length + 1;
+      const fallbackId = `crw-${String(nextNum).padStart(3, '0')}-${Date.now().toString(36).slice(-4)}`;
+      const candidate = normalizeCoupon(input, fallbackId);
+      const errors = validateCouponFields(candidate);
+      if (errors.length > 0) {
+        return { ok: false, error: errors[0], errors };
+      }
+      if (getCouponByCode(candidate.code)) {
+        const msg = `Ya existe un cupón con el código "${candidate.code}". Usa un código único.`;
+        return { ok: false, error: msg, errors: [msg] };
+      }
+      catalog.coupons.unshift(candidate);
+      persistCatalog(catalog);
+      return { ok: true, coupon: candidate };
+    }
+
+    function updateCoupon(id, patch) {
+      const idx = catalog.coupons.findIndex((c) => c.id === id);
+      if (idx === -1) {
+        return { ok: false, error: 'Cupón no encontrado.', errors: ['Cupón no encontrado.'] };
+      }
+      const existing = catalog.coupons[idx];
+      const merged = normalizeCoupon(
+        Object.assign({}, existing, patch, { id: existing.id, createdAt: existing.createdAt }),
+        existing.id
+      );
+      const errors = validateCouponFields(merged);
+      if (errors.length > 0) {
+        return { ok: false, error: errors[0], errors };
+      }
+      const dup = catalog.coupons.find(
+        (c) => c.id !== id && normalizeCode(c.code) === merged.code
+      );
+      if (dup) {
+        const msg = `El código "${merged.code}" ya está usado por "${dup.store}".`;
+        return { ok: false, error: msg, errors: [msg] };
+      }
+      catalog.coupons[idx] = merged;
+      persistCatalog(catalog);
+      return { ok: true, coupon: merged };
+    }
+
+    function toggleActive(id) {
+      const target = getCouponById(id);
+      if (!target) return { ok: false, error: 'Cupón no encontrado.' };
+      target.active = !target.active;
+      target.updatedAt = new Date().toISOString();
+      persistCatalog(catalog);
+      return { ok: true, coupon: target };
+    }
+
+    function deleteCoupon(id) {
+      const before = catalog.coupons.length;
+      catalog.coupons = catalog.coupons.filter((c) => c.id !== id);
+      if (catalog.coupons.length === before) {
+        return { ok: false, error: 'Cupón no encontrado.' };
+      }
+      favorites = favorites.filter((fid) => fid !== id);
+      persistCatalog(catalog);
+      persistFavorites(favorites);
+      return { ok: true };
+    }
+
+    function validateRedemption(rawCode, referenceDate) {
+      const code = normalizeCode(rawCode);
+      if (!code) {
+        return { valid: false, reason: 'Ingresa un código de cupón para validar.', coupon: null, statusInfo: null };
+      }
+      const coupon = getCouponByCode(code);
+      if (!coupon) {
+        return { valid: false, reason: `No existe ningún cupón con el código "${code}".`, coupon: null, statusInfo: null };
+      }
+      const statusInfo = getCouponStatus(coupon, referenceDate, catalog.settings.expiringSoonDays);
+      if (!statusInfo.canRedeem) {
+        const reasons = {
+          inactivo: 'Este cupón está desactivado actualmente en administración.',
+          vencido: `Este cupón venció el ${coupon.expiresAt}.`,
+          agotado: `Cupos agotados (${coupon.redemptionCount}/${coupon.maxRedemptions} canjes usados).`
+        };
+        return {
+          valid: false,
+          reason: reasons[statusInfo.status] || 'Cupón no disponible para canje.',
+          coupon,
+          statusInfo
+        };
+      }
+      return {
+        valid: true,
+        reason: statusInfo.status === 'por_vencer'
+          ? `Válido para canje · Atención: ${statusInfo.label.toLowerCase()}.`
+          : 'Cupón válido y listo para canjear.',
+        coupon,
+        statusInfo
+      };
+    }
+
+    function redeemCoupon(rawCode, referenceDate) {
+      const check = validateRedemption(rawCode, referenceDate);
+      if (!check.valid) {
+        return { ok: false, reason: check.reason, coupon: check.coupon, statusInfo: check.statusInfo };
+      }
+      check.coupon.redemptionCount = (Number(check.coupon.redemptionCount) || 0) + 1;
+      check.coupon.updatedAt = new Date().toISOString();
+      persistCatalog(catalog);
+      const updatedStatus = getCouponStatus(
+        check.coupon,
+        referenceDate,
+        catalog.settings.expiringSoonDays
+      );
+      return {
+        ok: true,
+        coupon: check.coupon,
+        statusInfo: updatedStatus,
+        remaining: updatedStatus.remaining
+      };
+    }
+
+    function getFavorites() {
+      return favorites.slice();
+    }
+
+    function isFavorite(id) {
+      return favorites.includes(id);
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter((fid) => fid !== id);
+        persistFavorites(favorites);
+        return false;
+      }
+      if (getCouponById(id)) {
+        favorites.push(id);
+        persistFavorites(favorites);
+        return true;
+      }
+      return false;
+    }
+
+    function filterCoupons(filters, referenceDate) {
+      const f = filters || {};
+      const q = String(f.query || '').trim().toLowerCase();
+      const soonDays = catalog.settings.expiringSoonDays;
+
+      const enriched = catalog.coupons.map((coupon) => ({
+        coupon,
+        statusInfo: getCouponStatus(coupon, referenceDate, soonDays),
+        favorite: favorites.includes(coupon.id)
+      }));
+
+      const filtered = enriched.filter(({ coupon, statusInfo, favorite }) => {
+        if (f.category && coupon.category !== f.category) return false;
+        if (f.sector && coupon.sector !== f.sector) return false;
+        if (f.store && coupon.store !== f.store) return false;
+        if (f.offerType && coupon.offerType !== f.offerType) return false;
+        if (f.onlyTne && !coupon.requiresStudentId) return false;
+        if (f.onlyFavorites && !favorite) return false;
+        if (f.status) {
+          if (f.status === 'disponible') {
+            if (!statusInfo.canRedeem) return false;
+          } else if (statusInfo.status !== f.status) {
+            return false;
+          }
+        }
+        if (q) {
+          const haystack = [
+            coupon.store,
+            coupon.title,
+            coupon.code,
+            coupon.category,
+            coupon.sector,
+            coupon.discountLabel,
+            coupon.notes,
+            coupon.address
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const statusRank = {
+        por_vencer: 0,
+        activo: 1,
+        agotado: 2,
+        vencido: 3,
+        inactivo: 4
+      };
+
+      const sortBy = f.sortBy || 'recommended';
+      filtered.sort((a, b) => {
+        if (sortBy === 'expiring') {
+          const availDiff = (a.statusInfo.canRedeem ? 0 : 1) - (b.statusInfo.canRedeem ? 0 : 1);
+          if (availDiff !== 0) return availDiff;
+          return (a.statusInfo.daysLeft ?? 9999) - (b.statusInfo.daysLeft ?? 9999);
+        }
+        if (sortBy === 'newest') {
+          return String(b.coupon.updatedAt).localeCompare(String(a.coupon.updatedAt));
+        }
+        if (sortBy === 'az') {
+          return a.coupon.store.localeCompare(b.coupon.store, 'es');
+        }
+        // recommended: available first, featured boosted, then expiring soonest
+        const availDiff = (a.statusInfo.canRedeem ? 0 : 1) - (b.statusInfo.canRedeem ? 0 : 1);
+        if (availDiff !== 0) return availDiff;
+        if (a.statusInfo.canRedeem && b.statusInfo.canRedeem) {
+          if (a.statusInfo.status !== b.statusInfo.status) {
+            return statusRank[a.statusInfo.status] - statusRank[b.statusInfo.status];
+          }
+          if (a.coupon.featured !== b.coupon.featured) {
+            return a.coupon.featured ? -1 : 1;
+          }
+          return (a.statusInfo.daysLeft ?? 9999) - (b.statusInfo.daysLeft ?? 9999);
+        }
+        return statusRank[a.statusInfo.status] - statusRank[b.statusInfo.status];
+      });
+
+      return filtered;
+    }
+
+    function getMetrics(referenceDate) {
+      const soonDays = catalog.settings.expiringSoonDays;
+      const m = {
+        total: catalog.coupons.length,
+        available: 0,
+        activo: 0,
+        por_vencer: 0,
+        vencido: 0,
+        agotado: 0,
+        inactivo: 0,
+        totalRedemptions: 0,
+        favoritesCount: favorites.length
+      };
+      for (const c of catalog.coupons) {
+        const st = getCouponStatus(c, referenceDate, soonDays);
+        m[st.status] = (m[st.status] || 0) + 1;
+        if (st.canRedeem) m.available++;
+        m.totalRedemptions += Number(c.redemptionCount) || 0;
+      }
+      return m;
+    }
+
+    function exportJSON() {
+      const payload = Object.assign({}, catalog, {
+        schemaVersion: '1.1',
+        updatedAt: new Date().toISOString()
+      });
+      return JSON.stringify(payload, null, 2);
+    }
+
+    function importJSON(raw) {
+      const res = validateImportPayload(raw);
+      if (!res.ok) return res;
+      catalog = res.catalog;
+      const validIds = new Set(catalog.coupons.map((c) => c.id));
+      favorites = favorites.filter((id) => validIds.has(id));
+      persistCatalog(catalog);
+      persistFavorites(favorites);
+      return { ok: true, count: catalog.coupons.length };
+    }
+
+    function resetToSeed(referenceDate) {
+      catalog = Seed.createSeedCatalog(referenceDate || new Date());
+      const validIds = new Set(catalog.coupons.map((c) => c.id));
+      favorites = favorites.filter((id) => validIds.has(id));
+      persistCatalog(catalog);
+      persistFavorites(favorites);
+      return { ok: true, count: catalog.coupons.length };
+    }
+
+    return {
+      STORAGE_KEYS,
+      getCatalog,
+      getCoupons,
+      getCouponById,
+      getCouponByCode,
+      getStores,
+      createCoupon,
+      updateCoupon,
+      toggleActive,
+      deleteCoupon,
+      validateRedemption,
+      redeemCoupon,
+      getFavorites,
+      isFavorite,
+      toggleFavorite,
+      filterCoupons,
+      getMetrics,
+      exportJSON,
+      importJSON,
+      resetToSeed
+    };
+  }
+
+  return {
+    STORAGE_KEYS,
+    normalizeCode,
+    formatCLP,
+    parseISODateLocal,
+    getCouponStatus,
+    suggestDiscountLabel,
+    validateCouponFields,
+    validateImportPayload,
+    createMemoryStorage,
+    createStore
+  };
+});
+
+  </script>
+
+  <!-- Inlined: js/app.js -->
+  <script>
+/**
+ * Crowffers — Controlador de Interfaz (Vista Cliente + Vista Administrador + Modal de Canje)
+ * 100% Vanilla JS, compatible con file:// y servidores web (GitHub Pages).
+ */
+(function () {
+  'use strict';
+
+  const Seed = window.CrowffersSeed;
+  const Codes = window.CrowffersCodes;
+  const StoreLib = window.CrowffersStore;
+
+  const store = StoreLib.createStore();
+
+  const state = {
+    mode: 'client',
+    filters: {
+      query: '',
+      category: '',
+      sector: '',
+      store: '',
+      offerType: '',
+      status: '',
+      onlyTne: false,
+      onlyFavorites: false,
+      sortBy: 'recommended'
+    },
+    adminTableQuery: '',
+    editingId: null,
+    pendingDeleteId: null,
+    pendingResetConfirm: false,
+    modalCouponId: null,
+    validatorLastCode: ''
+  };
+
+  /* =========================================================================
+   * Utilidades seguras
+   * ========================================================================= */
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHref(url) {
+    const u = String(url == null ? '' : url).trim();
+    if (/^https?:\/\//i.test(u)) return u;
+    return '';
+  }
+
+  function offerTypeLabel(type) {
+    const found = Seed.OFFER_TYPES.find((o) => o.value === type);
+    return found ? found.label : type;
+  }
+
+  function channelLabel(ch) {
+    if (ch === 'online') return 'Online / Delivery';
+    if (ch === 'ambos') return 'Presencial y Online';
+    return 'Presencial en local';
+  }
+
+  function formatDisplayDate(iso) {
+    const d = StoreLib.parseISODateLocal(iso);
+    if (!d) return iso || '—';
+    return d.toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function showToast(message, type) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = message;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(6px)';
+      el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 3000);
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_e) {
+      // Fall back below
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  /* =========================================================================
+   * Tema claro / oscuro
+   * ========================================================================= */
+  function initTheme() {
+    let saved = 'light';
+    try {
+      saved = localStorage.getItem(StoreLib.STORAGE_KEYS.theme) || 'light';
+    } catch (_e) {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.title = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    }
+    try {
+      localStorage.setItem(StoreLib.STORAGE_KEYS.theme, theme);
+    } catch (_e) {}
+  }
+
+  /* =========================================================================
+   * Navegación directa Cliente <-> Administrador (Sin PIN)
+   * ========================================================================= */
+  function setMode(mode) {
+    state.mode = mode === 'admin' ? 'admin' : 'client';
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      const active = btn.dataset.mode === state.mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.getElementById('clientView').classList.toggle('active', state.mode === 'client');
+    document.getElementById('adminView').classList.toggle('active', state.mode === 'admin');
+
+    if (state.mode === 'admin') {
+      renderAdmin();
+    } else {
+      renderClient();
+    }
+  }
+
+  /* =========================================================================
+   * Renderizado de tarjeta de cupón (reutilizada en Catálogo y Vista Previa)
+   * ========================================================================= */
+  function buildCouponCardHTML(coupon, statusInfo, options) {
+    const opts = options || {};
+    const isPreview = Boolean(opts.preview);
+    const isFav = !isPreview && store.isFavorite(coupon.id);
+    const unavailable = !statusInfo.canRedeem;
+    const soon = statusInfo.status === 'por_vencer';
+
+    const cardClasses = [
+      'coupon-card',
+      unavailable ? 'is-unavailable' : '',
+      soon ? 'is-soon' : ''
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const maxR = Number(coupon.maxRedemptions) || 0;
+    const usedR = Number(coupon.redemptionCount) || 0;
+    let cuposHTML = '';
+    if (maxR > 0) {
+      const pct = Math.min(100, Math.round((usedR / maxR) * 100));
+      const remaining = Math.max(0, maxR - usedR);
+      const fillClass = remaining === 0 ? 'full' : pct >= 75 ? 'low' : '';
+      cuposHTML = `
+        <div class="cupos-wrap">
+          <div class="cupos-label">
+            <span>${remaining === 0 ? 'Sin cupos disponibles' : `${remaining} cupos disponibles`}</span>
+            <span>${usedR}/${maxR}</span>
+          </div>
+          <div class="cupos-bar">
+            <div class="cupos-fill ${fillClass}" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    const minPurchaseLine =
+      coupon.minPurchase > 0
+        ? `<div class="coupon-detail-line"><span>💳</span><span>Compra mín. ${esc(StoreLib.formatCLP(coupon.minPurchase))}</span></div>`
+        : '';
+
+    const favButtonHTML = isPreview
+      ? `<span class="fav-btn" aria-hidden="true">♡</span>`
+      : `<button class="fav-btn ${isFav ? 'saved' : ''}" type="button" data-action="fav" data-id="${esc(coupon.id)}" aria-label="${isFav ? 'Quitar de guardados' : 'Guardar en favoritos'}" title="${isFav ? 'Guardado' : 'Guardar cupón'}">${isFav ? '♥' : '♡'}</button>`;
+
+    const ctaHTML = isPreview
+      ? `<span class="btn btn-primary btn-sm" style="pointer-events:none;">Ver cupón y QR</span>`
+      : `<button class="btn ${unavailable ? '' : 'btn-primary'} btn-sm" type="button" data-action="open" data-id="${esc(coupon.id)}">${unavailable ? 'Ver detalles' : 'Canjear · QR'}</button>`;
+
+    return `
+      <article class="${cardClasses}">
+        <div class="coupon-top">
+          <div class="coupon-meta-row">
+            <span class="coupon-cat">${esc(coupon.category)}</span>
+            <div class="coupon-top-right">
+              <span class="badge badge-${esc(statusInfo.status)}">${esc(statusInfo.label)}</span>
+              ${favButtonHTML}
+            </div>
+          </div>
+
+          <div class="discount-row">
+            <div class="discount-hero">${esc(coupon.discountLabel || 'Oferta')}</div>
+            <div class="coupon-store">${esc(coupon.store || 'Nombre de tienda')}</div>
+          </div>
+
+          <h3 class="coupon-title">${esc(coupon.title || 'Título de la oferta')}</h3>
+
+          <div class="tags-row">
+            <span class="badge badge-sector">📍 ${esc(coupon.sector)}</span>
+            ${coupon.requiresStudentId ? '<span class="badge badge-tne">🎓 TNE</span>' : ''}
+            ${coupon.offerType === 'group' ? `<span class="badge badge-group">👥 ${esc(coupon.groupMinPeople || 3)}+ amigos</span>` : ''}
+            ${coupon.featured ? '<span class="badge badge-sector">★ Destacado</span>' : ''}
+          </div>
+        </div>
+
+        <div class="ticket-divider" aria-hidden="true"></div>
+
+        <div class="coupon-bottom">
+          <div class="coupon-details">
+            <div class="coupon-detail-line"><span>🕒</span><span>${esc(coupon.validSchedule || 'Consultar horario')}</span></div>
+            <div class="coupon-detail-line"><span>📅</span><span>Válido hasta ${esc(formatDisplayDate(coupon.expiresAt))}</span></div>
+            ${minPurchaseLine}
+          </div>
+
+          ${cuposHTML}
+
+          <div class="coupon-actions">
+            <span class="code-chip" title="Código del cupón">${esc(coupon.code || 'CODIGO')}</span>
+            ${ctaHTML}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* =========================================================================
+   * VISTA CLIENTE: Filtros y Catálogo
+   * ========================================================================= */
+  function populateStaticSelects() {
+    // Categorías (chips cliente + select admin)
+    const catStrip = document.getElementById('categoryStrip');
+    const allCats = [''].concat(Seed.CATEGORIES);
+    catStrip.innerHTML = allCats
+      .map((cat) => {
+        const label = cat || 'Todas las categorías';
+        return `<button class="cat-chip ${state.filters.category === cat ? 'active' : ''}" type="button" data-cat="${esc(cat)}">${esc(label)}</button>`;
+      })
+      .join('');
+
+    const fieldCat = document.getElementById('fieldCategory');
+    fieldCat.innerHTML = Seed.CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+    // Sectores (cliente + admin)
+    const filterSector = document.getElementById('filterSectorSelect');
+    const fieldSector = document.getElementById('fieldSector');
+    filterSector.innerHTML =
+      '<option value="">Todos los sectores</option>' +
+      Seed.SECTORS.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    fieldSector.innerHTML = Seed.SECTORS.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+    // Tipos de oferta (cliente + admin)
+    const filterOffer = document.getElementById('filterOfferTypeSelect');
+    const fieldOffer = document.getElementById('fieldOfferType');
+    filterOffer.innerHTML =
+      '<option value="">Todos los tipos de oferta</option>' +
+      Seed.OFFER_TYPES.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+    fieldOffer.innerHTML = Seed.OFFER_TYPES.map(
+      (o) => `<option value="${esc(o.value)}">${esc(o.label)} (${esc(o.hint)})</option>`
+    ).join('');
+  }
+
+  function populateDynamicStoreSelect() {
+    const select = document.getElementById('filterStoreSelect');
+    const current = state.filters.store;
+    const stores = store.getStores();
+    select.innerHTML =
+      '<option value="">Todas las tiendas</option>' +
+      stores.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if (stores.includes(current)) {
+      select.value = current;
+    } else {
+      state.filters.store = '';
+      select.value = '';
+    }
+  }
+
+  function hasActiveFilters() {
+    const f = state.filters;
+    return Boolean(
+      f.query || f.category || f.sector || f.store || f.offerType || f.status || f.onlyTne || f.onlyFavorites
+    );
+  }
+
+  function syncClientFilterControls() {
+    document.getElementById('clientSearchInput').value = state.filters.query;
+    document.getElementById('filterSectorSelect').value = state.filters.sector;
+    document.getElementById('filterStoreSelect').value = state.filters.store;
+    document.getElementById('filterOfferTypeSelect').value = state.filters.offerType;
+    document.getElementById('filterStatusSelect').value = state.filters.status;
+    document.getElementById('sortSelect').value = state.filters.sortBy;
+
+    const tneBtn = document.getElementById('filterTneBtn');
+    tneBtn.classList.toggle('active', state.filters.onlyTne);
+    tneBtn.setAttribute('aria-pressed', String(state.filters.onlyTne));
+
+    const favBtn = document.getElementById('filterFavBtn');
+    favBtn.classList.toggle('active', state.filters.onlyFavorites);
+    favBtn.setAttribute('aria-pressed', String(state.filters.onlyFavorites));
+
+    document.querySelectorAll('#categoryStrip .cat-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.cat === state.filters.category);
+    });
+
+    document.getElementById('clearFiltersBtn').hidden = !hasActiveFilters();
+  }
+
+  function renderClient() {
+    populateDynamicStoreSelect();
+    syncClientFilterControls();
+
+    const metrics = store.getMetrics();
+    document.getElementById('statAvailable').textContent = String(metrics.available);
+    document.getElementById('statExpiring').textContent = String(metrics.por_vencer);
+    document.getElementById('statSaved').textContent = String(metrics.favoritesCount);
+    document.getElementById('topFavoritesCount').textContent = String(metrics.favoritesCount);
+
+    // Banner por vencer
+    const banner = document.getElementById('expiringBanner');
+    const bannerMsg = document.getElementById('expiringBannerMsg');
+    if (metrics.por_vencer > 0 && state.filters.status !== 'por_vencer') {
+      banner.hidden = false;
+      bannerMsg.innerHTML = `<strong>${metrics.por_vencer} ${metrics.por_vencer === 1 ? 'cupón vence' : 'cupones vencen'} en los próximos 7 días.</strong> ¡Aprovéchalos antes de que expiren!`;
+    } else {
+      banner.hidden = true;
+    }
+
+    const items = store.filterCoupons(state.filters);
+    const total = store.getCoupons().length;
+    document.getElementById('resultsCountLabel').innerHTML =
+      `Mostrando <strong>${items.length}</strong> de ${total} cupones`;
+
+    const summaryParts = [];
+    if (state.filters.category) summaryParts.push(state.filters.category);
+    if (state.filters.sector) summaryParts.push(state.filters.sector);
+    if (state.filters.store) summaryParts.push(state.filters.store);
+    if (state.filters.offerType) summaryParts.push(offerTypeLabel(state.filters.offerType));
+    if (state.filters.onlyTne) summaryParts.push('Solo TNE');
+    if (state.filters.onlyFavorites) summaryParts.push('Guardados');
+    if (state.filters.status) summaryParts.push(`Estado: ${state.filters.status.replace('_', ' ')}`);
+    document.getElementById('activeFiltersSummary').textContent = summaryParts.join(' · ');
+
+    const grid = document.getElementById('couponGrid');
+    if (items.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>No encontramos cupones con esos filtros</h3>
+          <p>${state.filters.onlyFavorites ? 'Aún no tienes cupones guardados que coincidan con tu búsqueda. Toca el corazón ♡ en cualquier oferta para armar tu ruta.' : 'Prueba ampliando el sector, quitando el filtro TNE o limpiando tu búsqueda.'}</p>
+          <button class="btn btn-primary" type="button" id="emptyClearBtn">Ver todos los cupones</button>
+        </div>
+      `;
+      const emptyBtn = document.getElementById('emptyClearBtn');
+      if (emptyBtn) emptyBtn.addEventListener('click', clearAllFilters);
+      return;
+    }
+
+    grid.innerHTML = items
+      .map(({ coupon, statusInfo }) => buildCouponCardHTML(coupon, statusInfo))
+      .join('');
+  }
+
+  function clearAllFilters() {
+    state.filters = {
+      query: '',
+      category: '',
+      sector: '',
+      store: '',
+      offerType: '',
+      status: '',
+      onlyTne: false,
+      onlyFavorites: false,
+      sortBy: 'recommended'
+    };
+    renderClient();
+  }
+
+  /* =========================================================================
+   * MODAL DE CANJE (QR + Code 128 + Maps + IG/WhatsApp + Copiar)
+   * ========================================================================= */
+  function openRedeemModal(couponId) {
+    const coupon = store.getCouponById(couponId);
+    if (!coupon) return;
+    state.modalCouponId = couponId;
+
+    const statusInfo = StoreLib.getCouponStatus(
+      coupon,
+      new Date(),
+      store.getCatalog().settings.expiringSoonDays
+    );
+    const isFav = store.isFavorite(coupon.id);
+
+    document.getElementById('modalStore').textContent = `${coupon.store} · ${coupon.sector}`;
+    document.getElementById('modalTitle').textContent = coupon.title;
+
+    const qrSvg = Codes.generateQRCodeSVG(coupon.code, { size: 170 });
+    const barcodeSvg = Codes.generateCode128SVG(coupon.code, { barHeight: 62, moduleWidth: 2 });
+
+    const mapsUrl = safeHref(coupon.mapsUrl);
+    const contactUrl = safeHref(coupon.contactUrl);
+    const cuposText =
+      coupon.maxRedemptions > 0
+        ? `${coupon.redemptionCount} usados de ${coupon.maxRedemptions} (${Math.max(0, coupon.maxRedemptions - coupon.redemptionCount)} disp.)`
+        : `${coupon.redemptionCount} canjes registrados (sin tope)`;
+
+    const body = document.getElementById('modalBody');
+    body.innerHTML = `
+      <div class="modal-discount-banner">
+        <div>
+          <div class="modal-discount-val">${esc(coupon.discountLabel)}</div>
+          <div class="tags-row" style="margin-top:6px;">
+            <span class="badge badge-${esc(statusInfo.status)}">${esc(statusInfo.label)}</span>
+            ${coupon.requiresStudentId ? '<span class="badge badge-tne">🎓 Requiere TNE / Credencial U</span>' : ''}
+            ${coupon.offerType === 'group' ? `<span class="badge badge-group">👥 Oferta grupal (${esc(coupon.groupMinPeople || 3)}+ personas)</span>` : ''}
+          </div>
+        </div>
+        <button class="btn ${isFav ? 'btn-accent' : ''}" type="button" id="modalFavBtn">
+          ${isFav ? '♥ Guardado' : '♡ Guardar cupón'}
+        </button>
+      </div>
+
+      <div class="code-copy-box">
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">Código de canje</div>
+          <div class="code-copy-value">${esc(coupon.code)}</div>
+        </div>
+        <button class="btn btn-primary" type="button" id="modalCopyBtn">📋 Copiar código</button>
+      </div>
+
+      <div class="codes-grid">
+        <div class="scan-panel">
+          <span class="scan-panel-title">QR Code (Offline)</span>
+          <div class="scan-svg-wrap">${qrSvg}</div>
+        </div>
+        <div class="scan-panel">
+          <span class="scan-panel-title">Código de barras Code 128</span>
+          <div class="scan-svg-wrap">${barcodeSvg}</div>
+        </div>
+      </div>
+
+      <div class="modal-info-grid">
+        <div class="info-cell">
+          <div class="info-cell-label">Horario válido</div>
+          <div class="info-cell-val">${esc(coupon.validSchedule || 'Consultar en local')}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Dirección / Canal</div>
+          <div class="info-cell-val">${esc(coupon.address || channelLabel(coupon.redemptionChannel))}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Compra mínima</div>
+          <div class="info-cell-val">${coupon.minPurchase > 0 ? esc(StoreLib.formatCLP(coupon.minPurchase)) + ' CLP' : 'Sin mínimo de compra'}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Vigencia y cupos</div>
+          <div class="info-cell-val">Hasta ${esc(formatDisplayDate(coupon.expiresAt))} · ${esc(cuposText)}</div>
+        </div>
+      </div>
+
+      ${coupon.notes ? `<div class="modal-notes"><strong>Condiciones:</strong> ${esc(coupon.notes)}</div>` : ''}
+
+      <div class="modal-links">
+        ${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Abrir en Google Maps</a>` : ''}
+        ${contactUrl ? `<a class="btn" href="${esc(contactUrl)}" target="_blank" rel="noopener noreferrer">💬 ${esc(coupon.contactLabel || 'Contacto / Redes')}</a>` : ''}
+        <button class="btn btn-ghost" type="button" id="modalGoValidateBtn">Ir a validar en Admin →</button>
+      </div>
+    `;
+
+    document.getElementById('modalCopyBtn').addEventListener('click', async (e) => {
+      const ok = await copyToClipboard(coupon.code);
+      if (ok) {
+        e.currentTarget.textContent = '✓ ¡Copiado!';
+        showToast(`Código ${coupon.code} copiado al portapapeles`, 'success');
+        setTimeout(() => {
+          if (e.currentTarget) e.currentTarget.textContent = '📋 Copiar código';
+        }, 1800);
+      } else {
+        showToast('No se pudo copiar automáticamente; selecciona el código manualmente.', 'error');
+      }
+    });
+
+    document.getElementById('modalFavBtn').addEventListener('click', () => {
+      const saved = store.toggleFavorite(coupon.id);
+      showToast(saved ? 'Cupón guardado en tus favoritos' : 'Cupón quitado de favoritos');
+      renderClient();
+      openRedeemModal(coupon.id);
+    });
+
+    document.getElementById('modalGoValidateBtn').addEventListener('click', () => {
+      closeRedeemModal();
+      setMode('admin');
+      const input = document.getElementById('validatorCodeInput');
+      input.value = coupon.code;
+      runValidatorCheck(coupon.code);
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    const backdrop = document.getElementById('redeemModal');
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('closeModalBtn').focus();
+  }
+
+  function closeRedeemModal() {
+    state.modalCouponId = null;
+    document.getElementById('redeemModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* =========================================================================
+   * VISTA ADMINISTRADOR: Métricas, Validador, CRUD, Vista Previa y JSON
+   * ========================================================================= */
+  function renderAdmin() {
+    const metrics = store.getMetrics();
+    document.getElementById('kpiTotal').textContent = String(metrics.total);
+    document.getElementById('kpiTotalSub').textContent = `${store.getStores().length} tiendas registradas`;
+    document.getElementById('kpiAvailable').textContent = String(metrics.available);
+    document.getElementById('kpiInactiveSub').textContent = `${metrics.inactivo} inactivos`;
+    document.getElementById('kpiExpiring').textContent = String(metrics.por_vencer);
+    document.getElementById('kpiRedemptions').textContent = String(metrics.totalRedemptions);
+    document.getElementById('kpiExpiredSub').textContent = `${metrics.agotado} agotados · ${metrics.vencido} vencidos`;
+    document.getElementById('topFavoritesCount').textContent = String(metrics.favoritesCount);
+
+    // Datalist para validador
+    const dl = document.getElementById('couponCodesDatalist');
+    dl.innerHTML = store
+      .getCoupons()
+      .map((c) => `<option value="${esc(c.code)}">${esc(c.store)} — ${esc(c.title)}</option>`)
+      .join('');
+
+    renderAdminTable();
+    renderLivePreview();
+  }
+
+  function runValidatorCheck(rawCode) {
+    const code = StoreLib.normalizeCode(rawCode);
+    state.validatorLastCode = code;
+    const box = document.getElementById('validatorResult');
+    if (!code) {
+      box.hidden = true;
+      return;
+    }
+
+    const res = store.validateRedemption(code);
+    box.hidden = false;
+    box.className = 'validator-result ' + (res.valid ? 'is-valid' : 'is-invalid');
+
+    if (!res.coupon) {
+      box.innerHTML = `
+        <div>
+          <strong>✗ Código no encontrado</strong>
+          <div style="font-size:13px; margin-top:3px;">${esc(res.reason)}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const c = res.coupon;
+    const cupoInfo =
+      c.maxRedemptions > 0
+        ? `Cupos: ${c.redemptionCount}/${c.maxRedemptions} (${res.statusInfo.remaining} restantes)`
+        : `Canjes registrados: ${c.redemptionCount} (ilimitado)`;
+
+    box.innerHTML = `
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>${res.valid ? '✓ Cupón válido' : '✗ No canjeable'}</strong>
+          <span class="badge badge-${esc(res.statusInfo.status)}">${esc(res.statusInfo.label)}</span>
+          ${c.requiresStudentId ? '<span class="badge badge-tne">🎓 Solicitar TNE</span>' : ''}
+        </div>
+        <div style="font-size:14px; font-weight:700; margin-top:6px;">
+          ${esc(c.store)} — ${esc(c.title)} (${esc(c.discountLabel)})
+        </div>
+        <div style="font-size:13px; color:var(--text-secondary); margin-top:3px;">
+          ${esc(res.reason)} · ${esc(cupoInfo)}
+        </div>
+      </div>
+      ${
+        res.valid
+          ? `<button class="btn btn-primary" type="button" id="confirmRedeemBtn">✓ Confirmar canje (-1 cupo)</button>`
+          : ''
+      }
+    `;
+
+    const confirmBtn = document.getElementById('confirmRedeemBtn');
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', () => {
+        const redeemed = store.redeemCoupon(c.code);
+        if (redeemed.ok) {
+          showToast(
+            `Canje registrado para ${c.code}. Usos: ${redeemed.coupon.redemptionCount}${redeemed.coupon.maxRedemptions > 0 ? '/' + redeemed.coupon.maxRedemptions : ''}.`,
+            'success'
+          );
+          renderAdmin();
+          runValidatorCheck(c.code);
+        } else {
+          showToast(redeemed.reason, 'error');
+          runValidatorCheck(c.code);
+        }
+      });
+    }
+  }
+
+  /* --- Formulario CRUD + Vista previa en vivo --- */
+  function readFormDraft() {
+    const offerType = document.getElementById('fieldOfferType').value;
+    const discountValueRaw = document.getElementById('fieldDiscountValue').value;
+    const groupMinRaw = document.getElementById('fieldGroupMinPeople').value;
+    const manualLabel = document.getElementById('fieldDiscountLabel').value.trim();
+
+    return {
+      id: document.getElementById('fieldId').value || 'preview',
+      code: StoreLib.normalizeCode(document.getElementById('fieldCode').value || 'NUEVO2026'),
+      store: document.getElementById('fieldStore').value.trim(),
+      title: document.getElementById('fieldTitle').value.trim(),
+      category: document.getElementById('fieldCategory').value,
+      sector: document.getElementById('fieldSector').value,
+      offerType,
+      discountValue: discountValueRaw === '' ? null : Number(discountValueRaw),
+      discountLabel:
+        manualLabel ||
+        StoreLib.suggestDiscountLabel(
+          offerType,
+          discountValueRaw === '' ? null : Number(discountValueRaw),
+          groupMinRaw === '' ? null : Number(groupMinRaw)
+        ),
+      groupMinPeople: offerType === 'group' && groupMinRaw ? Number(groupMinRaw) : null,
+      minPurchase: Number(document.getElementById('fieldMinPurchase').value) || 0,
+      redemptionChannel: document.getElementById('fieldChannel').value,
+      expiresAt: document.getElementById('fieldExpiresAt').value || Seed.addDaysISO(new Date(), 30),
+      validSchedule: document.getElementById('fieldValidSchedule').value.trim(),
+      maxRedemptions: Number(document.getElementById('fieldMaxRedemptions').value) || 0,
+      redemptionCount: Number(document.getElementById('fieldRedemptionCount').value) || 0,
+      address: document.getElementById('fieldAddress').value.trim(),
+      mapsUrl: document.getElementById('fieldMapsUrl').value.trim(),
+      contactLabel: document.getElementById('fieldContactLabel').value.trim(),
+      contactUrl: document.getElementById('fieldContactUrl').value.trim(),
+      notes: document.getElementById('fieldNotes').value.trim(),
+      requiresStudentId: document.getElementById('fieldRequiresStudentId').checked,
+      active: document.getElementById('fieldActive').checked,
+      featured: document.getElementById('fieldFeatured').checked
+    };
+  }
+
+  function renderLivePreview() {
+    const draft = readFormDraft();
+    const groupWrap = document.getElementById('groupMinFieldWrap');
+    groupWrap.style.opacity = draft.offerType === 'group' ? '1' : '0.55';
+
+    const statusInfo = StoreLib.getCouponStatus(
+      draft,
+      new Date(),
+      store.getCatalog().settings.expiringSoonDays
+    );
+    document.getElementById('livePreviewCard').innerHTML = buildCouponCardHTML(draft, statusInfo, {
+      preview: true
+    });
+    const codeForSvg = draft.code || 'CROWFFERS';
+    document.getElementById('livePreviewQr').innerHTML = Codes.generateQRCodeSVG(codeForSvg, {
+      size: 92,
+      quietZone: 2
+    });
+    document.getElementById('livePreviewBarcode').innerHTML = Codes.generateCode128SVG(codeForSvg, {
+      barHeight: 44,
+      moduleWidth: 2,
+      quietModules: 6
+    });
+  }
+
+  function resetCouponForm() {
+    state.editingId = null;
+    document.getElementById('couponForm').reset();
+    document.getElementById('fieldId').value = '';
+    document.getElementById('fieldExpiresAt').value = Seed.addDaysISO(new Date(), 30);
+    document.getElementById('fieldMaxRedemptions').value = '50';
+    document.getElementById('fieldRedemptionCount').value = '0';
+    document.getElementById('fieldMinPurchase').value = '0';
+    document.getElementById('fieldActive').checked = true;
+    document.getElementById('editorHeading').textContent = 'Crear nuevo cupón';
+    document.getElementById('saveCouponBtn').textContent = 'Guardar cupón';
+    document.getElementById('newCouponResetBtn').hidden = true;
+    hideFormError();
+    renderLivePreview();
+  }
+
+  function loadCouponIntoForm(id) {
+    const c = store.getCouponById(id);
+    if (!c) return;
+    state.editingId = c.id;
+    document.getElementById('fieldId').value = c.id;
+    document.getElementById('fieldCode').value = c.code;
+    document.getElementById('fieldStore').value = c.store;
+    document.getElementById('fieldTitle').value = c.title;
+    document.getElementById('fieldCategory').value = c.category;
+    document.getElementById('fieldSector').value = c.sector;
+    document.getElementById('fieldOfferType').value = c.offerType;
+    document.getElementById('fieldDiscountValue').value = c.discountValue != null ? c.discountValue : '';
+    document.getElementById('fieldDiscountLabel').value = c.discountLabel || '';
+    document.getElementById('fieldGroupMinPeople').value = c.groupMinPeople != null ? c.groupMinPeople : '';
+    document.getElementById('fieldMinPurchase').value = c.minPurchase || 0;
+    document.getElementById('fieldChannel').value = c.redemptionChannel || 'presencial';
+    document.getElementById('fieldExpiresAt').value = c.expiresAt || '';
+    document.getElementById('fieldValidSchedule').value = c.validSchedule || '';
+    document.getElementById('fieldMaxRedemptions').value = c.maxRedemptions || 0;
+    document.getElementById('fieldRedemptionCount').value = c.redemptionCount || 0;
+    document.getElementById('fieldAddress').value = c.address || '';
+    document.getElementById('fieldMapsUrl').value = c.mapsUrl || '';
+    document.getElementById('fieldContactLabel').value = c.contactLabel || '';
+    document.getElementById('fieldContactUrl').value = c.contactUrl || '';
+    document.getElementById('fieldNotes').value = c.notes || '';
+    document.getElementById('fieldRequiresStudentId').checked = Boolean(c.requiresStudentId);
+    document.getElementById('fieldActive').checked = c.active !== false;
+    document.getElementById('fieldFeatured').checked = Boolean(c.featured);
+
+    document.getElementById('editorHeading').textContent = `Editando cupón: ${c.code}`;
+    document.getElementById('saveCouponBtn').textContent = 'Actualizar cupón';
+    document.getElementById('newCouponResetBtn').hidden = false;
+    hideFormError();
+    renderLivePreview();
+    document.getElementById('editorHeading').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showFormError(msg) {
+    const box = document.getElementById('formErrorBox');
+    box.textContent = msg;
+    box.hidden = false;
+  }
+
+  function hideFormError() {
+    const box = document.getElementById('formErrorBox');
+    box.textContent = '';
+    box.hidden = true;
+  }
+
+  function handleCouponFormSubmit(e) {
+    e.preventDefault();
+    hideFormError();
+    const rawCode = document.getElementById('fieldCode').value;
+    const draft = readFormDraft();
+    draft.code = StoreLib.normalizeCode(rawCode);
+
+    const res = state.editingId
+      ? store.updateCoupon(state.editingId, draft)
+      : store.createCoupon(draft);
+
+    if (!res.ok) {
+      showFormError(res.error);
+      showToast(res.error, 'error');
+      return;
+    }
+
+    showToast(
+      state.editingId
+        ? `Cupón ${res.coupon.code} actualizado correctamente.`
+        : `Cupón ${res.coupon.code} creado correctamente.`,
+      'success'
+    );
+    resetCouponForm();
+    renderAdmin();
+  }
+
+  function renderAdminTable() {
+    const tbody = document.getElementById('adminTableBody');
+    const q = state.adminTableQuery.trim().toLowerCase();
+    const soonDays = store.getCatalog().settings.expiringSoonDays;
+    const rows = store.getCoupons().filter((c) => {
+      if (!q) return true;
+      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category}`.toLowerCase().includes(q);
+    });
+
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:24px;">No hay cupones que coincidan con el filtro.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map((c) => {
+        const st = StoreLib.getCouponStatus(c, new Date(), soonDays);
+        const cupos = c.maxRedemptions > 0 ? `${c.redemptionCount}/${c.maxRedemptions}` : `${c.redemptionCount}/∞`;
+        const isPendingDel = state.pendingDeleteId === c.id;
+        return `
+          <tr>
+            <td><span class="code-chip">${esc(c.code)}</span></td>
+            <td>
+              <strong>${esc(c.store)}</strong>
+              <div style="color:var(--muted); font-size:12.5px;">${esc(c.title)}</div>
+            </td>
+            <td>${esc(c.sector)}</td>
+            <td>
+              <span class="badge badge-${esc(st.status)}">${esc(st.label)}</span>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(formatDisplayDate(c.expiresAt))}</div>
+            </td>
+            <td style="font-variant-numeric: tabular-nums; font-weight:600;">${esc(cupos)}</td>
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-sm" type="button" data-admin-action="edit" data-id="${esc(c.id)}">Editar</button>
+                <button class="btn btn-sm" type="button" data-admin-action="toggle" data-id="${esc(c.id)}">${c.active ? 'Pausar' : 'Activar'}</button>
+                <button class="btn btn-sm" type="button" data-admin-action="preview" data-id="${esc(c.id)}">QR</button>
+                <button class="btn btn-sm btn-danger" type="button" data-admin-action="delete" data-id="${esc(c.id)}">${isPendingDel ? '¿Confirmar?' : 'Eliminar'}</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
+  /* --- Exportar / Importar / Restaurar --- */
+  function handleExportJSON() {
+    const content = store.exportJSON();
+    const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cupones.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Archivo cupones.json exportado correctamente.', 'success');
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = store.importJSON(String(reader.result || ''));
+      if (!res.ok) {
+        showToast(`Error al importar JSON: ${res.errors[0]}`, 'error');
+        return;
+      }
+      resetCouponForm();
+      renderAdmin();
+      renderClient();
+      showToast(`Catálogo importado: ${res.count} cupones cargados.`, 'success');
+    };
+    reader.onerror = () => showToast('No se pudo leer el archivo seleccionado.', 'error');
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* =========================================================================
+   * Enlace de eventos
+   * ========================================================================= */
+  function bindEvents() {
+    // Selector Cliente / Admin
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      clearAllFilters();
+      setMode('client');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('topFavoritesBtn').addEventListener('click', () => {
+      state.filters.onlyFavorites = !state.filters.onlyFavorites;
+      setMode('client');
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(dark ? 'light' : 'dark');
+    });
+
+    // Filtros Cliente
+    document.getElementById('clientSearchInput').addEventListener('input', (e) => {
+      state.filters.query = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('categoryStrip').addEventListener('click', (e) => {
+      const chip = e.target.closest('.cat-chip');
+      if (!chip) return;
+      state.filters.category = chip.dataset.cat;
+      renderClient();
+    });
+
+    document.getElementById('filterSectorSelect').addEventListener('change', (e) => {
+      state.filters.sector = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterStoreSelect').addEventListener('change', (e) => {
+      state.filters.store = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterOfferTypeSelect').addEventListener('change', (e) => {
+      state.filters.offerType = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterStatusSelect').addEventListener('change', (e) => {
+      state.filters.status = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.filters.sortBy = e.target.value;
+      renderClient();
+    });
+
+    document.getElementById('filterTneBtn').addEventListener('click', () => {
+      state.filters.onlyTne = !state.filters.onlyTne;
+      renderClient();
+    });
+
+    document.getElementById('filterFavBtn').addEventListener('click', () => {
+      state.filters.onlyFavorites = !state.filters.onlyFavorites;
+      renderClient();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+
+    document.getElementById('filterExpiringQuickBtn').addEventListener('click', () => {
+      state.filters.status = 'por_vencer';
+      renderClient();
+    });
+
+    // Acciones en tarjetas de cupones
+    document.getElementById('couponGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.action === 'fav') {
+        const saved = store.toggleFavorite(id);
+        showToast(saved ? 'Guardado en tus favoritos ♥' : 'Quitado de favoritos');
+        renderClient();
+      } else if (btn.dataset.action === 'open') {
+        openRedeemModal(id);
+      }
+    });
+
+    // Modal
+    document.getElementById('closeModalBtn').addEventListener('click', closeRedeemModal);
+    document.getElementById('redeemModal').addEventListener('click', (e) => {
+      if (e.target.id === 'redeemModal') closeRedeemModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalCouponId) closeRedeemModal();
+    });
+
+    // Validador Admin
+    document.getElementById('validatorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runValidatorCheck(document.getElementById('validatorCodeInput').value);
+    });
+
+    document.getElementById('validatorClearBtn').addEventListener('click', () => {
+      document.getElementById('validatorCodeInput').value = '';
+      state.validatorLastCode = '';
+      document.getElementById('validatorResult').hidden = true;
+    });
+
+    // CRUD Form
+    const form = document.getElementById('couponForm');
+    form.addEventListener('submit', handleCouponFormSubmit);
+    form.addEventListener('input', renderLivePreview);
+    form.addEventListener('change', renderLivePreview);
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetCouponForm);
+    document.getElementById('newCouponResetBtn').addEventListener('click', resetCouponForm);
+
+    // Tabla Admin
+    document.getElementById('adminTableSearch').addEventListener('input', (e) => {
+      state.adminTableQuery = e.target.value;
+      renderAdminTable();
+    });
+
+    document.getElementById('adminTableBody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-admin-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.adminAction;
+
+      if (action === 'edit') {
+        loadCouponIntoForm(id);
+      } else if (action === 'toggle') {
+        const res = store.toggleActive(id);
+        if (res.ok) {
+          showToast(
+            `Cupón ${res.coupon.code} ${res.coupon.active ? 'activado' : 'pausado'}.`,
+            'success'
+          );
+          renderAdmin();
+        }
+      } else if (action === 'preview') {
+        openRedeemModal(id);
+      } else if (action === 'delete') {
+        if (state.pendingDeleteId !== id) {
+          state.pendingDeleteId = id;
+          renderAdminTable();
+          setTimeout(() => {
+            if (state.pendingDeleteId === id) {
+              state.pendingDeleteId = null;
+              renderAdminTable();
+            }
+          }, 4000);
+          return;
+        }
+        state.pendingDeleteId = null;
+        if (state.editingId === id) resetCouponForm();
+        store.deleteCoupon(id);
+        showToast('Cupón eliminado del catálogo.', 'success');
+        renderAdmin();
+      }
+    });
+
+    // Import / Export / Reset
+    document.getElementById('exportJsonBtn').addEventListener('click', handleExportJSON);
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      document.getElementById('importJsonInput').click();
+    });
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      handleImportFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetSeedBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!state.pendingResetConfirm) {
+        state.pendingResetConfirm = true;
+        btn.textContent = '¿Confirmar restaurar?';
+        setTimeout(() => {
+          if (state.pendingResetConfirm) {
+            state.pendingResetConfirm = false;
+            btn.textContent = '↺ Restaurar muestra';
+          }
+        }, 4000);
+        return;
+      }
+      state.pendingResetConfirm = false;
+      btn.textContent = '↺ Restaurar muestra';
+      store.resetToSeed();
+      resetCouponForm();
+      renderAdmin();
+      renderClient();
+      showToast('Catálogo restaurado con los 12 cupones de muestra.', 'success');
+    });
+  }
+
+  /* =========================================================================
+   * Arranque
+   * ========================================================================= */
+  function init() {
+    initTheme();
+    populateStaticSelects();
+    resetCouponForm();
+    bindEvents();
+    renderClient();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>

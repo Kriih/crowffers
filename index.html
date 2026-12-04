@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowffers — Cupones y Ofertas de Verano en Valparaíso, Chile</title>
+  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con QR y código de barras offline." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior con selector directo Cliente / Admin (Sin PIN) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Volver al catálogo de Crowffers">
+        <span class="brand-mark" aria-hidden="true">Cr</span>
+        <span class="brand-text">
+          <span class="brand-name">Crowffers</span>
+          <span class="brand-sub">Valparaíso · Verano CLP $</span>
+        </span>
+      </button>
+
+      <nav class="mode-switch" role="tablist" aria-label="Modo de la aplicación">
+        <button
+          class="mode-btn active"
+          id="modeClientBtn"
+          data-mode="client"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="clientView"
+        >
+          Explorar
+        </button>
+        <button
+          class="mode-btn"
+          id="modeAdminBtn"
+          data-mode="admin"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="adminView"
+        >
+          Administrar
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="topFavoritesBtn" type="button" title="Ver mis cupones guardados">
+          ♥ <span id="topFavoritesCount">0</span>
+        </button>
+        <a class="btn btn-sm" href="plan-crowffers.html" title="Ver Plan de Implementación">
+          Plan
+        </a>
+        <button class="btn btn-sm btn-icon" id="themeToggleBtn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ===================================================================
+         VISTA CLIENTE / CATÁLOGO
+         =================================================================== -->
+    <section class="view-panel active" id="clientView" role="tabpanel" aria-labelledby="modeClientBtn">
+      <div class="catalog-header">
+        <div>
+          <h1>Cupones de verano en Valparaíso</h1>
+          <p class="catalog-lead">
+            Picadas, cafés de cerro, panoramas y ofertas grupales Crowffer en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
+          </p>
+        </div>
+        <div class="quick-stats" aria-label="Resumen rápido del catálogo">
+          <div class="stat-chip">
+            <span class="stat-chip-val" id="statAvailable">0</span>
+            <span class="stat-chip-label">Disponibles</span>
+          </div>
+          <div class="stat-chip warn">
+            <span class="stat-chip-val" id="statExpiring">0</span>
+            <span class="stat-chip-label">Por vencer (&le;7d)</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-val" id="statSaved">0</span>
+            <span class="stat-chip-label">Guardados</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerta de cupones próximos a vencer (<= 7 días) -->
+      <div class="expiring-banner" id="expiringBanner" hidden>
+        <div class="expiring-banner-text">
+          <span aria-hidden="true">⏳</span>
+          <span id="expiringBannerMsg"></span>
+        </div>
+        <button class="btn btn-sm btn-accent" id="filterExpiringQuickBtn" type="button">
+          Ver por vencer
+        </button>
+      </div>
+
+      <!-- Buscador y filtros combinados -->
+      <section class="filters-shell" aria-label="Filtros del catálogo">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="clientSearchInput"
+              class="search-input"
+              placeholder="Buscar tienda, oferta, barrio o código (ej. completos, Cerro Alegre, TNE)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="toggle-pills">
+            <button class="toggle-pill" id="filterTneBtn" type="button" aria-pressed="false">
+              🎓 Solo TNE
+            </button>
+            <button class="toggle-pill fav-pill" id="filterFavBtn" type="button" aria-pressed="false">
+              ♥ Guardados
+            </button>
+            <button class="btn btn-ghost btn-sm" id="clearFiltersBtn" type="button" hidden>
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Categorías rápidas -->
+        <div class="category-strip" id="categoryStrip" role="group" aria-label="Filtrar por categoría"></div>
+
+        <!-- Filtros por sector, tienda, tipo de oferta, estado y orden -->
+        <div class="selects-row">
+          <select id="filterSectorSelect" class="field-select" aria-label="Filtrar por sector o barrio">
+            <option value="">Todos los sectores</option>
+          </select>
+
+          <select id="filterStoreSelect" class="field-select" aria-label="Filtrar por tienda">
+            <option value="">Todas las tiendas</option>
+          </select>
+
+          <select id="filterOfferTypeSelect" class="field-select" aria-label="Filtrar por tipo de oferta">
+            <option value="">Todos los tipos de oferta</option>
+          </select>
+
+          <select id="filterStatusSelect" class="field-select" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="disponible">Solo disponibles</option>
+            <option value="por_vencer">Por vencer (&le;7 días)</option>
+            <option value="activo">Activos (&gt;7 días)</option>
+            <option value="agotado">Agotados</option>
+            <option value="vencido">Vencidos</option>
+            <option value="inactivo">Inactivos</option>
+          </select>
+
+          <select id="sortSelect" class="field-select" aria-label="Ordenar cupones">
+            <option value="recommended">Orden: Recomendados</option>
+            <option value="expiring">Orden: Próximos a vencer</option>
+            <option value="newest">Orden: Más recientes</option>
+            <option value="az">Orden: Tienda (A–Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="results-meta">
+        <span id="resultsCountLabel">Cargando cupones...</span>
+        <span id="activeFiltersSummary"></span>
+      </div>
+
+      <!-- Grilla de tarjetas de cupones -->
+      <div class="coupon-grid" id="couponGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA ADMINISTRADOR (SIN PIN)
+         =================================================================== -->
+    <section class="view-panel" id="adminView" role="tabpanel" aria-labelledby="modeAdminBtn">
+      <div class="admin-stack">
+        <div class="admin-header">
+          <div>
+            <h2 style="font-size: clamp(22px, 3vw, 28px); margin: 0 0 4px;">Administración Crowffers</h2>
+            <p class="catalog-lead">
+              Gestiona cupones, valida canjes en caja e importa o exporta <code>cupones.json</code> para respaldar en Google Drive.
+            </p>
+          </div>
+          <div class="admin-toolbar">
+            <button class="btn btn-primary" id="exportJsonBtn" type="button">⬇ Exportar cupones.json</button>
+            <button class="btn" id="importJsonBtn" type="button">⬆ Importar JSON</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+            <button class="btn btn-danger" id="resetSeedBtn" type="button">↺ Restaurar muestra</button>
+          </div>
+        </div>
+
+        <!-- Métricas rápidas -->
+        <div class="kpi-strip" id="adminKpiStrip" aria-label="Métricas del catálogo">
+          <div class="kpi-card">
+            <div class="kpi-card-label">Total cupones</div>
+            <div class="kpi-card-value" id="kpiTotal">0</div>
+            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo local</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Disponibles</div>
+            <div class="kpi-card-value" id="kpiAvailable" style="color: var(--success);">0</div>
+            <div class="kpi-card-sub" id="kpiInactiveSub">Activos + por vencer</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Por vencer (&le;7d)</div>
+            <div class="kpi-card-value" id="kpiExpiring" style="color: var(--warning);">0</div>
+            <div class="kpi-card-sub">Atención próxima semana</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-label">Canjes acumulados</div>
+            <div class="kpi-card-value" id="kpiRedemptions" style="color: var(--primary);">0</div>
+            <div class="kpi-card-sub" id="kpiExpiredSub">Registrados en catálogo</div>
+          </div>
+        </div>
+
+        <!-- Validador de canjes -->
+        <section class="panel-card" aria-labelledby="validatorHeading">
+          <h2 id="validatorHeading">Validador de canjes en local</h2>
+          <p class="panel-desc">
+            Ingresa o escanea el código del cupón para verificar vigencia, TNE y cupos disponibles antes de confirmar el canje.
+          </p>
+          <form class="validator-form" id="validatorForm">
+            <input
+              type="text"
+              id="validatorCodeInput"
+              class="validator-input"
+              placeholder="Ej. COMPLETO2X1"
+              list="couponCodesDatalist"
+              autocomplete="off"
+              aria-label="Código del cupón a validar"
+            />
+            <datalist id="couponCodesDatalist"></datalist>
+            <button class="btn btn-primary" id="validatorCheckBtn" type="submit">Verificar código</button>
+            <button class="btn btn-ghost" id="validatorClearBtn" type="button">Limpiar</button>
+          </form>
+          <div class="validator-result" id="validatorResult" hidden></div>
+        </section>
+
+        <!-- Editor CRUD + Vista previa en vivo -->
+        <section class="panel-card" aria-labelledby="editorHeading">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:4px;">
+            <h2 id="editorHeading">Crear nuevo cupón</h2>
+            <button class="btn btn-sm" id="newCouponResetBtn" type="button" hidden>+ Volver a nuevo cupón</button>
+          </div>
+          <p class="panel-desc" id="editorSubheading">
+            Completa los datos de la oferta y revisa cómo se verá la tarjeta junto a su QR y código de barras en tiempo real.
+          </p>
+
+          <div class="crud-layout">
+            <form id="couponForm" class="form-grid" novalidate>
+              <input type="hidden" id="fieldId" />
+
+              <div class="form-field">
+                <label for="fieldCode">Código del cupón *</label>
+                <input type="text" id="fieldCode" placeholder="EJ: COMPLETO2X1" required maxlength="32" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldStore">Tienda / Local *</label>
+                <input type="text" id="fieldStore" placeholder="Ej. Fuente Porteña" required />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldTitle">Título de la oferta *</label>
+                <input type="text" id="fieldTitle" placeholder="Ej. 2x1 en Completos Italianos XL" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldCategory">Categoría *</label>
+                <select id="fieldCategory" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldSector">Sector / Barrio *</label>
+                <select id="fieldSector" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldOfferType">Tipo de oferta *</label>
+                <select id="fieldOfferType" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldDiscountValue">Valor numérico (opcional, % o CLP)</label>
+                <input type="number" id="fieldDiscountValue" min="0" step="1" placeholder="Ej. 25 o 2000" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldDiscountLabel">Etiqueta destacada (auto o manual)</label>
+                <input type="text" id="fieldDiscountLabel" placeholder="Ej. 25% OFF, 2x1, Combo $3.990" />
+              </div>
+
+              <div class="form-field" id="groupMinFieldWrap">
+                <label for="fieldGroupMinPeople">Mínimo de personas (Grupal Crowffer)</label>
+                <input type="number" id="fieldGroupMinPeople" min="2" max="20" placeholder="Ej. 3" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMinPurchase">Compra mínima (CLP $)</label>
+                <input type="number" id="fieldMinPurchase" min="0" step="500" value="0" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldChannel">Canal de canje</label>
+                <select id="fieldChannel">
+                  <option value="presencial">Presencial en local</option>
+                  <option value="online">Online / Delivery</option>
+                  <option value="ambos">Presencial y Online</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="fieldExpiresAt">Fecha de vencimiento *</label>
+                <input type="date" id="fieldExpiresAt" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldValidSchedule">Horario válido</label>
+                <input type="text" id="fieldValidSchedule" placeholder="Ej. Lun a Jue · 12:00 a 21:00" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMaxRedemptions">Cupo máximo (0 = ilimitado)</label>
+                <input type="number" id="fieldMaxRedemptions" min="0" step="1" value="50" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldRedemptionCount">Canjes usados</label>
+                <input type="number" id="fieldRedemptionCount" min="0" step="1" value="0" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldAddress">Dirección / Referencia</label>
+                <input type="text" id="fieldAddress" placeholder="Ej. Av. Ecuador 142, Valparaíso" />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldMapsUrl">Enlace Google Maps</label>
+                <input type="url" id="fieldMapsUrl" placeholder="https://maps.google.com/?q=..." />
+              </div>
+
+              <div class="form-field">
+                <label for="fieldContactLabel">Etiqueta Instagram / WhatsApp</label>
+                <input type="text" id="fieldContactLabel" placeholder="Ej. @fuenteportena" />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldContactUrl">Enlace Instagram / WhatsApp</label>
+                <input type="url" id="fieldContactUrl" placeholder="https://instagram.com/... o https://wa.me/..." />
+              </div>
+
+              <div class="form-field full">
+                <label for="fieldNotes">Condiciones y notas</label>
+                <textarea id="fieldNotes" placeholder="Detalles de canje, restricciones o beneficios extra..."></textarea>
+              </div>
+
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldRequiresStudentId" />
+                  🎓 Requiere TNE / credencial U
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldActive" checked />
+                  Cupón activo
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fieldFeatured" />
+                  ★ Destacado en catálogo
+                </label>
+              </div>
+
+              <div class="form-error" id="formErrorBox" hidden role="alert"></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" id="saveCouponBtn" type="submit">Guardar cupón</button>
+                <button class="btn" id="cancelEditBtn" type="button">Limpiar formulario</button>
+              </div>
+            </form>
+
+            <!-- Vista previa en vivo -->
+            <aside class="preview-sticky" aria-label="Vista previa en vivo del cupón">
+              <span class="preview-label">Vista previa en vivo</span>
+              <div id="livePreviewCard"></div>
+              <div class="preview-codes-mini">
+                <div class="scan-panel">
+                  <span class="scan-panel-title">QR Offline</span>
+                  <div class="scan-svg-wrap" id="livePreviewQr"></div>
+                </div>
+                <div class="scan-panel">
+                  <span class="scan-panel-title">Code 128</span>
+                  <div class="scan-svg-wrap" id="livePreviewBarcode"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Tabla de gestión -->
+        <section class="panel-card" aria-labelledby="tableHeading">
+          <div class="table-controls">
+            <div>
+              <h2 id="tableHeading">Catálogo completo</h2>
+              <p class="panel-desc" style="margin-bottom:0;">Activa, edita, prueba el modal de canje o elimina cupones.</p>
+            </div>
+            <input
+              type="search"
+              id="adminTableSearch"
+              class="search-input"
+              style="max-width: 280px; padding-left: 14px;"
+              placeholder="Filtrar tabla por tienda o código..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Tienda y oferta</th>
+                  <th>Sector</th>
+                  <th>Estado / Vence</th>
+                  <th>Cupos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Crowffers · Catálogo de cupones universitarios · Valparaíso, Chile · 100% Offline</span>
+    <span>
+      <a href="plan-crowffers.html">Ver plan interactivo</a> ·
+      <a href="crowffers-standalone.html">Versión 1 solo archivo</a>
+    </span>
+  </footer>
+
+  <!-- Modal de Canje -->
+  <div class="modal-backdrop" id="redeemModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <div class="modal-store-label" id="modalStore"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="btn btn-sm btn-icon" id="closeModalBtn" type="button" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts en orden compatible con file:// y HTTP -->
+  <script src="js/seed-data.js"></script>
+  <script src="js/codes.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
