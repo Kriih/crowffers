@@ -1,0 +1,64 @@
+name: Sync Coupon Sources
+
+on:
+  schedule:
+    # Todos los días a las 12:00 UTC (09:00 Chile verano / 08:00 invierno)
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  collect-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Crowffers source collector
+        run: node scripts/fetch-sources.mjs
+
+      - name: Check for candidate updates
+        id: diff
+        run: |
+          if git diff --quiet data/candidatos.json data/fuentes.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update Pull Request with candidates
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="bot/sync-candidatos"
+          git config user.name "crowffers-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data/candidatos.json data/fuentes.json
+          git commit -m "chore(sources): actualizar candidatos desde fuentes ($(date -u +%Y-%m-%d))"
+          git push --force origin "$BRANCH"
+
+          BODY_FILE="/tmp/crowffers-pr-summary.md"
+          if [ ! -f "$BODY_FILE" ]; then
+            echo "Actualización automática de \`data/candidatos.json\` desde \`data/fuentes.json\`." > "$BODY_FILE"
+          fi
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "Candidatos de cupones actualizados ($(date -u +%Y-%m-%d))" --body-file "$BODY_FILE"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Candidatos de cupones actualizados ($(date -u +%Y-%m-%d))" \
+              --body-file "$BODY_FILE"
+          fi

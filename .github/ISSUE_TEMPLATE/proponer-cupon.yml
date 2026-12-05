@@ -1,0 +1,73 @@
+name: Proponer un cupón para Crowffers
+description: Comparte un descuento, picada o beneficio universitario vigente en Valparaíso o Viña del Mar.
+title: "[Cupón] "
+labels: ["nuevo-cupon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por aportar a **Crowffers (Valparaíso / Viña del Mar)**! Completa los datos básicos del cupón y pega el enlace de origen para verificarlo.
+  - type: input
+    id: store
+    attributes:
+      label: Tienda / Local / Marca
+      placeholder: Ej. Fuente Porteña, Starbucks, Insomnia Teatro Condell
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Título de la oferta
+      placeholder: Ej. 30% OFF en cafés los viernes o 2x1 en completos
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Código promocional (si aplica)
+      placeholder: Ej. COMPLETO2X1 o "Sin código (pagando con tarjeta)"
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoría
+      options:
+        - Comida Rápida y Picadas
+        - Cafés y Helados
+        - Panoramas y Cultura
+        - Ropa y Vintage
+        - Playa y Deporte
+        - Servicios y Extras
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector / Barrio
+      options:
+        - Cerro Alegre
+        - Cerro Concepción
+        - Plan / Bellavista
+        - Plaza Victoria / Pedro Montt
+        - Playa Ancha
+        - Viña Centro
+        - Reñaca
+        - Online / Delivery
+    validations:
+      required: true
+  - type: input
+    id: payment
+    attributes:
+      label: Medio de pago o requisito (TNE, BancoEstado, MACH, Abierto, etc.)
+      placeholder: Ej. TNE, BancoEstado CuentaRUT, Banco de Chile, Abierto
+  - type: input
+    id: source_url
+    attributes:
+      label: Enlace de la fuente (Instagram, web oficial, etc.)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Horarios, vigencia y condiciones
+      placeholder: Días válidos, tope de descuento, fecha de vencimiento o dirección del local.

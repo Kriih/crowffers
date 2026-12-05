@@ -34,6 +34,26 @@
   --neutral-badge-bg: #e7eaef;
   --neutral-badge-fg: #4b5a6c;
 
+  /* Colores por categoría (Ticket tintado arriba) */
+  --cat-comida: #cf4a24;
+  --cat-comida-tint: #fff2ec;
+  --cat-comida-border: #f3cdc0;
+  --cat-cafes: #965712;
+  --cat-cafes-tint: #fdf6e7;
+  --cat-cafes-border: #ebd4ad;
+  --cat-panoramas: #165bc9;
+  --cat-panoramas-tint: #edf4ff;
+  --cat-panoramas-border: #c3dafc;
+  --cat-ropa: #a82c61;
+  --cat-ropa-tint: #fdf0f5;
+  --cat-ropa-border: #efc5d7;
+  --cat-playa: #0a7b74;
+  --cat-playa-tint: #eaf8f6;
+  --cat-playa-border: #b8e3dd;
+  --cat-servicios: #42596b;
+  --cat-servicios-tint: #eff4f7;
+  --cat-servicios-border: #cad6e0;
+
   /* Tipografía y radios */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -76,6 +96,25 @@
   --danger-soft: rgba(251, 113, 133, 0.15);
   --neutral-badge-bg: #243347;
   --neutral-badge-fg: #a9bbd0;
+
+  --cat-comida: #ff845e;
+  --cat-comida-tint: rgba(255, 132, 94, 0.14);
+  --cat-comida-border: rgba(255, 132, 94, 0.3);
+  --cat-cafes: #f0b254;
+  --cat-cafes-tint: rgba(240, 178, 84, 0.14);
+  --cat-cafes-border: rgba(240, 178, 84, 0.3);
+  --cat-panoramas: #64a5ff;
+  --cat-panoramas-tint: rgba(100, 165, 255, 0.14);
+  --cat-panoramas-border: rgba(100, 165, 255, 0.3);
+  --cat-ropa: #ef79a8;
+  --cat-ropa-tint: rgba(239, 121, 168, 0.14);
+  --cat-ropa-border: rgba(239, 121, 168, 0.3);
+  --cat-playa: #41cfc4;
+  --cat-playa-tint: rgba(65, 207, 196, 0.14);
+  --cat-playa-border: rgba(65, 207, 196, 0.3);
+  --cat-servicios: #9ab3c7;
+  --cat-servicios-tint: rgba(154, 179, 199, 0.14);
+  --cat-servicios-border: rgba(154, 179, 199, 0.3);
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
@@ -631,33 +670,71 @@ a:hover {
 }
 
 .coupon-card {
+  --card-cat-color: var(--primary);
+  --card-cat-tint: var(--surface-alt);
+  --card-cat-border: var(--border);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-cat-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+}
+
+.coupon-card[data-cat-slug="comida"] {
+  --card-cat-color: var(--cat-comida);
+  --card-cat-tint: var(--cat-comida-tint);
+  --card-cat-border: var(--cat-comida-border);
+}
+.coupon-card[data-cat-slug="cafes"] {
+  --card-cat-color: var(--cat-cafes);
+  --card-cat-tint: var(--cat-cafes-tint);
+  --card-cat-border: var(--cat-cafes-border);
+}
+.coupon-card[data-cat-slug="panoramas"] {
+  --card-cat-color: var(--cat-panoramas);
+  --card-cat-tint: var(--cat-panoramas-tint);
+  --card-cat-border: var(--cat-panoramas-border);
+}
+.coupon-card[data-cat-slug="ropa"] {
+  --card-cat-color: var(--cat-ropa);
+  --card-cat-tint: var(--cat-ropa-tint);
+  --card-cat-border: var(--cat-ropa-border);
+}
+.coupon-card[data-cat-slug="playa"] {
+  --card-cat-color: var(--cat-playa);
+  --card-cat-tint: var(--cat-playa-tint);
+  --card-cat-border: var(--cat-playa-border);
+}
+.coupon-card[data-cat-slug="servicios"] {
+  --card-cat-color: var(--cat-servicios);
+  --card-cat-tint: var(--cat-servicios-tint);
+  --card-cat-border: var(--cat-servicios-border);
 }
 
 .coupon-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  border-color: var(--card-cat-color);
 }
 
 .coupon-card.is-unavailable {
+  filter: grayscale(0.85);
   opacity: 0.72;
+  border-color: var(--border);
 }
 
 .coupon-card.is-unavailable:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .coupon-top {
-  padding: 16px 18px 14px;
+  background: var(--card-cat-tint);
+  border-top: 4px solid var(--card-cat-color);
+  padding: 15px 18px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -672,8 +749,8 @@ a:hover {
 
 .coupon-cat {
   font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 800;
+  color: var(--card-cat-color);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -689,7 +766,7 @@ a:hover {
   height: 32px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface-alt);
+  background: var(--surface);
   color: var(--muted);
   display: grid;
   place-items: center;
@@ -722,13 +799,9 @@ a:hover {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--primary);
+  color: var(--card-cat-color);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-}
-
-.coupon-card.is-soon .discount-hero {
-  color: var(--accent);
 }
 
 .coupon-card.is-unavailable .discount-hero {
@@ -1565,5 +1638,231 @@ tbody tr:hover {
   body {
     background: #ffffff;
     color: #000000;
+  }
+}
+
+/* ==========================================================================
+   Leyenda de color en chips de categoría + Mi Billetera + Pendientes + Fuentes
+   ========================================================================== */
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.cat-dot[data-cat-slug="comida"] { background: var(--cat-comida); }
+.cat-dot[data-cat-slug="cafes"] { background: var(--cat-cafes); }
+.cat-dot[data-cat-slug="panoramas"] { background: var(--cat-panoramas); }
+.cat-dot[data-cat-slug="ropa"] { background: var(--cat-ropa); }
+.cat-dot[data-cat-slug="playa"] { background: var(--cat-playa); }
+.cat-dot[data-cat-slug="servicios"] { background: var(--cat-servicios); }
+
+/* Barra "Mi Billetera" */
+.wallet-bar {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wallet-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wallet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wallet-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.wallet-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.wallet-chip.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.badge-payment {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+/* Banner de sincronización con repo */
+.sync-banner {
+  background: var(--primary-soft);
+  border: 1px solid rgba(11, 95, 214, 0.24);
+  border-radius: var(--radius-md);
+  padding: 11px 15px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.sync-banner[hidden] {
+  display: none;
+}
+
+/* Badge contador en pestaña Administrar */
+.mode-badge {
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.mode-badge[hidden] {
+  display: none;
+}
+
+/* Bandeja de Pendientes (Candidatos) */
+.candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.candidate-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--card-cat-color, var(--primary));
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: space-between;
+}
+
+.candidate-card[data-cat-slug="comida"] { --card-cat-color: var(--cat-comida); }
+.candidate-card[data-cat-slug="cafes"] { --card-cat-color: var(--cat-cafes); }
+.candidate-card[data-cat-slug="panoramas"] { --card-cat-color: var(--cat-panoramas); }
+.candidate-card[data-cat-slug="ropa"] { --card-cat-color: var(--cat-ropa); }
+.candidate-card[data-cat-slug="playa"] { --card-cat-color: var(--cat-playa); }
+.candidate-card[data-cat-slug="servicios"] { --card-cat-color: var(--cat-servicios); }
+
+.candidate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Panel Fuentes + Captura rápida */
+.sources-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.sources-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.source-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.source-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.quick-capture-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.payment-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 920px) {
+  .sources-layout {
+    grid-template-columns: 1fr;
   }
 }

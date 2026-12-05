@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crowffers — Cupones y Ofertas de Verano en Valparaíso, Chile</title>
-  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con QR y código de barras offline." />
+  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con Mi Billetera, QR y código de barras offline." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -41,6 +41,7 @@
           aria-controls="adminView"
         >
           Administrar
+          <span class="mode-badge" id="adminPendingBadge" hidden>0</span>
         </button>
       </nav>
 
@@ -59,6 +60,15 @@
   </header>
 
   <main class="main-container">
+    <!-- Banner de sincronización con el repositorio (solo si hay ediciones locales sin exportar) -->
+    <div class="sync-banner" id="syncBanner" hidden>
+      <span id="syncBannerMsg">Tienes cambios locales en tu navegador.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="syncApplyRemoteBtn" type="button">↻ Cargar catálogo publicado</button>
+        <button class="btn btn-sm" id="syncExportLocalBtn" type="button">⬇ Exportar mis cambios</button>
+      </div>
+    </div>
+
     <!-- ===================================================================
          VISTA CLIENTE / CATÁLOGO
          =================================================================== -->
@@ -67,7 +77,7 @@
         <div>
           <h1>Cupones de verano en Valparaíso</h1>
           <p class="catalog-lead">
-            Picadas, cafés de cerro, panoramas y ofertas grupales Crowffer en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
+            Picadas, cafés de cerro, panoramas y beneficios con tus tarjetas o TNE en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
           </p>
         </div>
         <div class="quick-stats" aria-label="Resumen rápido del catálogo">
@@ -97,7 +107,7 @@
         </button>
       </div>
 
-      <!-- Buscador y filtros combinados -->
+      <!-- Buscador, Categorías por color, Mi Billetera y filtros combinados -->
       <section class="filters-shell" aria-label="Filtros del catálogo">
         <div class="search-row">
           <div class="search-box">
@@ -109,12 +119,15 @@
               type="search"
               id="clientSearchInput"
               class="search-input"
-              placeholder="Buscar tienda, oferta, barrio o código (ej. completos, Cerro Alegre, TNE)..."
+              placeholder="Buscar tienda, oferta, barrio, banco o código (ej. Starbucks, BancoEstado, Cerro Alegre)..."
               autocomplete="off"
             />
           </div>
 
           <div class="toggle-pills">
+            <button class="toggle-pill" id="filterWalletOnlyBtn" type="button" aria-pressed="false" title="Mostrar cupones abiertos y los que coinciden con Mi Billetera">
+              💳 Mi Billetera
+            </button>
             <button class="toggle-pill" id="filterTneBtn" type="button" aria-pressed="false">
               🎓 Solo TNE
             </button>
@@ -127,10 +140,24 @@
           </div>
         </div>
 
-        <!-- Categorías rápidas -->
+        <!-- Categorías rápidas (con leyenda de color) -->
         <div class="category-strip" id="categoryStrip" role="group" aria-label="Filtrar por categoría"></div>
 
-        <!-- Filtros por sector, tienda, tipo de oferta, estado y orden -->
+        <!-- Panel "Mi Billetera" (chips multi-selección persistidos en localStorage) -->
+        <div class="wallet-bar" id="walletBar">
+          <div class="wallet-head">
+            <div class="wallet-title">
+              <span>💳 Mi Billetera</span>
+              <span id="walletSummaryLabel" style="font-weight:500; color:var(--muted);">Marca tus tarjetas, apps o TNE para filtrar lo que puedes usar</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-ghost btn-sm" id="walletClearBtn" type="button" hidden>Limpiar billetera</button>
+            </div>
+          </div>
+          <div class="wallet-chips" id="walletChips" role="group" aria-label="Seleccionar medios de pago de Mi Billetera"></div>
+        </div>
+
+        <!-- Filtros secundarios -->
         <div class="selects-row">
           <select id="filterSectorSelect" class="field-select" aria-label="Filtrar por sector o barrio">
             <option value="">Todos los sectores</option>
@@ -185,10 +212,11 @@
           <div>
             <h2 style="font-size: clamp(22px, 3vw, 28px); margin: 0 0 4px;">Administración Crowffers</h2>
             <p class="catalog-lead">
-              Gestiona cupones, valida canjes en caja e importa o exporta <code>cupones.json</code> para respaldar en Google Drive.
+              Aprueba cupones pendientes desde tus fuentes, valida canjes en caja e importa o exporta <code>cupones.json</code>.
             </p>
           </div>
           <div class="admin-toolbar">
+            <button class="btn" id="syncFromRepoBtn" type="button">↻ Sincronizar del repo</button>
             <button class="btn btn-primary" id="exportJsonBtn" type="button">⬇ Exportar cupones.json</button>
             <button class="btn" id="importJsonBtn" type="button">⬆ Importar JSON</button>
             <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
@@ -201,7 +229,7 @@
           <div class="kpi-card">
             <div class="kpi-card-label">Total cupones</div>
             <div class="kpi-card-value" id="kpiTotal">0</div>
-            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo local</div>
+            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo activo</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-card-label">Disponibles</div>
@@ -214,11 +242,76 @@
             <div class="kpi-card-sub">Atención próxima semana</div>
           </div>
           <div class="kpi-card">
+            <div class="kpi-card-label">Pendientes revisión</div>
+            <div class="kpi-card-value" id="kpiPending" style="color: var(--accent);">0</div>
+            <div class="kpi-card-sub">En <code>data/candidatos.json</code></div>
+          </div>
+          <div class="kpi-card">
             <div class="kpi-card-label">Canjes acumulados</div>
             <div class="kpi-card-value" id="kpiRedemptions" style="color: var(--primary);">0</div>
             <div class="kpi-card-sub" id="kpiExpiredSub">Registrados en catálogo</div>
           </div>
         </div>
+
+        <!-- Bandeja de Pendientes (Candidatos desde data/candidatos.json) -->
+        <section class="panel-card" id="candidatesSection" aria-labelledby="candidatesHeading">
+          <div class="table-controls">
+            <div>
+              <h2 id="candidatesHeading">Bandeja de Pendientes (<span id="candidatesCountTitle">0</span>)</h2>
+              <p class="panel-desc" style="margin-bottom:0;">
+                Cupones reales encontrados en tus fuentes. Aprueba directo al catálogo, edita antes de publicar o descarta. Luego exporta <code>cupones.json</code> para guardarlos en el repo.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input
+                type="search"
+                id="candidatesSearchInput"
+                class="search-input"
+                style="max-width: 240px; padding-left: 14px;"
+                placeholder="Filtrar pendientes..."
+              />
+              <button class="btn btn-sm btn-ghost" id="restoreDiscardedBtn" type="button">↺ Ver descartados</button>
+            </div>
+          </div>
+          <div class="candidates-grid" id="candidatesGrid"></div>
+        </section>
+
+        <!-- Fuentes configuradas + Captura rápida de Instagram/WhatsApp -->
+        <section class="panel-card" id="sourcesSection" aria-labelledby="sourcesHeading">
+          <h2 id="sourcesHeading">Fuentes principales y Captura rápida</h2>
+          <p class="panel-desc">
+            Fuentes configuradas en <code>data/fuentes.json</code> (automáticas vía GitHub Actions + watchlist asistida para redes sociales).
+          </p>
+
+          <div class="sources-layout">
+            <div>
+              <div class="sources-list" id="sourcesList"></div>
+            </div>
+
+            <div class="quick-capture-box">
+              <h3 style="margin:0; font-size:15px;">✨ Captura rápida (Instagram / WhatsApp / Web)</h3>
+              <p style="margin:0; font-size:12.5px; color:var(--muted);">
+                Pega el texto/caption de un post o promoción y su URL. Crowffers detectará descuento, código, banco/TNE y barrio para llenar el formulario abajo.
+              </p>
+              <textarea
+                id="quickCaptureText"
+                rows="4"
+                style="width:100%; padding:10px; border:1px solid var(--border); border-radius:9px; background:var(--surface); font-size:13px;"
+                placeholder="Ej: ¡2x1 en cafés helados en Cerro Alegre de lunes a viernes! Muestra tu TNE o paga con BancoEstado. Código: VERANOCAFE"
+              ></textarea>
+              <input
+                type="url"
+                id="quickCaptureUrl"
+                style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:9px; background:var(--surface); font-size:13px;"
+                placeholder="Enlace del post o fuente (https://instagram.com/...)"
+              />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="quickCaptureParseBtn" type="button">✨ Extraer al formulario</button>
+                <button class="btn btn-ghost btn-sm" id="quickCaptureClearBtn" type="button">Limpiar</button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- Validador de canjes -->
         <section class="panel-card" aria-labelledby="validatorHeading">
@@ -256,6 +349,7 @@
           <div class="crud-layout">
             <form id="couponForm" class="form-grid" novalidate>
               <input type="hidden" id="fieldId" />
+              <input type="hidden" id="fieldCandidateId" />
 
               <div class="form-field">
                 <label for="fieldCode">Código del cupón *</label>
@@ -334,6 +428,11 @@
               <div class="form-field">
                 <label for="fieldRedemptionCount">Canjes usados</label>
                 <input type="number" id="fieldRedemptionCount" min="0" step="1" value="0" />
+              </div>
+
+              <div class="form-field full">
+                <label>Medios de pago / acceso (Mi Billetera)</label>
+                <div class="payment-checks" id="fieldPaymentMethodsGroup"></div>
               </div>
 
               <div class="form-field full">
@@ -431,7 +530,7 @@
               id="adminTableSearch"
               class="search-input"
               style="max-width: 280px; padding-left: 14px;"
-              placeholder="Filtrar por tienda, código o fuente..."
+              placeholder="Filtrar por tienda, código, banco o fuente..."
             />
           </div>
 
@@ -458,7 +557,8 @@
   <footer class="app-footer">
     <span>Crowffers · Catálogo de cupones universitarios · Valparaíso, Chile · 100% Offline</span>
     <span>
-      <a href="plan-crowffers.html">Ver plan interactivo</a> ·
+      <a href="https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml" target="_blank" rel="noopener noreferrer">Proponer un cupón</a> ·
+      <a href="plan-crowffers.html">Plan interactivo</a> ·
       <a href="crowffers-standalone.html">Versión 1 solo archivo</a>
     </span>
   </footer>

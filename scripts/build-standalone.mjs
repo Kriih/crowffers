@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Empaqueta index.html + styles.css + js/* en un único archivo autocontenido:
- * crowffers-standalone.html (100% offline, listo para abrir con doble clic o desde Drive).
+ * Empaqueta index.html + styles.css + js/* + datos de fuentes/candidatos en
+ * crowffers-standalone.html (1 solo archivo 100% offline).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,12 +14,33 @@ const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 const stylesCss = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
 const scriptFiles = ['js/seed-data.js', 'js/codes.js', 'js/store.js', 'js/app.js'];
 
-const inlinedScripts = scriptFiles
-  .map((rel) => {
+const sourcesPath = path.join(rootDir, 'data/fuentes.json');
+const candidatesPath = path.join(rootDir, 'data/candidatos.json');
+
+const embeddedSources = fs.existsSync(sourcesPath)
+  ? JSON.parse(fs.readFileSync(sourcesPath, 'utf8')).sources || []
+  : [];
+const embeddedCandidates = fs.existsSync(candidatesPath)
+  ? JSON.parse(fs.readFileSync(candidatesPath, 'utf8')).candidates || []
+  : [];
+
+const safeJson = (obj) => JSON.stringify(obj).replace(/<\/script>/gi, '<\\/script>');
+
+const embeddedDataScript = [
+  '  <!-- Datos embebidos para funcionamiento 100% offline (file://) -->',
+  '  <script>',
+  `    window.CROWFFERS_EMBEDDED_SOURCES = ${safeJson(embeddedSources)};`,
+  `    window.CROWFFERS_EMBEDDED_CANDIDATES = ${safeJson(embeddedCandidates)};`,
+  '  </script>'
+].join('\n');
+
+const inlinedScripts = [
+  embeddedDataScript,
+  ...scriptFiles.map((rel) => {
     const code = fs.readFileSync(path.join(rootDir, rel), 'utf8').replace(/<\/script>/gi, '<\\/script>');
     return `  <!-- Inlined: ${rel} -->\n  <script>\n${code}\n  </script>`;
   })
-  .join('\n\n');
+].join('\n\n');
 
 let standalone = indexHtml.replace(
   '<link rel="stylesheet" href="styles.css" />',

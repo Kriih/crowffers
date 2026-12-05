@@ -1,8 +1,7 @@
 /**
  * Crowffers — Datos semilla compatibles con file:// (sin CORS)
- * Genera fechas relativas a la fecha actual del navegador para que los
- * estados de muestra (por vencer en 2, 3 y 5 días, activos, agotado y vencido)
- * siempre sean visibles sin importar cuándo se abra la aplicación.
+ * Incluye categorías con tema visual, medios de pago ("Mi Billetera"),
+ * catálogo de muestra v1.3 y fuentes base de respaldo offline.
  */
 (function (root, factory) {
   const exportsObj = factory();
@@ -19,6 +18,19 @@
     'Playa y Deporte',
     'Servicios y Extras'
   ];
+
+  const CATEGORY_SLUGS = {
+    'Comida Rápida y Picadas': 'comida',
+    'Cafés y Helados': 'cafes',
+    'Panoramas y Cultura': 'panoramas',
+    'Ropa y Vintage': 'ropa',
+    'Playa y Deporte': 'playa',
+    'Servicios y Extras': 'servicios'
+  };
+
+  function getCategorySlug(category) {
+    return CATEGORY_SLUGS[category] || 'servicios';
+  }
 
   const SECTORS = [
     'Cerro Alegre',
@@ -49,6 +61,118 @@
     'Afiche / Local'
   ];
 
+  const PAYMENT_METHODS = [
+    'Abierto',
+    'TNE',
+    'BancoEstado',
+    'Banco de Chile / FAN',
+    'MACH',
+    'Tenpo',
+    'Mercado Pago',
+    'Santander',
+    'BCI',
+    'CMR Falabella',
+    'Lider BCI',
+    'Entel',
+    'Movistar',
+    'WOM'
+  ];
+
+  const WALLET_SELECTABLE_METHODS = PAYMENT_METHODS.filter((m) => m !== 'Abierto');
+
+  const DEFAULT_SOURCES = [
+    {
+      id: 'bancochile-sabores',
+      name: 'Banco de Chile — Sabores',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://sitiospublicos.bancochile.cl/personas/beneficios/sabores',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'descuentosrata-cupones',
+      name: 'Descuentos Rata — Cupones y Guata',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://descuentosrata.com/cupones',
+      sourceType: 'Comunidad',
+      enabled: true
+    },
+    {
+      id: 'chocale-rss',
+      name: 'Chócale — Guías de Descuentos',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://chocale.cl/feed/',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'entel-beneficios',
+      name: 'Club Entel — Beneficios',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.entel.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'mach-beneficios',
+      name: 'MACHBANK — Beneficios y Cashback',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.machbank.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'tenpo-beneficios',
+      name: 'Tenpo — Beneficios Mastercard',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.tenpo.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'bancoestado-beneficios',
+      name: 'BancoEstado — Todosuma / Bieeeneficios',
+      group: 'Clubes y bancos',
+      mode: 'watchlist',
+      url: 'https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'cuponatic-valpo',
+      name: 'Cuponatic — V Región',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://www.cuponatic.com/descuentos/panoramas/1',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'instagram-picadas-valpo',
+      name: 'Watchlist Instagram — Picadas Valpo/Viña',
+      group: 'Locales y RRSS',
+      mode: 'watchlist',
+      url: 'https://www.instagram.com/explore/tags/valparaiso/',
+      sourceType: 'Instagram',
+      enabled: true
+    },
+    {
+      id: 'comunidad-github-issues',
+      name: 'Aportes Comunidad (GitHub Issues)',
+      group: 'Comunidad',
+      mode: 'watchlist',
+      url: 'https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml',
+      sourceType: 'Comunidad',
+      enabled: true
+    }
+  ];
+
   function addDaysISO(baseDate, days) {
     const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
     d.setDate(d.getDate() + days);
@@ -63,7 +187,7 @@
     const nowISO = now.toISOString();
 
     return {
-      schemaVersion: '1.2',
+      schemaVersion: '1.3',
       updatedAt: nowISO,
       settings: {
         appName: 'Crowffers',
@@ -85,6 +209,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Jue · 12:00 a 21:00',
           address: 'Av. Ecuador 142, Valparaíso',
@@ -116,6 +241,7 @@
           groupMinPeople: 3,
           minPurchase: 0,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Dom · 18:00 a 00:30',
           address: 'Av. Pedro Montt 1845, Valparaíso',
@@ -147,6 +273,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Vie · 10:00 a 19:30',
           address: 'Montealegre 385, Cerro Alegre, Valparaíso',
@@ -178,6 +305,7 @@
           groupMinPeople: null,
           minPurchase: 3500,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 12:30 a 21:00',
           address: 'Paseo Gervasoni 412, Cerro Concepción, Valparaíso',
@@ -209,6 +337,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Vie y Sáb · Funciones 22:30',
           address: 'Condell 1585, Teatro Condell, Valparaíso',
@@ -217,7 +346,7 @@
           contactLabel: '@insomniacine',
           sourceType: 'Web oficial',
           source: 'Cartelera oficial Insomnia Teatro Condell',
-          sourceUrl: 'https://insomniacine.cl',
+          sourceUrl: 'https://www.passline.com/sitio/insomnia-teatro-condell',
           expiresAt: addDaysISO(now, 96),
           maxRedemptions: 100,
           redemptionCount: 27,
@@ -240,6 +369,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 10:30 a 19:00',
           address: 'Muelle Prat, Embarcadero 2, Valparaíso',
@@ -271,6 +401,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Sáb · 11:30 a 20:00',
           address: 'Almirante Montt 248, Cerro Concepción, Valparaíso',
@@ -302,6 +433,7 @@
           groupMinPeople: null,
           minPurchase: 20000,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Sáb · 11:00 a 20:30',
           address: 'Av. Valparaíso 520, Galería Costera, Viña del Mar',
@@ -333,6 +465,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 09:00 a 18:30',
           address: 'Sector 5, Playa Reñaca, Viña del Mar',
@@ -364,6 +497,7 @@
           groupMinPeople: null,
           minPurchase: 4500,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Dom · 10:00 a 19:00',
           address: 'Av. Altamirano 1240, Playa Ancha, Valparaíso',
@@ -395,6 +529,7 @@
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Vie · 10:00 a 17:00',
           address: 'Blanco 1190, Local 4, Valparaíso',
@@ -426,6 +561,7 @@
           groupMinPeople: null,
           minPurchase: 12000,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'online',
           validSchedule: 'Lun a Dom · 17:00 a 23:00',
           address: 'Despacho en Viña del Mar y Valparaíso Plan',
@@ -450,9 +586,14 @@
 
   return {
     CATEGORIES,
+    CATEGORY_SLUGS,
+    getCategorySlug,
     SECTORS,
     OFFER_TYPES,
     SOURCE_TYPES,
+    PAYMENT_METHODS,
+    WALLET_SELECTABLE_METHODS,
+    DEFAULT_SOURCES,
     addDaysISO,
     createSeedCatalog
   };

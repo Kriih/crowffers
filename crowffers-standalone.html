@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crowffers — Cupones y Ofertas de Verano en Valparaíso, Chile</title>
-  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con QR y código de barras offline." />
+  <meta name="description" content="Catálogo y directorio de cupones, picadas y ofertas de verano para universitarios en Valparaíso y Viña del Mar, con Mi Billetera, QR y código de barras offline." />
   <style>
 /* ==========================================================================
    Crowffers — Estilos Base Re-tematizables (Valparaíso, Chile)
@@ -41,6 +41,26 @@
   --danger-soft: #fdebed;
   --neutral-badge-bg: #e7eaef;
   --neutral-badge-fg: #4b5a6c;
+
+  /* Colores por categoría (Ticket tintado arriba) */
+  --cat-comida: #cf4a24;
+  --cat-comida-tint: #fff2ec;
+  --cat-comida-border: #f3cdc0;
+  --cat-cafes: #965712;
+  --cat-cafes-tint: #fdf6e7;
+  --cat-cafes-border: #ebd4ad;
+  --cat-panoramas: #165bc9;
+  --cat-panoramas-tint: #edf4ff;
+  --cat-panoramas-border: #c3dafc;
+  --cat-ropa: #a82c61;
+  --cat-ropa-tint: #fdf0f5;
+  --cat-ropa-border: #efc5d7;
+  --cat-playa: #0a7b74;
+  --cat-playa-tint: #eaf8f6;
+  --cat-playa-border: #b8e3dd;
+  --cat-servicios: #42596b;
+  --cat-servicios-tint: #eff4f7;
+  --cat-servicios-border: #cad6e0;
 
   /* Tipografía y radios */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -84,6 +104,25 @@
   --danger-soft: rgba(251, 113, 133, 0.15);
   --neutral-badge-bg: #243347;
   --neutral-badge-fg: #a9bbd0;
+
+  --cat-comida: #ff845e;
+  --cat-comida-tint: rgba(255, 132, 94, 0.14);
+  --cat-comida-border: rgba(255, 132, 94, 0.3);
+  --cat-cafes: #f0b254;
+  --cat-cafes-tint: rgba(240, 178, 84, 0.14);
+  --cat-cafes-border: rgba(240, 178, 84, 0.3);
+  --cat-panoramas: #64a5ff;
+  --cat-panoramas-tint: rgba(100, 165, 255, 0.14);
+  --cat-panoramas-border: rgba(100, 165, 255, 0.3);
+  --cat-ropa: #ef79a8;
+  --cat-ropa-tint: rgba(239, 121, 168, 0.14);
+  --cat-ropa-border: rgba(239, 121, 168, 0.3);
+  --cat-playa: #41cfc4;
+  --cat-playa-tint: rgba(65, 207, 196, 0.14);
+  --cat-playa-border: rgba(65, 207, 196, 0.3);
+  --cat-servicios: #9ab3c7;
+  --cat-servicios-tint: rgba(154, 179, 199, 0.14);
+  --cat-servicios-border: rgba(154, 179, 199, 0.3);
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
@@ -639,33 +678,71 @@ a:hover {
 }
 
 .coupon-card {
+  --card-cat-color: var(--primary);
+  --card-cat-tint: var(--surface-alt);
+  --card-cat-border: var(--border);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-cat-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+}
+
+.coupon-card[data-cat-slug="comida"] {
+  --card-cat-color: var(--cat-comida);
+  --card-cat-tint: var(--cat-comida-tint);
+  --card-cat-border: var(--cat-comida-border);
+}
+.coupon-card[data-cat-slug="cafes"] {
+  --card-cat-color: var(--cat-cafes);
+  --card-cat-tint: var(--cat-cafes-tint);
+  --card-cat-border: var(--cat-cafes-border);
+}
+.coupon-card[data-cat-slug="panoramas"] {
+  --card-cat-color: var(--cat-panoramas);
+  --card-cat-tint: var(--cat-panoramas-tint);
+  --card-cat-border: var(--cat-panoramas-border);
+}
+.coupon-card[data-cat-slug="ropa"] {
+  --card-cat-color: var(--cat-ropa);
+  --card-cat-tint: var(--cat-ropa-tint);
+  --card-cat-border: var(--cat-ropa-border);
+}
+.coupon-card[data-cat-slug="playa"] {
+  --card-cat-color: var(--cat-playa);
+  --card-cat-tint: var(--cat-playa-tint);
+  --card-cat-border: var(--cat-playa-border);
+}
+.coupon-card[data-cat-slug="servicios"] {
+  --card-cat-color: var(--cat-servicios);
+  --card-cat-tint: var(--cat-servicios-tint);
+  --card-cat-border: var(--cat-servicios-border);
 }
 
 .coupon-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  border-color: var(--card-cat-color);
 }
 
 .coupon-card.is-unavailable {
+  filter: grayscale(0.85);
   opacity: 0.72;
+  border-color: var(--border);
 }
 
 .coupon-card.is-unavailable:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .coupon-top {
-  padding: 16px 18px 14px;
+  background: var(--card-cat-tint);
+  border-top: 4px solid var(--card-cat-color);
+  padding: 15px 18px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -680,8 +757,8 @@ a:hover {
 
 .coupon-cat {
   font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 800;
+  color: var(--card-cat-color);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -697,7 +774,7 @@ a:hover {
   height: 32px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface-alt);
+  background: var(--surface);
   color: var(--muted);
   display: grid;
   place-items: center;
@@ -730,13 +807,9 @@ a:hover {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--primary);
+  color: var(--card-cat-color);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-}
-
-.coupon-card.is-soon .discount-hero {
-  color: var(--accent);
 }
 
 .coupon-card.is-unavailable .discount-hero {
@@ -1576,6 +1649,232 @@ tbody tr:hover {
   }
 }
 
+/* ==========================================================================
+   Leyenda de color en chips de categoría + Mi Billetera + Pendientes + Fuentes
+   ========================================================================== */
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.cat-dot[data-cat-slug="comida"] { background: var(--cat-comida); }
+.cat-dot[data-cat-slug="cafes"] { background: var(--cat-cafes); }
+.cat-dot[data-cat-slug="panoramas"] { background: var(--cat-panoramas); }
+.cat-dot[data-cat-slug="ropa"] { background: var(--cat-ropa); }
+.cat-dot[data-cat-slug="playa"] { background: var(--cat-playa); }
+.cat-dot[data-cat-slug="servicios"] { background: var(--cat-servicios); }
+
+/* Barra "Mi Billetera" */
+.wallet-bar {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wallet-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wallet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wallet-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.wallet-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.wallet-chip.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.badge-payment {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+/* Banner de sincronización con repo */
+.sync-banner {
+  background: var(--primary-soft);
+  border: 1px solid rgba(11, 95, 214, 0.24);
+  border-radius: var(--radius-md);
+  padding: 11px 15px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.sync-banner[hidden] {
+  display: none;
+}
+
+/* Badge contador en pestaña Administrar */
+.mode-badge {
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.mode-badge[hidden] {
+  display: none;
+}
+
+/* Bandeja de Pendientes (Candidatos) */
+.candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.candidate-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--card-cat-color, var(--primary));
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: space-between;
+}
+
+.candidate-card[data-cat-slug="comida"] { --card-cat-color: var(--cat-comida); }
+.candidate-card[data-cat-slug="cafes"] { --card-cat-color: var(--cat-cafes); }
+.candidate-card[data-cat-slug="panoramas"] { --card-cat-color: var(--cat-panoramas); }
+.candidate-card[data-cat-slug="ropa"] { --card-cat-color: var(--cat-ropa); }
+.candidate-card[data-cat-slug="playa"] { --card-cat-color: var(--cat-playa); }
+.candidate-card[data-cat-slug="servicios"] { --card-cat-color: var(--cat-servicios); }
+
+.candidate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Panel Fuentes + Captura rápida */
+.sources-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.sources-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.source-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.source-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.quick-capture-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.payment-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 920px) {
+  .sources-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1612,6 +1911,7 @@ tbody tr:hover {
           aria-controls="adminView"
         >
           Administrar
+          <span class="mode-badge" id="adminPendingBadge" hidden>0</span>
         </button>
       </nav>
 
@@ -1630,6 +1930,15 @@ tbody tr:hover {
   </header>
 
   <main class="main-container">
+    <!-- Banner de sincronización con el repositorio (solo si hay ediciones locales sin exportar) -->
+    <div class="sync-banner" id="syncBanner" hidden>
+      <span id="syncBannerMsg">Tienes cambios locales en tu navegador.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="syncApplyRemoteBtn" type="button">↻ Cargar catálogo publicado</button>
+        <button class="btn btn-sm" id="syncExportLocalBtn" type="button">⬇ Exportar mis cambios</button>
+      </div>
+    </div>
+
     <!-- ===================================================================
          VISTA CLIENTE / CATÁLOGO
          =================================================================== -->
@@ -1638,7 +1947,7 @@ tbody tr:hover {
         <div>
           <h1>Cupones de verano en Valparaíso</h1>
           <p class="catalog-lead">
-            Picadas, cafés de cerro, panoramas y ofertas grupales Crowffer en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
+            Picadas, cafés de cerro, panoramas y beneficios con tus tarjetas o TNE en Valpo y Viña. Muestra tu QR o código de barras offline al canjear.
           </p>
         </div>
         <div class="quick-stats" aria-label="Resumen rápido del catálogo">
@@ -1668,7 +1977,7 @@ tbody tr:hover {
         </button>
       </div>
 
-      <!-- Buscador y filtros combinados -->
+      <!-- Buscador, Categorías por color, Mi Billetera y filtros combinados -->
       <section class="filters-shell" aria-label="Filtros del catálogo">
         <div class="search-row">
           <div class="search-box">
@@ -1680,12 +1989,15 @@ tbody tr:hover {
               type="search"
               id="clientSearchInput"
               class="search-input"
-              placeholder="Buscar tienda, oferta, barrio o código (ej. completos, Cerro Alegre, TNE)..."
+              placeholder="Buscar tienda, oferta, barrio, banco o código (ej. Starbucks, BancoEstado, Cerro Alegre)..."
               autocomplete="off"
             />
           </div>
 
           <div class="toggle-pills">
+            <button class="toggle-pill" id="filterWalletOnlyBtn" type="button" aria-pressed="false" title="Mostrar cupones abiertos y los que coinciden con Mi Billetera">
+              💳 Mi Billetera
+            </button>
             <button class="toggle-pill" id="filterTneBtn" type="button" aria-pressed="false">
               🎓 Solo TNE
             </button>
@@ -1698,10 +2010,24 @@ tbody tr:hover {
           </div>
         </div>
 
-        <!-- Categorías rápidas -->
+        <!-- Categorías rápidas (con leyenda de color) -->
         <div class="category-strip" id="categoryStrip" role="group" aria-label="Filtrar por categoría"></div>
 
-        <!-- Filtros por sector, tienda, tipo de oferta, estado y orden -->
+        <!-- Panel "Mi Billetera" (chips multi-selección persistidos en localStorage) -->
+        <div class="wallet-bar" id="walletBar">
+          <div class="wallet-head">
+            <div class="wallet-title">
+              <span>💳 Mi Billetera</span>
+              <span id="walletSummaryLabel" style="font-weight:500; color:var(--muted);">Marca tus tarjetas, apps o TNE para filtrar lo que puedes usar</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-ghost btn-sm" id="walletClearBtn" type="button" hidden>Limpiar billetera</button>
+            </div>
+          </div>
+          <div class="wallet-chips" id="walletChips" role="group" aria-label="Seleccionar medios de pago de Mi Billetera"></div>
+        </div>
+
+        <!-- Filtros secundarios -->
         <div class="selects-row">
           <select id="filterSectorSelect" class="field-select" aria-label="Filtrar por sector o barrio">
             <option value="">Todos los sectores</option>
@@ -1756,10 +2082,11 @@ tbody tr:hover {
           <div>
             <h2 style="font-size: clamp(22px, 3vw, 28px); margin: 0 0 4px;">Administración Crowffers</h2>
             <p class="catalog-lead">
-              Gestiona cupones, valida canjes en caja e importa o exporta <code>cupones.json</code> para respaldar en Google Drive.
+              Aprueba cupones pendientes desde tus fuentes, valida canjes en caja e importa o exporta <code>cupones.json</code>.
             </p>
           </div>
           <div class="admin-toolbar">
+            <button class="btn" id="syncFromRepoBtn" type="button">↻ Sincronizar del repo</button>
             <button class="btn btn-primary" id="exportJsonBtn" type="button">⬇ Exportar cupones.json</button>
             <button class="btn" id="importJsonBtn" type="button">⬆ Importar JSON</button>
             <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
@@ -1772,7 +2099,7 @@ tbody tr:hover {
           <div class="kpi-card">
             <div class="kpi-card-label">Total cupones</div>
             <div class="kpi-card-value" id="kpiTotal">0</div>
-            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo local</div>
+            <div class="kpi-card-sub" id="kpiTotalSub">Catálogo activo</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-card-label">Disponibles</div>
@@ -1785,11 +2112,76 @@ tbody tr:hover {
             <div class="kpi-card-sub">Atención próxima semana</div>
           </div>
           <div class="kpi-card">
+            <div class="kpi-card-label">Pendientes revisión</div>
+            <div class="kpi-card-value" id="kpiPending" style="color: var(--accent);">0</div>
+            <div class="kpi-card-sub">En <code>data/candidatos.json</code></div>
+          </div>
+          <div class="kpi-card">
             <div class="kpi-card-label">Canjes acumulados</div>
             <div class="kpi-card-value" id="kpiRedemptions" style="color: var(--primary);">0</div>
             <div class="kpi-card-sub" id="kpiExpiredSub">Registrados en catálogo</div>
           </div>
         </div>
+
+        <!-- Bandeja de Pendientes (Candidatos desde data/candidatos.json) -->
+        <section class="panel-card" id="candidatesSection" aria-labelledby="candidatesHeading">
+          <div class="table-controls">
+            <div>
+              <h2 id="candidatesHeading">Bandeja de Pendientes (<span id="candidatesCountTitle">0</span>)</h2>
+              <p class="panel-desc" style="margin-bottom:0;">
+                Cupones reales encontrados en tus fuentes. Aprueba directo al catálogo, edita antes de publicar o descarta. Luego exporta <code>cupones.json</code> para guardarlos en el repo.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input
+                type="search"
+                id="candidatesSearchInput"
+                class="search-input"
+                style="max-width: 240px; padding-left: 14px;"
+                placeholder="Filtrar pendientes..."
+              />
+              <button class="btn btn-sm btn-ghost" id="restoreDiscardedBtn" type="button">↺ Ver descartados</button>
+            </div>
+          </div>
+          <div class="candidates-grid" id="candidatesGrid"></div>
+        </section>
+
+        <!-- Fuentes configuradas + Captura rápida de Instagram/WhatsApp -->
+        <section class="panel-card" id="sourcesSection" aria-labelledby="sourcesHeading">
+          <h2 id="sourcesHeading">Fuentes principales y Captura rápida</h2>
+          <p class="panel-desc">
+            Fuentes configuradas en <code>data/fuentes.json</code> (automáticas vía GitHub Actions + watchlist asistida para redes sociales).
+          </p>
+
+          <div class="sources-layout">
+            <div>
+              <div class="sources-list" id="sourcesList"></div>
+            </div>
+
+            <div class="quick-capture-box">
+              <h3 style="margin:0; font-size:15px;">✨ Captura rápida (Instagram / WhatsApp / Web)</h3>
+              <p style="margin:0; font-size:12.5px; color:var(--muted);">
+                Pega el texto/caption de un post o promoción y su URL. Crowffers detectará descuento, código, banco/TNE y barrio para llenar el formulario abajo.
+              </p>
+              <textarea
+                id="quickCaptureText"
+                rows="4"
+                style="width:100%; padding:10px; border:1px solid var(--border); border-radius:9px; background:var(--surface); font-size:13px;"
+                placeholder="Ej: ¡2x1 en cafés helados en Cerro Alegre de lunes a viernes! Muestra tu TNE o paga con BancoEstado. Código: VERANOCAFE"
+              ></textarea>
+              <input
+                type="url"
+                id="quickCaptureUrl"
+                style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:9px; background:var(--surface); font-size:13px;"
+                placeholder="Enlace del post o fuente (https://instagram.com/...)"
+              />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="quickCaptureParseBtn" type="button">✨ Extraer al formulario</button>
+                <button class="btn btn-ghost btn-sm" id="quickCaptureClearBtn" type="button">Limpiar</button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- Validador de canjes -->
         <section class="panel-card" aria-labelledby="validatorHeading">
@@ -1827,6 +2219,7 @@ tbody tr:hover {
           <div class="crud-layout">
             <form id="couponForm" class="form-grid" novalidate>
               <input type="hidden" id="fieldId" />
+              <input type="hidden" id="fieldCandidateId" />
 
               <div class="form-field">
                 <label for="fieldCode">Código del cupón *</label>
@@ -1905,6 +2298,11 @@ tbody tr:hover {
               <div class="form-field">
                 <label for="fieldRedemptionCount">Canjes usados</label>
                 <input type="number" id="fieldRedemptionCount" min="0" step="1" value="0" />
+              </div>
+
+              <div class="form-field full">
+                <label>Medios de pago / acceso (Mi Billetera)</label>
+                <div class="payment-checks" id="fieldPaymentMethodsGroup"></div>
               </div>
 
               <div class="form-field full">
@@ -2002,7 +2400,7 @@ tbody tr:hover {
               id="adminTableSearch"
               class="search-input"
               style="max-width: 280px; padding-left: 14px;"
-              placeholder="Filtrar por tienda, código o fuente..."
+              placeholder="Filtrar por tienda, código, banco o fuente..."
             />
           </div>
 
@@ -2029,7 +2427,8 @@ tbody tr:hover {
   <footer class="app-footer">
     <span>Crowffers · Catálogo de cupones universitarios · Valparaíso, Chile · 100% Offline</span>
     <span>
-      <a href="plan-crowffers.html">Ver plan interactivo</a> ·
+      <a href="https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml" target="_blank" rel="noopener noreferrer">Proponer un cupón</a> ·
+      <a href="plan-crowffers.html">Plan interactivo</a> ·
       <a href="index.html">Versión modular</a>
     </span>
   </footer>
@@ -2052,13 +2451,18 @@ tbody tr:hover {
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Versión autocontenida (1 solo archivo, 100% offline) -->
+  <!-- Datos embebidos para funcionamiento 100% offline (file://) -->
+  <script>
+    window.CROWFFERS_EMBEDDED_SOURCES = [{"id":"bancochile-sabores","name":"Banco de Chile — Sabores","group":"Clubes y bancos","mode":"auto","parser":"bancochile_sabores","url":"https://sitiospublicos.bancochile.cl/personas/beneficios/sabores","sourceType":"Web oficial","defaultPaymentMethods":["Banco de Chile / FAN"],"defaultSector":"Viña Centro","regionScope":"Nacional / V Región","enabled":true,"notes":"Descuentos por día en restaurantes y cadenas de comida presentes en Valparaíso y Viña del Mar."},{"id":"descuentosrata-cupones","name":"Descuentos Rata — Cupones y Guata","group":"Cupones y delivery","mode":"auto","parser":"descuentosrata","url":"https://descuentosrata.com/cupones","fallbackUrl":"https://descuentosrata.com/guata","sourceType":"Comunidad","defaultPaymentMethods":["Abierto"],"defaultSector":"Online / Delivery","regionScope":"Nacional / V Región","enabled":true,"notes":"Red comunitaria chilena de cupones, delivery y ofertas de comida."},{"id":"chocale-rss","name":"Chócale — Guías de Descuentos (RSS)","group":"Cupones y delivery","mode":"auto","parser":"chocale_rss","url":"https://chocale.cl/feed/","sourceType":"Web oficial","defaultPaymentMethods":["Abierto"],"defaultSector":"Online / Delivery","regionScope":"Nacional / V Región","enabled":true,"notes":"Artículos mensuales con descuentos en delivery (PedidosYa, Rappi), restaurantes y tarjetas en Chile."},{"id":"entel-beneficios","name":"Club Entel — Beneficios","group":"Clubes y bancos","mode":"auto","parser":"html_generic","url":"https://www.entel.cl/beneficios","sourceType":"Web oficial","defaultPaymentMethods":["Entel"],"defaultSector":"Viña Centro","regionScope":"Nacional / V Región","enabled":true,"notes":"Descuentos en Cinemark (Mall Marina / Espacio Urbano), comida rápida y bebidas."},{"id":"mach-beneficios","name":"MACHBANK — Beneficios y Cashback","group":"Clubes y bancos","mode":"auto","parser":"html_generic","url":"https://www.machbank.cl/beneficios","sourceType":"Web oficial","defaultPaymentMethods":["MACH"],"defaultSector":"Online / Delivery","regionScope":"Nacional / V Región","enabled":true,"notes":"Cashback y descuentos en PedidosYa, locales y comercios para estudiantes."},{"id":"tenpo-beneficios","name":"Tenpo — Beneficios Mastercard","group":"Clubes y bancos","mode":"auto","parser":"html_generic","url":"https://www.tenpo.cl/beneficios","sourceType":"Web oficial","defaultPaymentMethods":["Tenpo"],"defaultSector":"Online / Delivery","regionScope":"Nacional / V Región","enabled":true,"notes":"Devoluciones y descuentos en comida, delivery y comercios en Chile."},{"id":"bancoestado-beneficios","name":"BancoEstado — Todosuma / Bieeeneficios","group":"Clubes y bancos","mode":"watchlist","parser":"manual_watchlist","url":"https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html","sourceType":"Web oficial","defaultPaymentMethods":["BancoEstado"],"defaultSector":"Viña Centro","regionScope":"Nacional / V Región","enabled":true,"notes":"Beneficios con CuentaRUT, Débito y Crédito BancoEstado (algunas páginas cargan dinámicamente)."},{"id":"santander-bci-cmr","name":"Santander / BCI / CMR Falabella","group":"Clubes y bancos","mode":"watchlist","parser":"manual_watchlist","url":"https://banco.santander.cl/beneficios","sourceType":"Web oficial","defaultPaymentMethods":["Santander"],"defaultSector":"Viña Centro","regionScope":"Nacional / V Región","enabled":true,"notes":"Portales bancarios con promociones de restaurantes, cine y retail en V Región."},{"id":"cuponatic-valpo","name":"Cuponatic — Panoramas y Gastronomía V Región","group":"Cupones y delivery","mode":"auto","parser":"cuponatic_valpo","url":"https://www.cuponatic.com/descuentos/panoramas/1","sourceType":"Web oficial","defaultPaymentMethods":["Abierto"],"defaultSector":"Plan / Bellavista","regionScope":"Valparaíso / Viña del Mar","enabled":true,"notes":"Filtra automáticamente ofertas que mencionan Valparaíso, Viña del Mar, Reñaca o Concón."},{"id":"pucv-convenios","name":"PUCV — Convenios y Beneficios","group":"Universitario / Valpo","mode":"auto","parser":"html_generic","url":"https://vrafpucv.cl/beneficios/convenios/","sourceType":"Convenio directo","defaultPaymentMethods":["TNE"],"defaultSector":"Plan / Bellavista","regionScope":"Valparaíso / Viña del Mar","enabled":true,"notes":"Convenios locales en Valparaíso y Viña del Mar para la comunidad universitaria."},{"id":"insomnia-condell","name":"Insomnia Teatro Condell — Cartelera","group":"Universitario / Valpo","mode":"watchlist","parser":"manual_watchlist","url":"https://www.passline.com/sitio/insomnia-teatro-condell","sourceType":"Web oficial","defaultPaymentMethods":["TNE"],"defaultSector":"Plan / Bellavista","regionScope":"Valparaíso","enabled":true,"notes":"Cine independiente de Valparaíso con funciones especiales y tarifas preferentes."},{"id":"instagram-picadas-valpo","name":"Watchlist Instagram — Picadas y Cafés Valpo/Viña","group":"Locales y RRSS","mode":"watchlist","parser":"manual_watchlist","url":"https://www.instagram.com/explore/tags/valparaiso/","sourceType":"Instagram","defaultPaymentMethods":["Abierto"],"defaultSector":"Cerro Alegre","regionScope":"Valparaíso / Viña del Mar","enabled":true,"notes":"Usa la herramienta 'Captura rápida de texto' en Administrar para pegar captions de posts o historias sin scraping."},{"id":"comunidad-github-issues","name":"Aportes Comunidad Crowffers (GitHub Issues)","group":"Comunidad","mode":"watchlist","parser":"manual_watchlist","url":"https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml","sourceType":"Comunidad","defaultPaymentMethods":["Abierto"],"defaultSector":"Plan / Bellavista","regionScope":"Valparaíso / Viña del Mar","enabled":true,"notes":"Formulario público gratuito para que estudiantes propongan nuevos cupones verificables."}];
+    window.CROWFFERS_EMBEDDED_CANDIDATES = [{"id":"cand-001","code":"LIDERBCI-BK40","title":"40% OFF en Burger King todos los miércoles","store":"Burger King","category":"Comida Rápida y Picadas","sector":"Viña Centro","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":3000,"requiresStudentId":false,"paymentMethods":["Lider BCI"],"redemptionChannel":"presencial","validSchedule":"Miércoles · Horario de local","address":"Locales Burger King en Viña del Mar (Mall Marina / Espacio Urbano) y Valparaíso","mapsUrl":"https://maps.google.com/?q=Burger+King+Vina+del+Mar+Chile","contactUrl":"https://www.liderbci.cl/descuentos/burger-king","contactLabel":"Descuentos Lider Bci","sourceType":"Web oficial","source":"Lider Bci — Descuentos","sourceUrl":"https://www.liderbci.cl/descuentos/burger-king","sourceId":"liderbci-burger-king","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Sin código alfanumérico: solicitar el descuento en caja antes de pagar con Tarjeta de Crédito Lider Bci. Solo compras presenciales sobre $3.000, tope de descuento $7.000. Vigencia 01/12/2026 al 31/12/2026."},{"id":"cand-002","code":"SANTANDER-PYA40","title":"40% OFF en restaurantes por PedidosYa los miércoles","store":"PedidosYa","category":"Comida Rápida y Picadas","sector":"Online / Delivery","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Santander"],"redemptionChannel":"online","validSchedule":"Miércoles · Todo el día en App PedidosYa","address":"Delivery en Valparaíso, Viña del Mar y Reñaca vía App PedidosYa","mapsUrl":"https://maps.google.com/?q=Valparaiso+Vina+del+Mar+Chile","contactUrl":"https://www.pedidosya.cl/promociones","contactLabel":"Promociones PedidosYa","sourceType":"Web oficial","source":"PedidosYa — Promociones Bancarias","sourceUrl":"https://www.pedidosya.cl/promociones","sourceId":"pedidosya-santander-restaurantes","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Sin código alfanumérico: se aplica al pagar con Tarjeta de Crédito Santander en categoría Restaurantes dentro de PedidosYa todos los miércoles. Revisar topes y locales adheridos en la app."},{"id":"cand-003","code":"MACHBANK30","title":"30% OFF en restaurantes seleccionados pagando con MACHBANK","store":"PedidosYa","category":"Comida Rápida y Picadas","sector":"Online / Delivery","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["MACH"],"redemptionChannel":"online","validSchedule":"Todos los días · En restaurantes seleccionados","address":"Delivery en Valparaíso, Viña del Mar y Reñaca vía web/app adherida","mapsUrl":"https://maps.google.com/?q=Vina+del+Mar+Chile","contactUrl":"https://www.machbank.cl/beneficios/detalle/30-off-en-restaurantes-seleccionados","contactLabel":"Beneficios MACHBANK","sourceType":"Web oficial","source":"MACHBANK — Beneficios","sourceUrl":"https://www.machbank.cl/beneficios/detalle/30-off-en-restaurantes-seleccionados","sourceId":"machbank-restaurantes-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Ingresar el cupón oficial MACHBANK30 al finalizar el pedido en los restaurantes seleccionados y pagar con MACHBANK. No acumulable con otras promociones."},{"id":"cand-004","code":"TENPO-SBARRO4500","title":"Combo 2 slices de pizza + bebida 300cc por $4.500 los viernes","store":"Sbarro (Pronto Copec)","category":"Comida Rápida y Picadas","sector":"Viña Centro","offerType":"combo","discountValue":4500,"discountLabel":"Combo $4.500","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Tenpo"],"redemptionChannel":"presencial","validSchedule":"Viernes · Horario de local vía App Copec","address":"Estaciones Pronto Copec con Sbarro en Viña del Mar y Valparaíso","mapsUrl":"https://maps.google.com/?q=Pronto+Copec+Sbarro+Vina+del+Mar+Chile","contactUrl":"https://www.tenpo.cl/beneficios/sbarro-diciembre-2026","contactLabel":"Beneficios Tenpo","sourceType":"Web oficial","source":"Tenpo — Beneficios Diciembre 2026","sourceUrl":"https://www.tenpo.cl/beneficios/sbarro-diciembre-2026","sourceId":"tenpo-sbarro-dic2026","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código alfanumérico: válido todos los viernes de diciembre 2026 pagando con cualquier Tarjeta Tenpo Mastercard (débito/prepago o crédito) a través de App Copec."},{"id":"cand-005","code":"BCH-DOMINOS40","title":"40% OFF en Domino's Pizza todos los martes","store":"Domino's Pizza","category":"Comida Rápida y Picadas","sector":"Online / Delivery","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"ambos","validSchedule":"Martes · Online, App y presencial","address":"Locales Domino's Pizza en Viña del Mar, Reñaca y Valparaíso + delivery","mapsUrl":"https://maps.google.com/?q=Dominos+Pizza+Vina+del+Mar+Chile","contactUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","contactLabel":"Banco de Chile Big 5","sourceType":"Web oficial","source":"Banco de Chile — Campaña Big 5 Diciembre","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","sourceId":"bancochile-dominos-martes","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Sin código fijo: en web/App Domino's ingresar los 6 primeros dígitos de tu Tarjeta Banco de Chile (incluye Cuenta FAN y Banco Edwards) como código de descuento; en local solicitarlo al pagar. Válido todos los martes de diciembre 2026."},{"id":"cand-006","code":"BCH-DOGGISJM40","title":"40% OFF en Doggis y Juan Maestro todos los miércoles","store":"Doggis y Juan Maestro","category":"Comida Rápida y Picadas","sector":"Plaza Victoria / Pedro Montt","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"ambos","validSchedule":"Miércoles · En tótems de local y por la app","address":"Locales en Valparaíso (Paseo Ross / Av. Pedro Montt) y Viña del Mar (Mall Marina)","mapsUrl":"https://maps.google.com/?q=Doggis+Valparaiso+Chile","contactUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","contactLabel":"Banco de Chile Big 5","sourceType":"Web oficial","source":"Banco de Chile — Campaña Big 5 Diciembre","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","sourceId":"bancochile-doggis-juanmaestro","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código fijo: válido todos los miércoles de diciembre 2026 pagando con Tarjetas de Débito o Crédito Banco de Chile (incluye FAN) a través de App Doggis, App Juan Maestro o en tótems de autoatención en tienda."},{"id":"cand-007","code":"ENTEL-STARBUCKS30","title":"30% OFF en bebidas preparadas en barra en Starbucks martes y miércoles","store":"Starbucks","category":"Cafés y Helados","sector":"Viña Centro","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Entel"],"redemptionChannel":"presencial","validSchedule":"Martes y miércoles · Horario de local","address":"Locales Starbucks en Viña del Mar (Mall Marina, Av. Libertad) y Valparaíso","mapsUrl":"https://maps.google.com/?q=Starbucks+Vina+del+Mar+Chile","contactUrl":"https://www.entel.cl/beneficios/descuentos/starbucks","contactLabel":"Club Entel — Starbucks","sourceType":"Web oficial","source":"Club Entel — Beneficios","sourceUrl":"https://www.entel.cl/beneficios/descuentos/starbucks","sourceId":"entel-starbucks-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Generar el código personal en la App Entel (sección Beneficios) y mostrarlo al pagar en caja. Aplica en bebidas preparadas en barra (máximo 4 bebidas por cupón); excluye jugos envasados, aguas, alimentos y tiendas de aeropuerto."},{"id":"cand-008","code":"BCH-DUNKIN30","title":"30% OFF en Dunkin' todos los lunes y miércoles","store":"Dunkin'","category":"Cafés y Helados","sector":"Viña Centro","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"ambos","validSchedule":"Lunes y miércoles · Presencial y online","address":"Locales Dunkin' en Viña del Mar (Mall Marina / Espacio Urbano) y Valparaíso","mapsUrl":"https://maps.google.com/?q=Dunkin+Vina+del+Mar+Chile","contactUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","contactLabel":"Banco de Chile Big 5","sourceType":"Web oficial","source":"Banco de Chile — Campaña Big 5 Diciembre","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","sourceId":"bancochile-dunkin-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código fijo: solicitar en caja al pagar con Tarjeta Banco de Chile / FAN, o ingresar los 6 primeros dígitos online. No aplica para Caja de 24 Donuts, merchandising ni café de grano envasado."},{"id":"cand-009","code":"BCH-OAKBERRY20","title":"20% OFF en bowls de açaí y smoothies OAKBERRY los lunes","store":"OAKBERRY Açaí","category":"Cafés y Helados","sector":"Viña Centro","offerType":"percentage","discountValue":20,"discountLabel":"20% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"presencial","validSchedule":"Lunes · Horario de local","address":"OAKBERRY Viña del Mar (Mall Marina / zona centro)","mapsUrl":"https://maps.google.com/?q=OAKBERRY+Vina+del+Mar+Chile","contactUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","contactLabel":"Banco de Chile Big 5","sourceType":"Web oficial","source":"Banco de Chile — Campaña Big 5 Diciembre","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","sourceId":"bancochile-oakberry-20","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código alfanumérico: solicitar el descuento presencialmente los días lunes al pagar con Tarjetas de Débito o Crédito Banco de Chile (incluye FAN)."},{"id":"cand-010","code":"ENTEL-CINEMARK3600","title":"Entradas 2D desde $3.600 y 20% OFF en confitería Cinemark","store":"Cinemark","category":"Panoramas y Cultura","sector":"Viña Centro","offerType":"combo","discountValue":3600,"discountLabel":"Desde $3.600 + 20% confitería","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Entel"],"redemptionChannel":"ambos","validSchedule":"Todos los días ($3.600 lun-mié · $4.300 jue-dom)","address":"Cinemark Mall Marina y Cinemark Espacio Urbano 15 Norte, Viña del Mar","mapsUrl":"https://maps.google.com/?q=Cinemark+Mall+Marina+Vina+del+Mar+Chile","contactUrl":"https://www.entel.cl/beneficios/descuentos/cine/cinemark-presencial","contactLabel":"Club Entel — Cinemark","sourceType":"Web oficial","source":"Club Entel — Beneficios","sourceUrl":"https://www.entel.cl/beneficios/descuentos/cine/cinemark-presencial","sourceId":"entel-cinemark","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Obtener código promocional en App Entel y usarlo en boletería o cinemark.cl (web suma $600 de cargo por servicio). Entradas 2D tradicional a $3.600 lun-mié y $4.300 jue-dom (no aplica en estrenos), más 20% dcto presencial en Combos 1, 2 y 3."},{"id":"cand-011","code":"WOM-CINEPOLIS40","title":"40% OFF en entradas 2D y 3D en Cinépolis con App WOM","store":"Cinépolis","category":"Panoramas y Cultura","sector":"Plan / Bellavista","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["WOM"],"redemptionChannel":"ambos","validSchedule":"Todos los días · Hasta 4 entradas por código","address":"Cinépolis Valparaíso (Mall Paseo Ross, Av. Argentina 51) y todo Chile","mapsUrl":"https://maps.google.com/?q=Cinepolis+Valparaiso+Paseo+Ross+Chile","contactUrl":"https://www.wom.cl/beneficios/marcas/cinepolis-entradas","contactLabel":"Beneficios WOM — Cinépolis","sourceType":"Web oficial","source":"WOM — Beneficios","sourceUrl":"https://www.wom.cl/beneficios/marcas/cinepolis-entradas","sourceId":"wom-cinepolis-40","expiresAt":"2027-03-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Obtener código único en App WOM (1 código por cliente al mes, válido para hasta 4 entradas 2D/3D tradicionales o PLUUS en boletería, web o App Cinépolis; web suma $700 de cargo por servicio). Para clientes WOM Fibra, plan desde $10.990 o prepago con recarga desde $10.990 en últimos 30 días. Vigente hasta 31/03/2027."},{"id":"cand-012","code":"LIDERBCI-CINEPOLIS50","title":"50% OFF en entradas 2D Cinépolis de jueves a domingo","store":"Cinépolis","category":"Panoramas y Cultura","sector":"Plaza Victoria / Pedro Montt","offerType":"percentage","discountValue":50,"discountLabel":"50% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Lider BCI"],"redemptionChannel":"ambos","validSchedule":"Jueves a domingo · 2 cupones al mes","address":"Cinépolis Valparaíso (Mall Paseo Ross, Av. Argentina 51) y todo Chile","mapsUrl":"https://maps.google.com/?q=Cinepolis+Valparaiso+Paseo+Ross+Chile","contactUrl":"https://www.liderbci.cl/descuentos/cinepolis","contactLabel":"Descuentos Lider Bci","sourceType":"Web oficial","source":"Lider Bci — Descuentos","sourceUrl":"https://www.liderbci.cl/descuentos/cinepolis","sourceId":"liderbci-cinepolis-50","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Solicitar el cupón en liderbci.cl y pagar con Tarjeta de Crédito Lider Bci en cinepolischile.cl o boletería. Aplica en salas 2D tradicionales de jueves a domingo (tope 2 cupones/mes). No aplica sobre cargo por servicio ni preventas/restricciones."},{"id":"cand-013","code":"TNE-BABURIZZA1500","title":"Entrada estudiante a $1.500 ($2.500 OFF) en Museo Baburizza","store":"Museo Baburizza","category":"Panoramas y Cultura","sector":"Cerro Alegre","offerType":"fixed","discountValue":2500,"discountLabel":"$2.500 OFF (entrada $1.500)","groupMinPeople":null,"minPurchase":0,"requiresStudentId":true,"paymentMethods":["TNE"],"redemptionChannel":"presencial","validSchedule":"Martes a domingo · 10:00 a 18:00 hrs","address":"Paseo Yugoslavo 176, Cerro Alegre, Valparaíso","mapsUrl":"https://maps.google.com/?q=Museo+Baburizza+Paseo+Yugoslavo+176+Valparaiso","contactUrl":"https://www.museobaburizza.cl/","contactLabel":"Museo Baburizza Valparaíso","sourceType":"Web oficial","source":"Museo Baburizza — Sitio Oficial","sourceUrl":"https://www.museobaburizza.cl/","sourceId":"museo-baburizza-estudiantes","expiresAt":"2027-03-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Tarifa preferencial presencial en boletería presentando TNE o credencial universitaria vigente: $1.500 en vez de $4.000 entrada general adulto. Cerrado los lunes."},{"id":"cand-014","code":"TNE-JARDINBOTANICO","title":"Entrada estudiante con TNE a $2.000 ($1.500 OFF) en Jardín Botánico","store":"Jardín Botánico Nacional de Viña del Mar","category":"Panoramas y Cultura","sector":"Viña Centro","offerType":"fixed","discountValue":1500,"discountLabel":"$1.500 OFF (entrada $2.000)","groupMinPeople":null,"minPurchase":0,"requiresStudentId":true,"paymentMethods":["TNE"],"redemptionChannel":"presencial","validSchedule":"Lun-vie 09:00-17:30 · Sáb-dom y festivos 09:00-18:00","address":"Camino El Olivar 305, Sector El Salto, Viña del Mar","mapsUrl":"https://maps.google.com/?q=Jardin+Botanico+Nacional+Vina+del+Mar+Chile","contactUrl":"https://jbn.cl/horarios-valores-oficial/","contactLabel":"Valores Jardín Botánico Viña","sourceType":"Web oficial","source":"Jardín Botánico Nacional — Tarifas 2026","sourceUrl":"https://jbn.cl/horarios-valores-oficial/","sourceId":"jbn-vina-tne","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Presentar TNE vigente en portería (sin reserva previa; pago en efectivo o tarjeta): entrada a $2.000 en lugar de $3.500 adulto general."},{"id":"cand-015","code":"ABIERTO-MUSEOFONCK-GRATIS","title":"Entrada liberada en Museo Fonck el primer domingo de cada mes","store":"Museo Fonck","category":"Panoramas y Cultura","sector":"Viña Centro","offerType":"freebie","discountValue":4500,"discountLabel":"Entrada Gratis","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Abierto"],"redemptionChannel":"presencial","validSchedule":"Primer domingo de cada mes · 10:00 a 14:00 hrs","address":"4 Norte 784, esquina 1 Oriente, Viña del Mar","mapsUrl":"https://maps.google.com/?q=Museo+Fonck+4+Norte+784+Vina+del+Mar","contactUrl":"https://www.museofonck.cl/new_site/index.php/horario-y-valores.html","contactLabel":"Horarios y Valores Museo Fonck","sourceType":"Web oficial","source":"Corporación Museo Fonck — Sitio Oficial","sourceUrl":"https://www.museofonck.cl/new_site/index.php/horario-y-valores.html","sourceId":"museo-fonck-domingo-gratis","expiresAt":"2027-03-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Entrada liberada (valor normal adulto $4.500) el primer domingo de cada mes entre 10:00 y 14:00 hrs para nacionales y extranjeros con cédula chilena. Se recomienda ingresar antes de las 13:00 hrs; si coincide con feriado irrenunciable pasa al domingo siguiente."},{"id":"cand-016","code":"ENTEL-ECOCITEX25","title":"25% OFF en ropa circular y textil reciclado Ecocitex","store":"Ecocitex","category":"Ropa y Vintage","sector":"Online / Delivery","offerType":"percentage","discountValue":25,"discountLabel":"25% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Entel"],"redemptionChannel":"ambos","validSchedule":"Todos los días · En ecocitex.cl y tiendas","address":"Compra online en www.ecocitex.cl con despacho a V Región","mapsUrl":"https://maps.google.com/?q=Ecocitex+Chile","contactUrl":"https://www.entel.cl/beneficios/descuentos/ecocitex","contactLabel":"Club Entel — Ecocitex","sourceType":"Web oficial","source":"Club Entel — Beneficios","sourceUrl":"https://www.entel.cl/beneficios/descuentos/ecocitex","sourceId":"entel-ecocitex-25","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Generar código de descuento en App Entel e ingresarlo en www.ecocitex.cl o tiendas Ecocitex para 25% en el total de la compra. No acumulable con otras promociones; sujeto a stock."},{"id":"cand-017","code":"BESTADO-BOLD30","title":"30% OFF en tiendas BOLD los sábados 5 y 12 de diciembre","store":"BOLD","category":"Ropa y Vintage","sector":"Viña Centro","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["BancoEstado"],"redemptionChannel":"presencial","validSchedule":"Sábados 5 y 12 de diciembre 2026 · Horario de mall","address":"BOLD Mall Marina Arauco, Av. Libertad 1348, Viña del Mar","mapsUrl":"https://maps.google.com/?q=BOLD+Mall+Marina+Vina+del+Mar+Chile","contactUrl":"https://www.bold.cl/pages/excluidos-bancoestado","contactLabel":"Condiciones BOLD BancoEstado","sourceType":"Web oficial","source":"BOLD Chile — Promo BancoEstado","sourceUrl":"https://www.bold.cl/pages/excluidos-bancoestado","sourceId":"bancoestado-bold-30","expiresAt":"2026-12-12","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Sin código alfanumérico: mencionar y pagar con tarjetas BancoEstado (CuentaRUT, Débito o Crédito) en tiendas físicas BOLD los sábados 5 y 12 de diciembre de 2026. Revisar productos excluidos en el enlace oficial."},{"id":"cand-018","code":"BCH-ADIDAS30","title":"30% OFF adicional en adidas.cl/alianza miércoles a viernes","store":"Adidas Chile","category":"Ropa y Vintage","sector":"Online / Delivery","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF adicional","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"online","validSchedule":"Miércoles a viernes · Online en adidas.cl/alianza","address":"Tienda online adidas.cl/alianza con despacho a Valparaíso y Viña del Mar","mapsUrl":"https://maps.google.com/?q=Adidas+Mall+Marina+Vina+del+Mar+Chile","contactUrl":"https://www.adidas.cl/alianza","contactLabel":"Alianza Adidas x Banco de Chile","sourceType":"Web oficial","source":"Banco de Chile / Adidas — Alianza","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios","sourceId":"bancochile-adidas-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código fijo: ingresar a adidas.cl/alianza (más de 500 productos seleccionados) de miércoles a viernes y pagar con Tarjetas Banco de Chile / FAN (en checkout ingresar los 6 primeros dígitos si lo solicita)."},{"id":"cand-019","code":"BCH-SPORTLIFE50","title":"50% OFF en Plan Semestral + 1 mes gratis en Gimnasios Sportlife","store":"Gimnasios Sportlife","category":"Playa y Deporte","sector":"Reñaca","offerType":"percentage","discountValue":50,"discountLabel":"50% OFF + 1 mes gratis","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Banco de Chile / FAN"],"redemptionChannel":"ambos","validSchedule":"Todos los días · Online y sedes adheridas (incl. Montemar)","address":"Sportlife Sede Montemar (sector Reñaca / Concón) y sedes adheridas","mapsUrl":"https://maps.google.com/?q=Sportlife+Montemar+Concon+Vina+del+Mar","contactUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gimnasios-sportlife","contactLabel":"Beneficio Sportlife Banco de Chile","sourceType":"Web oficial","source":"Banco de Chile — Beneficios Bienestar","sourceUrl":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gimnasios-sportlife","sourceId":"bancochile-sportlife-50","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"En sportlife.cl seleccionar Plan Semestral e ingresar los 6 primeros dígitos de tu Tarjeta Banco de Chile como cupón (o solicitarlo en sede Montemar). Incluye 7 meses totales, matrícula 100% off y 15 días de congelación (alumno nuevo paga activación)."},{"id":"cand-020","code":"CMR-EASYCANCHA30","title":"30% OFF en arriendo de canchas los lunes vía App easycancha","store":"easycancha","category":"Playa y Deporte","sector":"Reñaca","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["CMR Falabella"],"redemptionChannel":"online","validSchedule":"Lunes · Reservas en App easycancha","address":"Club de Tenis Concón y clubes adheridos en V Región vía App easycancha","mapsUrl":"https://maps.google.com/?q=Club+de+Tenis+Concon+Chile","contactUrl":"https://www.bancofalabella.cl/descuentos/detalle/easycancha","contactLabel":"Banco Falabella — easycancha","sourceType":"Web oficial","source":"Banco Falabella — Descuentos","sourceUrl":"https://www.bancofalabella.cl/descuentos/detalle/easycancha","sourceId":"cmr-easycancha-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Al reservar para jugar los días lunes en la App easycancha (incluye Club de Tenis Concón y otros clubes adheridos), ingresar los 6 primeros dígitos de tu Tarjeta CMR o Débito Banco Falabella como código de descuento y pagar con ella."},{"id":"cand-021","code":"BESTADO-CASAIDEAS40","title":"40% OFF en Casaideas todos los jueves de diciembre","store":"Casaideas","category":"Servicios y Extras","sector":"Viña Centro","offerType":"percentage","discountValue":40,"discountLabel":"40% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["BancoEstado"],"redemptionChannel":"ambos","validSchedule":"Jueves (03 al 31 de diciembre 2026) · Tiendas y web","address":"Casaideas Mall Marina Arauco, Viña del Mar y casaideas.cl","mapsUrl":"https://maps.google.com/?q=Casaideas+Mall+Marina+Vina+del+Mar+Chile","contactUrl":"https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/casaideas---bancoestado--bieeeneficios-que-te-vienen-bien.html","contactLabel":"Bieeeneficios BancoEstado","sourceType":"Web oficial","source":"BancoEstado — Bieeeneficios","sourceUrl":"https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/casaideas---bancoestado--bieeeneficios-que-te-vienen-bien.html","sourceId":"bancoestado-casaideas-40","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":true,"notes":"Pagar con Tarjetas de Débito (incluye CuentaRUT) o Crédito BancoEstado. En tienda mencionar el beneficio en caja; en casaideas.cl ingresar como cupón los 6 primeros dígitos de la tarjeta. Tope de descuento $20.000 por transacción; excluye Outlet y despacho."},{"id":"cand-022","code":"BCI-PYAMERCADOS30","title":"30% OFF todos los días en Mercados de PedidosYa con BCI","store":"PedidosYa Mercados","category":"Servicios y Extras","sector":"Online / Delivery","offerType":"percentage","discountValue":30,"discountLabel":"30% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["BCI"],"redemptionChannel":"online","validSchedule":"Todos los días · En categoría Mercados","address":"PedidosYa Market y supermercados con despacho en Valparaíso y Viña del Mar","mapsUrl":"https://maps.google.com/?q=Valparaiso+Vina+del+Mar+Chile","contactUrl":"https://www.pedidosya.cl/promociones","contactLabel":"Promociones PedidosYa","sourceType":"Web oficial","source":"PedidosYa — Alianzas Bancarias","sourceUrl":"https://www.pedidosya.cl/promociones","sourceId":"bci-pedidosya-mercados-30","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Sin código alfanumérico: pagar con Tarjeta de Crédito Banco Bci en la sección Mercados de PedidosYa para aplicar 30% dcto todos los días. Revisar topes por transacción dentro de la app."},{"id":"cand-023","code":"MPAGO-LIPIGAS20","title":"20% OFF en cilindros de gas Lipigas vía LipiApp con Mercado Pago","store":"Lipigas","category":"Servicios y Extras","sector":"Online / Delivery","offerType":"percentage","discountValue":20,"discountLabel":"20% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["Mercado Pago"],"redemptionChannel":"online","validSchedule":"Todos los días · Pedidos vía LipiApp MiCilindro","address":"Despacho a domicilio en Valparaíso, Viña del Mar y V Región","mapsUrl":"https://maps.google.com/?q=Lipigas+Valparaiso+Vina+del+Mar+Chile","contactUrl":"https://www.mercadopago.cl/landing/lipigas","contactLabel":"Beneficio Lipigas Mercado Pago","sourceType":"Web oficial","source":"Mercado Pago — Beneficios","sourceUrl":"https://www.mercadopago.cl/landing/lipigas","sourceId":"mercadopago-lipigas-20","expiresAt":"2026-12-31","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Copiar tu N° de cuenta desde la app Mercado Pago ('Tu cuenta') e ingresarlo como código de descuento en LipiApp MiCilindro, seleccionando WebPay y pagando con tu Tarjeta Mercado Pago."},{"id":"cand-024","code":"WOM-FLIXBUS15","title":"15% OFF en pasajes FlixBus (ideal ruta Valpo/Viña – Santiago)","store":"FlixBus","category":"Servicios y Extras","sector":"Online / Delivery","offerType":"percentage","discountValue":15,"discountLabel":"15% OFF","groupMinPeople":null,"minPurchase":0,"requiresStudentId":false,"paymentMethods":["WOM"],"redemptionChannel":"online","validSchedule":"Todos los días · Vigencia 01/12/2026 al 30/12/2026","address":"Terminales de Valparaíso y Viña del Mar · Compra vía App FlixBus","mapsUrl":"https://maps.google.com/?q=Terminal+de+Buses+Vina+del+Mar+Chile","contactUrl":"https://www.wom.cl/beneficios/marcas/flixbus-15","contactLabel":"Beneficios WOM — FlixBus","sourceType":"Web oficial","source":"WOM — Beneficios","sourceUrl":"https://www.wom.cl/beneficios/marcas/flixbus-15","sourceId":"wom-flixbus-15","expiresAt":"2026-12-30","maxRedemptions":0,"redemptionCount":0,"active":true,"featured":false,"notes":"Obtener código único en App WOM e ingresarlo antes de pagar en la App FlixBus. Máximo 3 códigos por cliente al mes (1 por compra). Válido para compras del 01/12/2026 al 30/12/2026 y viajes con salida hasta el 31/12/2026."}];
+  </script>
+
   <!-- Inlined: js/seed-data.js -->
   <script>
 /**
  * Crowffers — Datos semilla compatibles con file:// (sin CORS)
- * Genera fechas relativas a la fecha actual del navegador para que los
- * estados de muestra (por vencer en 2, 3 y 5 días, activos, agotado y vencido)
- * siempre sean visibles sin importar cuándo se abra la aplicación.
+ * Incluye categorías con tema visual, medios de pago ("Mi Billetera"),
+ * catálogo de muestra v1.3 y fuentes base de respaldo offline.
  */
 (function (root, factory) {
   const exportsObj = factory();
@@ -2075,6 +2479,19 @@ tbody tr:hover {
     'Playa y Deporte',
     'Servicios y Extras'
   ];
+
+  const CATEGORY_SLUGS = {
+    'Comida Rápida y Picadas': 'comida',
+    'Cafés y Helados': 'cafes',
+    'Panoramas y Cultura': 'panoramas',
+    'Ropa y Vintage': 'ropa',
+    'Playa y Deporte': 'playa',
+    'Servicios y Extras': 'servicios'
+  };
+
+  function getCategorySlug(category) {
+    return CATEGORY_SLUGS[category] || 'servicios';
+  }
 
   const SECTORS = [
     'Cerro Alegre',
@@ -2105,6 +2522,118 @@ tbody tr:hover {
     'Afiche / Local'
   ];
 
+  const PAYMENT_METHODS = [
+    'Abierto',
+    'TNE',
+    'BancoEstado',
+    'Banco de Chile / FAN',
+    'MACH',
+    'Tenpo',
+    'Mercado Pago',
+    'Santander',
+    'BCI',
+    'CMR Falabella',
+    'Lider BCI',
+    'Entel',
+    'Movistar',
+    'WOM'
+  ];
+
+  const WALLET_SELECTABLE_METHODS = PAYMENT_METHODS.filter((m) => m !== 'Abierto');
+
+  const DEFAULT_SOURCES = [
+    {
+      id: 'bancochile-sabores',
+      name: 'Banco de Chile — Sabores',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://sitiospublicos.bancochile.cl/personas/beneficios/sabores',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'descuentosrata-cupones',
+      name: 'Descuentos Rata — Cupones y Guata',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://descuentosrata.com/cupones',
+      sourceType: 'Comunidad',
+      enabled: true
+    },
+    {
+      id: 'chocale-rss',
+      name: 'Chócale — Guías de Descuentos',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://chocale.cl/feed/',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'entel-beneficios',
+      name: 'Club Entel — Beneficios',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.entel.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'mach-beneficios',
+      name: 'MACHBANK — Beneficios y Cashback',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.machbank.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'tenpo-beneficios',
+      name: 'Tenpo — Beneficios Mastercard',
+      group: 'Clubes y bancos',
+      mode: 'auto',
+      url: 'https://www.tenpo.cl/beneficios',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'bancoestado-beneficios',
+      name: 'BancoEstado — Todosuma / Bieeeneficios',
+      group: 'Clubes y bancos',
+      mode: 'watchlist',
+      url: 'https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'cuponatic-valpo',
+      name: 'Cuponatic — V Región',
+      group: 'Cupones y delivery',
+      mode: 'auto',
+      url: 'https://www.cuponatic.com/descuentos/panoramas/1',
+      sourceType: 'Web oficial',
+      enabled: true
+    },
+    {
+      id: 'instagram-picadas-valpo',
+      name: 'Watchlist Instagram — Picadas Valpo/Viña',
+      group: 'Locales y RRSS',
+      mode: 'watchlist',
+      url: 'https://www.instagram.com/explore/tags/valparaiso/',
+      sourceType: 'Instagram',
+      enabled: true
+    },
+    {
+      id: 'comunidad-github-issues',
+      name: 'Aportes Comunidad (GitHub Issues)',
+      group: 'Comunidad',
+      mode: 'watchlist',
+      url: 'https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml',
+      sourceType: 'Comunidad',
+      enabled: true
+    }
+  ];
+
   function addDaysISO(baseDate, days) {
     const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
     d.setDate(d.getDate() + days);
@@ -2119,7 +2648,7 @@ tbody tr:hover {
     const nowISO = now.toISOString();
 
     return {
-      schemaVersion: '1.2',
+      schemaVersion: '1.3',
       updatedAt: nowISO,
       settings: {
         appName: 'Crowffers',
@@ -2141,6 +2670,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Jue · 12:00 a 21:00',
           address: 'Av. Ecuador 142, Valparaíso',
@@ -2172,6 +2702,7 @@ tbody tr:hover {
           groupMinPeople: 3,
           minPurchase: 0,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Dom · 18:00 a 00:30',
           address: 'Av. Pedro Montt 1845, Valparaíso',
@@ -2203,6 +2734,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Vie · 10:00 a 19:30',
           address: 'Montealegre 385, Cerro Alegre, Valparaíso',
@@ -2234,6 +2766,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 3500,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 12:30 a 21:00',
           address: 'Paseo Gervasoni 412, Cerro Concepción, Valparaíso',
@@ -2265,6 +2798,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Vie y Sáb · Funciones 22:30',
           address: 'Condell 1585, Teatro Condell, Valparaíso',
@@ -2273,7 +2807,7 @@ tbody tr:hover {
           contactLabel: '@insomniacine',
           sourceType: 'Web oficial',
           source: 'Cartelera oficial Insomnia Teatro Condell',
-          sourceUrl: 'https://insomniacine.cl',
+          sourceUrl: 'https://www.passline.com/sitio/insomnia-teatro-condell',
           expiresAt: addDaysISO(now, 96),
           maxRedemptions: 100,
           redemptionCount: 27,
@@ -2296,6 +2830,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 10:30 a 19:00',
           address: 'Muelle Prat, Embarcadero 2, Valparaíso',
@@ -2327,6 +2862,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Sáb · 11:30 a 20:00',
           address: 'Almirante Montt 248, Cerro Concepción, Valparaíso',
@@ -2358,6 +2894,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 20000,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Sáb · 11:00 a 20:30',
           address: 'Av. Valparaíso 520, Galería Costera, Viña del Mar',
@@ -2389,6 +2926,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Todos los días · 09:00 a 18:30',
           address: 'Sector 5, Playa Reñaca, Viña del Mar',
@@ -2420,6 +2958,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 4500,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'presencial',
           validSchedule: 'Mar a Dom · 10:00 a 19:00',
           address: 'Av. Altamirano 1240, Playa Ancha, Valparaíso',
@@ -2451,6 +2990,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 0,
           requiresStudentId: true,
+          paymentMethods: ['TNE'],
           redemptionChannel: 'presencial',
           validSchedule: 'Lun a Vie · 10:00 a 17:00',
           address: 'Blanco 1190, Local 4, Valparaíso',
@@ -2482,6 +3022,7 @@ tbody tr:hover {
           groupMinPeople: null,
           minPurchase: 12000,
           requiresStudentId: false,
+          paymentMethods: ['Abierto'],
           redemptionChannel: 'online',
           validSchedule: 'Lun a Dom · 17:00 a 23:00',
           address: 'Despacho en Viña del Mar y Valparaíso Plan',
@@ -2506,9 +3047,14 @@ tbody tr:hover {
 
   return {
     CATEGORIES,
+    CATEGORY_SLUGS,
+    getCategorySlug,
     SECTORS,
     OFFER_TYPES,
     SOURCE_TYPES,
+    PAYMENT_METHODS,
+    WALLET_SELECTABLE_METHODS,
+    DEFAULT_SOURCES,
     addDaysISO,
     createSeedCatalog
   };
@@ -3115,8 +3661,9 @@ tbody tr:hover {
   <!-- Inlined: js/store.js -->
   <script>
 /**
- * Crowffers — Capa de Estado, Reglas de Negocio, Filtros, CRUD, Validador de Canjes e Import/Export JSON
- * Compatible con navegador (file:// y HTTP) y Node.js (pruebas automatizadas).
+ * Crowffers — Capa de Estado, Reglas de Negocio, Mi Billetera, Bandeja de Pendientes,
+ * Captura Rápida de Captions, Sincronización con Repo y CRUD/JSON v1.3.
+ * Compatible con navegador (file:// y HTTP/GitHub Pages) y Node.js (pruebas).
  */
 (function (root, factory) {
   const seedMod =
@@ -3132,7 +3679,11 @@ tbody tr:hover {
   const STORAGE_KEYS = {
     catalog: 'crowffers_catalog_v1',
     favorites: 'crowffers_favorites_v1',
-    theme: 'crowffers_theme_v1'
+    theme: 'crowffers_theme_v1',
+    wallet: 'crowffers_wallet_v1',
+    walletOnly: 'crowffers_wallet_only_v1',
+    discardedCandidates: 'crowffers_discarded_candidates_v1',
+    localDirty: 'crowffers_local_dirty_v1'
   };
 
   function normalizeCode(code) {
@@ -3273,6 +3824,38 @@ tbody tr:hover {
     return 'https://' + trimmed;
   }
 
+  function normalizePaymentMethods(rawMethods, requiresStudentId) {
+    let list = [];
+    if (Array.isArray(rawMethods)) {
+      list = rawMethods
+        .map((m) => String(m == null ? '' : m).trim())
+        .filter(Boolean);
+    } else if (typeof rawMethods === 'string' && rawMethods.trim()) {
+      list = rawMethods
+        .split(',')
+        .map((m) => m.trim())
+        .filter(Boolean);
+    }
+    if (requiresStudentId && !list.includes('TNE')) {
+      list.unshift('TNE');
+    }
+    list = Array.from(new Set(list));
+    if (list.length > 1 && list.includes('Abierto')) {
+      list = list.filter((m) => m !== 'Abierto');
+    }
+    if (list.length === 0) {
+      list = [requiresStudentId ? 'TNE' : 'Abierto'];
+    }
+    return list;
+  }
+
+  function couponMatchesWallet(coupon, walletMethods) {
+    const methods = normalizePaymentMethods(coupon.paymentMethods, coupon.requiresStudentId);
+    if (methods.includes('Abierto')) return true;
+    const wallet = Array.isArray(walletMethods) ? walletMethods : [];
+    return methods.some((m) => wallet.includes(m));
+  }
+
   function normalizeCoupon(raw, fallbackId) {
     const nowISO = new Date().toISOString();
     const offerType = String(raw.offerType || 'percentage').trim();
@@ -3291,6 +3874,9 @@ tbody tr:hover {
       String(raw.discountLabel || '').trim() ||
       suggestDiscountLabel(offerType, discountValue, groupMinPeople);
 
+    const paymentMethods = normalizePaymentMethods(raw.paymentMethods, Boolean(raw.requiresStudentId));
+    const requiresStudentId = Boolean(raw.requiresStudentId) || paymentMethods.includes('TNE');
+
     return {
       id: String(raw.id || fallbackId || `crw-${Date.now()}-${Math.floor(Math.random() * 1000)}`),
       code: normalizeCode(raw.code),
@@ -3303,7 +3889,8 @@ tbody tr:hover {
       discountLabel,
       groupMinPeople: Number.isFinite(groupMinPeople) ? groupMinPeople : null,
       minPurchase,
-      requiresStudentId: Boolean(raw.requiresStudentId),
+      requiresStudentId,
+      paymentMethods,
       redemptionChannel: ['presencial', 'online', 'ambos'].includes(raw.redemptionChannel)
         ? raw.redemptionChannel
         : 'presencial',
@@ -3420,11 +4007,167 @@ tbody tr:hover {
     return {
       ok: true,
       catalog: {
-        schemaVersion: String(parsed.schemaVersion || '1.2'),
-        updatedAt: new Date().toISOString(),
+        schemaVersion: String(parsed.schemaVersion || '1.3'),
+        updatedAt: parsed.updatedAt || new Date().toISOString(),
         settings,
         coupons: normalizedCoupons
       }
+    };
+  }
+
+  /**
+   * Parser inteligente para Captura Rápida de texto/caption (Instagram, WhatsApp, webs).
+   */
+  function parseCaptionToDraft(rawText, rawUrl, referenceDate) {
+    const text = String(rawText || '').trim();
+    const url = sanitizeUrl(rawUrl);
+    const now = referenceDate instanceof Date ? referenceDate : new Date();
+    const lower = text.toLowerCase();
+
+    // Tipo de fuente según URL o texto
+    let sourceType = 'Comunidad';
+    let source = 'Captura rápida';
+    if (/instagram\.com/i.test(url) || /@[a-z0-9._]{3,}/i.test(text)) {
+      sourceType = 'Instagram';
+      const handleMatch = /@([a-z0-9._]{3,})/i.exec(text) || /instagram\.com\/([a-z0-9._]+)/i.exec(url);
+      source = handleMatch ? `Instagram @${handleMatch[1]}` : 'Post Instagram';
+    } else if (/wa\.me|whatsapp/i.test(url) || /whatsapp/i.test(lower)) {
+      sourceType = 'WhatsApp';
+      source = 'Difusión WhatsApp';
+    } else if (url) {
+      sourceType = 'Web oficial';
+      try {
+        source = `Web ${new URL(url).hostname.replace(/^www\./, '')}`;
+      } catch (_e) {
+        source = 'Sitio web';
+      }
+    }
+
+    // Descuento y tipo de oferta
+    let offerType = 'percentage';
+    let discountValue = null;
+    let discountLabel = '';
+    let groupMinPeople = null;
+
+    const groupMatch = /(\d)\s*\+\s*(?:amigos|personas)/i.exec(text);
+    const pctMatch = /(\d{1,2})\s*%\s*(?:off|dcto|dto|descuento|de descuento)?/i.exec(text);
+    const clpMatch = /\$\s*(\d{1,3}(?:\.\d{3})+|\d{4,6})/.exec(text);
+
+    if (groupMatch) {
+      offerType = 'group';
+      groupMinPeople = Number(groupMatch[1]);
+      if (pctMatch) discountValue = Number(pctMatch[1]);
+      discountLabel = suggestDiscountLabel(offerType, discountValue, groupMinPeople);
+    } else if (/\b2\s*[x×]\s*1\b/i.test(text)) {
+      offerType = '2x1';
+      discountLabel = '2x1';
+    } else if (pctMatch) {
+      offerType = 'percentage';
+      discountValue = Number(pctMatch[1]);
+      discountLabel = `${discountValue}% OFF`;
+    } else if (clpMatch) {
+      const val = Number(clpMatch[1].replace(/\./g, ''));
+      offerType = /off|dto|dcto|descuento/i.test(lower) ? 'fixed' : 'combo';
+      discountValue = val;
+      discountLabel = suggestDiscountLabel(offerType, val);
+    } else if (/gratis|free|regalo/i.test(lower)) {
+      offerType = 'freebie';
+      discountLabel = 'Extra Gratis';
+    }
+
+    // Código promocional explícito
+    let code = '';
+    const codeMatch = /(?:c[oó]digo|cup[oó]n|code)\s*[:#-]?\s*([A-Z0-9_-]{4,24})/i.exec(text);
+    if (codeMatch) {
+      code = normalizeCode(codeMatch[1]);
+    } else {
+      const cleanSeed = text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, '')
+        .slice(0, 10);
+      code = `CRW-${cleanSeed || 'PROMO'}`;
+    }
+
+    // Medios de pago detectados
+    const detectedPayments = [];
+    const paymentMatchers = [
+      ['TNE', /\btne\b|credencial\s+universit|estudiante/i],
+      ['BancoEstado', /banco\s*estado|cuentarut|cuenta\s*rut/i],
+      ['Banco de Chile / FAN', /banco\s*de\s*chile|cuenta\s*fan|tarjetas?\s+del\s+chile/i],
+      ['MACH', /\bmach\b|machbank/i],
+      ['Tenpo', /\btenpo\b/i],
+      ['Mercado Pago', /mercado\s*pago/i],
+      ['Santander', /\bsantander\b/i],
+      ['BCI', /\bbci\b(?!.*lider)/i],
+      ['CMR Falabella', /\bcmr\b|falabella/i],
+      ['Lider BCI', /lider\s*bci/i],
+      ['Entel', /\bentel\b/i],
+      ['Movistar', /\bmovistar\b/i],
+      ['WOM', /\bwom\b/i]
+    ];
+    for (const [label, re] of paymentMatchers) {
+      if (re.test(text)) detectedPayments.push(label);
+    }
+    if (detectedPayments.length === 0) detectedPayments.push('Abierto');
+
+    // Categoría
+    let category = 'Comida Rápida y Picadas';
+    if (/caf[eé]|coffee|starbucks|helad|gelato|brownie|dunkin/i.test(lower)) category = 'Cafés y Helados';
+    else if (/cine|teatro|insomnia|museo|lancha|concierto|entrada|panorama/i.test(lower)) category = 'Panoramas y Cultura';
+    else if (/ropa|vintage|polera|chaqueta|tienda|zapatilla|casaideas/i.test(lower)) category = 'Ropa y Vintage';
+    else if (/surf|playa|bici|gym|deporte|kayak/i.test(lower)) category = 'Playa y Deporte';
+    else if (/barber|corte|farmacia|impresi|librer|peluquer/i.test(lower)) category = 'Servicios y Extras';
+
+    // Sector
+    let sector = 'Plan / Bellavista';
+    if (/cerro\s*alegre/i.test(lower)) sector = 'Cerro Alegre';
+    else if (/cerro\s*concepci[oó]n/i.test(lower)) sector = 'Cerro Concepción';
+    else if (/pedro\s*montt|plaza\s*victoria/i.test(lower)) sector = 'Plaza Victoria / Pedro Montt';
+    else if (/playa\s*ancha/i.test(lower)) sector = 'Playa Ancha';
+    else if (/re[ñn]aca/i.test(lower)) sector = 'Reñaca';
+    else if (/vi[ñn]a/i.test(lower)) sector = 'Viña Centro';
+    else if (/delivery|pedidosya|rappi|online|web/i.test(lower)) sector = 'Online / Delivery';
+
+    // Tienda y título (primera línea o resumen)
+    const firstLine = text.split(/\r?\n/).map((l) => l.trim()).find(Boolean) || 'Nueva oferta';
+    const handleInText = /@([a-z0-9._]{3,})/i.exec(text);
+    const store = handleInText ? `@${handleInText[1]}` : firstLine.slice(0, 42);
+    const title = firstLine.slice(0, 110);
+
+    // Horario detectado
+    const schedMatch = /((?:lun|mar|mi[eé]|jue|vie|s[aá]b|dom|todos los d[ií]as)[^.\n]{0,45})/i.exec(text);
+    const validSchedule = schedMatch ? schedMatch[1].trim() : 'Consultar horario en la publicación';
+
+    return {
+      code,
+      store,
+      title,
+      category,
+      sector,
+      offerType,
+      discountValue,
+      discountLabel,
+      groupMinPeople,
+      minPurchase: 0,
+      requiresStudentId: detectedPayments.includes('TNE'),
+      paymentMethods: detectedPayments,
+      redemptionChannel: sector === 'Online / Delivery' ? 'online' : 'presencial',
+      validSchedule,
+      address: '',
+      mapsUrl: '',
+      contactLabel: handleInText ? `@${handleInText[1]}` : '',
+      contactUrl: url,
+      sourceType,
+      source,
+      sourceUrl: url,
+      expiresAt: Seed.addDaysISO(now, 30),
+      maxRedemptions: 0,
+      redemptionCount: 0,
+      active: true,
+      featured: false,
+      notes: text.slice(0, 280)
     };
   }
 
@@ -3452,7 +4195,7 @@ tbody tr:hover {
         return localStorage;
       }
     } catch (_e) {
-      // Fallback to in-memory storage if storage is blocked
+      // Fallback
     }
     return createMemoryStorage();
   }
@@ -3463,43 +4206,18 @@ tbody tr:hover {
     const initialRefDate = opts.referenceDate || null;
 
     let catalog = loadCatalog();
-    let favorites = loadFavorites();
+    let favorites = loadStringArray(STORAGE_KEYS.favorites);
+    let wallet = loadStringArray(STORAGE_KEYS.wallet);
+    let walletOnly = storage.getItem(STORAGE_KEYS.walletOnly) === '1';
+    let discardedCandidates = loadStringArray(STORAGE_KEYS.discardedCandidates);
+    let localDirty = storage.getItem(STORAGE_KEYS.localDirty) === '1';
+    let remoteCandidates = [];
+    let remoteSources = Seed.DEFAULT_SOURCES.slice();
+    let lastSyncInfo = { mode: 'local', updatedAt: catalog.updatedAt, hasUnappliedRemote: false };
 
-    function loadCatalog() {
-      const saved = storage.getItem(STORAGE_KEYS.catalog);
-      if (saved) {
-        const check = validateImportPayload(saved);
-        if (check.ok) {
-          const loaded = check.catalog;
-          // Migración no destructiva v1.1 -> v1.2: completa fuente/origen en cupones semilla sin sobrescribir ediciones
-          if (loaded.schemaVersion === '1.1') {
-            const seedById = new Map(
-              Seed.createSeedCatalog(initialRefDate || new Date()).coupons.map((c) => [c.id, c])
-            );
-            let migrated = false;
-            loaded.coupons.forEach((c) => {
-              const seedMatch = seedById.get(c.id);
-              if (seedMatch && !c.source && !c.sourceType && !c.sourceUrl) {
-                c.sourceType = seedMatch.sourceType;
-                c.source = seedMatch.source;
-                c.sourceUrl = seedMatch.sourceUrl;
-                migrated = true;
-              }
-            });
-            loaded.schemaVersion = '1.2';
-            if (migrated) persistCatalog(loaded);
-          }
-          return loaded;
-        }
-      }
-      const seeded = Seed.createSeedCatalog(initialRefDate || new Date());
-      persistCatalog(seeded);
-      return seeded;
-    }
-
-    function loadFavorites() {
+    function loadStringArray(key) {
       try {
-        const raw = storage.getItem(STORAGE_KEYS.favorites);
+        const raw = storage.getItem(key);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
@@ -3508,15 +4226,180 @@ tbody tr:hover {
       }
     }
 
-    function persistCatalog(cat) {
+    function loadCatalog() {
+      const saved = storage.getItem(STORAGE_KEYS.catalog);
+      if (saved) {
+        const check = validateImportPayload(saved);
+        if (check.ok) {
+          const loaded = check.catalog;
+          // Migración no destructiva v1.1 / v1.2 -> v1.3
+          if (loaded.schemaVersion !== '1.3') {
+            const seedById = new Map(
+              Seed.createSeedCatalog(initialRefDate || new Date()).coupons.map((c) => [c.id, c])
+            );
+            loaded.coupons.forEach((c) => {
+              const seedMatch = seedById.get(c.id);
+              if (seedMatch && !c.source && !c.sourceType && !c.sourceUrl) {
+                c.sourceType = seedMatch.sourceType;
+                c.source = seedMatch.source;
+                c.sourceUrl = seedMatch.sourceUrl;
+              }
+              c.paymentMethods = normalizePaymentMethods(c.paymentMethods, c.requiresStudentId);
+            });
+            loaded.schemaVersion = '1.3';
+            persistCatalog(loaded, false);
+          }
+          return loaded;
+        }
+      }
+      const seeded = Seed.createSeedCatalog(initialRefDate || new Date());
+      persistCatalog(seeded, false);
+      return seeded;
+    }
+
+    function persistCatalog(cat, markDirty) {
       cat.updatedAt = new Date().toISOString();
       storage.setItem(STORAGE_KEYS.catalog, JSON.stringify(cat));
+      if (markDirty) {
+        localDirty = true;
+        storage.setItem(STORAGE_KEYS.localDirty, '1');
+      }
     }
 
-    function persistFavorites(favs) {
-      storage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favs));
+    function persistArray(key, arr) {
+      storage.setItem(key, JSON.stringify(arr));
     }
 
+    function isLocalDirty() {
+      return localDirty;
+    }
+
+    function clearLocalDirty() {
+      localDirty = false;
+      storage.setItem(STORAGE_KEYS.localDirty, '0');
+    }
+
+    function getSyncInfo() {
+      return Object.assign({}, lastSyncInfo, { localDirty });
+    }
+
+    function applyRemoteCatalog(remotePayload, options) {
+      const applyOpts = options || {};
+      const check = validateImportPayload(remotePayload);
+      if (!check.ok) return check;
+
+      if (localDirty && !applyOpts.force) {
+        lastSyncInfo = {
+          mode: 'local_modified',
+          updatedAt: check.catalog.updatedAt,
+          hasUnappliedRemote: true,
+          remoteCount: check.catalog.coupons.length
+        };
+        return { ok: true, applied: false, reason: 'local_dirty', count: check.catalog.coupons.length };
+      }
+
+      catalog = check.catalog;
+      const validIds = new Set(catalog.coupons.map((c) => c.id));
+      favorites = favorites.filter((id) => validIds.has(id));
+      clearLocalDirty();
+      persistCatalog(catalog, false);
+      persistArray(STORAGE_KEYS.favorites, favorites);
+      lastSyncInfo = {
+        mode: 'remote',
+        updatedAt: catalog.updatedAt,
+        hasUnappliedRemote: false,
+        remoteCount: catalog.coupons.length
+      };
+      return { ok: true, applied: true, count: catalog.coupons.length };
+    }
+
+    /* --- Mi Billetera --- */
+    function getWallet() {
+      return wallet.slice();
+    }
+
+    function toggleWalletMethod(method) {
+      if (wallet.includes(method)) {
+        wallet = wallet.filter((m) => m !== method);
+      } else {
+        wallet.push(method);
+      }
+      persistArray(STORAGE_KEYS.wallet, wallet);
+      return wallet.slice();
+    }
+
+    function setWallet(methods) {
+      wallet = Array.isArray(methods) ? Array.from(new Set(methods.filter(Boolean))) : [];
+      persistArray(STORAGE_KEYS.wallet, wallet);
+      return wallet.slice();
+    }
+
+    function isWalletOnly() {
+      return walletOnly;
+    }
+
+    function setWalletOnly(enabled) {
+      walletOnly = Boolean(enabled);
+      storage.setItem(STORAGE_KEYS.walletOnly, walletOnly ? '1' : '0');
+      return walletOnly;
+    }
+
+    /* --- Fuentes y Bandeja de Pendientes --- */
+    function setSources(list) {
+      if (Array.isArray(list) && list.length > 0) {
+        remoteSources = list.slice();
+      }
+    }
+
+    function getSources() {
+      return remoteSources.slice();
+    }
+
+    function setCandidates(list) {
+      remoteCandidates = Array.isArray(list) ? list.map((c, idx) => normalizeCoupon(c, `cand-${idx + 1}`)) : [];
+    }
+
+    function getPendingCandidates() {
+      const existingCodes = new Set(catalog.coupons.map((c) => normalizeCode(c.code)));
+      return remoteCandidates.filter(
+        (c) => !discardedCandidates.includes(c.id) && !existingCodes.has(normalizeCode(c.code))
+      );
+    }
+
+    function getCandidateById(id) {
+      return remoteCandidates.find((c) => c.id === id) || null;
+    }
+
+    function approveCandidate(id, overridePatch) {
+      const cand = getCandidateById(id);
+      if (!cand) return { ok: false, error: 'Candidato no encontrado.' };
+      const payload = Object.assign({}, cand, overridePatch || {}, {
+        id: `crw-${Date.now().toString(36)}-${Math.floor(Math.random() * 1000)}`
+      });
+      const res = createCoupon(payload);
+      if (!res.ok) return res;
+      if (!discardedCandidates.includes(id)) {
+        discardedCandidates.push(id);
+        persistArray(STORAGE_KEYS.discardedCandidates, discardedCandidates);
+      }
+      return { ok: true, coupon: res.coupon };
+    }
+
+    function discardCandidate(id) {
+      if (!discardedCandidates.includes(id)) {
+        discardedCandidates.push(id);
+        persistArray(STORAGE_KEYS.discardedCandidates, discardedCandidates);
+      }
+      return { ok: true };
+    }
+
+    function restoreDiscardedCandidates() {
+      discardedCandidates = [];
+      persistArray(STORAGE_KEYS.discardedCandidates, discardedCandidates);
+      return { ok: true };
+    }
+
+    /* --- CRUD y Consultas --- */
     function getCatalog() {
       return catalog;
     }
@@ -3554,7 +4437,7 @@ tbody tr:hover {
         return { ok: false, error: msg, errors: [msg] };
       }
       catalog.coupons.unshift(candidate);
-      persistCatalog(catalog);
+      persistCatalog(catalog, true);
       return { ok: true, coupon: candidate };
     }
 
@@ -3580,7 +4463,7 @@ tbody tr:hover {
         return { ok: false, error: msg, errors: [msg] };
       }
       catalog.coupons[idx] = merged;
-      persistCatalog(catalog);
+      persistCatalog(catalog, true);
       return { ok: true, coupon: merged };
     }
 
@@ -3589,7 +4472,7 @@ tbody tr:hover {
       if (!target) return { ok: false, error: 'Cupón no encontrado.' };
       target.active = !target.active;
       target.updatedAt = new Date().toISOString();
-      persistCatalog(catalog);
+      persistCatalog(catalog, true);
       return { ok: true, coupon: target };
     }
 
@@ -3600,8 +4483,8 @@ tbody tr:hover {
         return { ok: false, error: 'Cupón no encontrado.' };
       }
       favorites = favorites.filter((fid) => fid !== id);
-      persistCatalog(catalog);
-      persistFavorites(favorites);
+      persistCatalog(catalog, true);
+      persistArray(STORAGE_KEYS.favorites, favorites);
       return { ok: true };
     }
 
@@ -3645,7 +4528,7 @@ tbody tr:hover {
       }
       check.coupon.redemptionCount = (Number(check.coupon.redemptionCount) || 0) + 1;
       check.coupon.updatedAt = new Date().toISOString();
-      persistCatalog(catalog);
+      persistCatalog(catalog, true);
       const updatedStatus = getCouponStatus(
         check.coupon,
         referenceDate,
@@ -3670,12 +4553,12 @@ tbody tr:hover {
     function toggleFavorite(id) {
       if (favorites.includes(id)) {
         favorites = favorites.filter((fid) => fid !== id);
-        persistFavorites(favorites);
+        persistArray(STORAGE_KEYS.favorites, favorites);
         return false;
       }
       if (getCouponById(id)) {
         favorites.push(id);
-        persistFavorites(favorites);
+        persistArray(STORAGE_KEYS.favorites, favorites);
         return true;
       }
       return false;
@@ -3685,6 +4568,7 @@ tbody tr:hover {
       const f = filters || {};
       const q = String(f.query || '').trim().toLowerCase();
       const soonDays = catalog.settings.expiringSoonDays;
+      const activeWallet = Array.isArray(f.walletMethods) ? f.walletMethods : wallet;
 
       const enriched = catalog.coupons.map((coupon) => ({
         coupon,
@@ -3698,6 +4582,11 @@ tbody tr:hover {
         if (f.store && coupon.store !== f.store) return false;
         if (f.offerType && coupon.offerType !== f.offerType) return false;
         if (f.sourceType && coupon.sourceType !== f.sourceType) return false;
+        if (f.paymentMethod) {
+          const pms = normalizePaymentMethods(coupon.paymentMethods, coupon.requiresStudentId);
+          if (!pms.includes(f.paymentMethod)) return false;
+        }
+        if (f.onlyWallet && !couponMatchesWallet(coupon, activeWallet)) return false;
         if (f.onlyTne && !coupon.requiresStudentId) return false;
         if (f.onlyFavorites && !favorite) return false;
         if (f.status) {
@@ -3717,6 +4606,7 @@ tbody tr:hover {
             coupon.discountLabel,
             coupon.sourceType,
             coupon.source,
+            (coupon.paymentMethods || []).join(' '),
             coupon.notes,
             coupon.address
           ]
@@ -3748,7 +4638,6 @@ tbody tr:hover {
         if (sortBy === 'az') {
           return a.coupon.store.localeCompare(b.coupon.store, 'es');
         }
-        // recommended: available first, featured boosted, then expiring soonest
         const availDiff = (a.statusInfo.canRedeem ? 0 : 1) - (b.statusInfo.canRedeem ? 0 : 1);
         if (availDiff !== 0) return availDiff;
         if (a.statusInfo.canRedeem && b.statusInfo.canRedeem) {
@@ -3777,7 +4666,8 @@ tbody tr:hover {
         agotado: 0,
         inactivo: 0,
         totalRedemptions: 0,
-        favoritesCount: favorites.length
+        favoritesCount: favorites.length,
+        pendingCandidatesCount: getPendingCandidates().length
       };
       for (const c of catalog.coupons) {
         const st = getCouponStatus(c, referenceDate, soonDays);
@@ -3790,7 +4680,7 @@ tbody tr:hover {
 
     function exportJSON() {
       const payload = Object.assign({}, catalog, {
-        schemaVersion: '1.2',
+        schemaVersion: '1.3',
         updatedAt: new Date().toISOString()
       });
       return JSON.stringify(payload, null, 2);
@@ -3802,8 +4692,8 @@ tbody tr:hover {
       catalog = res.catalog;
       const validIds = new Set(catalog.coupons.map((c) => c.id));
       favorites = favorites.filter((id) => validIds.has(id));
-      persistCatalog(catalog);
-      persistFavorites(favorites);
+      persistCatalog(catalog, true);
+      persistArray(STORAGE_KEYS.favorites, favorites);
       return { ok: true, count: catalog.coupons.length };
     }
 
@@ -3811,8 +4701,9 @@ tbody tr:hover {
       catalog = Seed.createSeedCatalog(referenceDate || new Date());
       const validIds = new Set(catalog.coupons.map((c) => c.id));
       favorites = favorites.filter((id) => validIds.has(id));
-      persistCatalog(catalog);
-      persistFavorites(favorites);
+      clearLocalDirty();
+      persistCatalog(catalog, false);
+      persistArray(STORAGE_KEYS.favorites, favorites);
       return { ok: true, count: catalog.coupons.length };
     }
 
@@ -3832,6 +4723,23 @@ tbody tr:hover {
       getFavorites,
       isFavorite,
       toggleFavorite,
+      getWallet,
+      toggleWalletMethod,
+      setWallet,
+      isWalletOnly,
+      setWalletOnly,
+      setSources,
+      getSources,
+      setCandidates,
+      getPendingCandidates,
+      getCandidateById,
+      approveCandidate,
+      discardCandidate,
+      restoreDiscardedCandidates,
+      isLocalDirty,
+      clearLocalDirty,
+      getSyncInfo,
+      applyRemoteCatalog,
       filterCoupons,
       getMetrics,
       exportJSON,
@@ -3847,8 +4755,11 @@ tbody tr:hover {
     parseISODateLocal,
     getCouponStatus,
     suggestDiscountLabel,
+    normalizePaymentMethods,
+    couponMatchesWallet,
     validateCouponFields,
     validateImportPayload,
+    parseCaptionToDraft,
     createMemoryStorage,
     createStore
   };
@@ -3859,8 +4770,9 @@ tbody tr:hover {
   <!-- Inlined: js/app.js -->
   <script>
 /**
- * Crowffers — Controlador de Interfaz (Vista Cliente + Vista Administrador + Modal de Canje)
- * 100% Vanilla JS, compatible con file:// y servidores web (GitHub Pages).
+ * Crowffers — Controlador de Interfaz v1.3
+ * Vista Cliente (colores por categoría + Mi Billetera) + Modal QR/Code 128 +
+ * Vista Admin (Bandeja de Pendientes, Fuentes, Captura Rápida, Validador, CRUD, Sync JSON).
  */
 (function () {
   'use strict';
@@ -3883,14 +4795,18 @@ tbody tr:hover {
       status: '',
       onlyTne: false,
       onlyFavorites: false,
+      onlyWallet: store.isWalletOnly(),
       sortBy: 'recommended'
     },
     adminTableQuery: '',
+    candidatesQuery: '',
     editingId: null,
+    editingCandidateId: null,
     pendingDeleteId: null,
     pendingResetConfirm: false,
     modalCouponId: null,
-    validatorLastCode: ''
+    validatorLastCode: '',
+    lastRemoteCatalog: null
   };
 
   /* =========================================================================
@@ -3952,7 +4868,7 @@ tbody tr:hover {
       el.style.transform = 'translateY(6px)';
       el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
       setTimeout(() => el.remove(), 220);
-    }, 3000);
+    }, 3200);
   }
 
   async function copyToClipboard(text) {
@@ -3961,9 +4877,7 @@ tbody tr:hover {
         await navigator.clipboard.writeText(text);
         return true;
       }
-    } catch (_e) {
-      // Fall back below
-    }
+    } catch (_e) {}
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -4003,6 +4917,76 @@ tbody tr:hover {
   }
 
   /* =========================================================================
+   * Carga en vivo desde el repositorio (GitHub Pages) con fallback offline
+   * ========================================================================= */
+  async function fetchJsonQuiet(relativeUrl) {
+    try {
+      const res = await fetch(relativeUrl, { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  async function syncFromRepository(force) {
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+      if (force) {
+        showToast('Modo archivo local (file://): usa Importar/Exportar JSON para sincronizar.', 'error');
+      }
+      return;
+    }
+
+    const [remoteCatalog, remoteCandidates, remoteSources] = await Promise.all([
+      fetchJsonQuiet('data/cupones.json'),
+      fetchJsonQuiet('data/candidatos.json'),
+      fetchJsonQuiet('data/fuentes.json')
+    ]);
+
+    if (remoteSources && Array.isArray(remoteSources.sources)) {
+      store.setSources(remoteSources.sources);
+    }
+    if (remoteCandidates && Array.isArray(remoteCandidates.candidates)) {
+      store.setCandidates(remoteCandidates.candidates);
+    }
+    if (remoteCatalog) {
+      state.lastRemoteCatalog = remoteCatalog;
+      const applied = store.applyRemoteCatalog(remoteCatalog, { force: Boolean(force) });
+      if (force && applied.ok && applied.applied) {
+        showToast(`Catálogo sincronizado desde el repositorio (${applied.count} cupones).`, 'success');
+      }
+    }
+
+    updateSyncBanner();
+    updatePendingBadges();
+    renderClient();
+    if (state.mode === 'admin') renderAdmin();
+  }
+
+  function updateSyncBanner() {
+    const banner = document.getElementById('syncBanner');
+    const msg = document.getElementById('syncBannerMsg');
+    if (!banner) return;
+    const info = store.getSyncInfo();
+    if (info.localDirty && state.lastRemoteCatalog) {
+      banner.hidden = false;
+      msg.textContent =
+        'Tienes ediciones locales en Admin sin exportar a data/cupones.json. Puedes cargar la versión publicada o exportar tus cambios.';
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  function updatePendingBadges() {
+    const count = store.getPendingCandidates().length;
+    const badge = document.getElementById('adminPendingBadge');
+    if (badge) {
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+    }
+  }
+
+  /* =========================================================================
    * Navegación directa Cliente <-> Administrador (Sin PIN)
    * ========================================================================= */
   function setMode(mode) {
@@ -4023,20 +5007,27 @@ tbody tr:hover {
   }
 
   /* =========================================================================
-   * Renderizado de tarjeta de cupón (reutilizada en Catálogo y Vista Previa)
+   * Renderizado de tarjeta de cupón ("Ticket tintado arriba" por categoría)
    * ========================================================================= */
+  function renderPaymentBadgesHTML(coupon) {
+    const methods = StoreLib.normalizePaymentMethods(coupon.paymentMethods, coupon.requiresStudentId);
+    return methods
+      .filter((m) => m !== 'Abierto')
+      .map((m) => {
+        if (m === 'TNE') return '<span class="badge badge-tne">🎓 TNE</span>';
+        return `<span class="badge badge-payment">💳 ${esc(m)}</span>`;
+      })
+      .join('');
+  }
+
   function buildCouponCardHTML(coupon, statusInfo, options) {
     const opts = options || {};
     const isPreview = Boolean(opts.preview);
     const isFav = !isPreview && store.isFavorite(coupon.id);
     const unavailable = !statusInfo.canRedeem;
-    const soon = statusInfo.status === 'por_vencer';
+    const catSlug = Seed.getCategorySlug(coupon.category);
 
-    const cardClasses = [
-      'coupon-card',
-      unavailable ? 'is-unavailable' : '',
-      soon ? 'is-soon' : ''
-    ]
+    const cardClasses = ['coupon-card', unavailable ? 'is-unavailable' : '']
       .filter(Boolean)
       .join(' ');
 
@@ -4062,16 +5053,19 @@ tbody tr:hover {
 
     const minPurchaseLine =
       coupon.minPurchase > 0
-        ? `<div class="coupon-detail-line"><span>💳</span><span>Compra mín. ${esc(StoreLib.formatCLP(coupon.minPurchase))}</span></div>`
+        ? `<div class="coupon-detail-line"><span>🧾</span><span>Compra mín. ${esc(StoreLib.formatCLP(coupon.minPurchase))}</span></div>`
         : '';
 
     const sourceUrl = safeHref(coupon.sourceUrl);
     const sourceText = coupon.source || coupon.sourceType;
     let sourceLine = '';
     if (sourceText) {
-      const prefix = coupon.sourceType && coupon.source && !coupon.source.toLowerCase().includes(coupon.sourceType.toLowerCase())
-        ? `<span class="source-type-tag">${esc(coupon.sourceType)}:</span> `
-        : '';
+      const prefix =
+        coupon.sourceType &&
+        coupon.source &&
+        !coupon.source.toLowerCase().includes(coupon.sourceType.toLowerCase())
+          ? `<span class="source-type-tag">${esc(coupon.sourceType)}:</span> `
+          : '';
       const labelHTML =
         !isPreview && sourceUrl
           ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceText)} ↗</a>`
@@ -4088,7 +5082,7 @@ tbody tr:hover {
       : `<button class="btn ${unavailable ? '' : 'btn-primary'} btn-sm" type="button" data-action="open" data-id="${esc(coupon.id)}">${unavailable ? 'Ver detalles' : 'Canjear · QR'}</button>`;
 
     return `
-      <article class="${cardClasses}">
+      <article class="${cardClasses}" data-cat-slug="${esc(catSlug)}">
         <div class="coupon-top">
           <div class="coupon-meta-row">
             <span class="coupon-cat">${esc(coupon.category)}</span>
@@ -4107,7 +5101,7 @@ tbody tr:hover {
 
           <div class="tags-row">
             <span class="badge badge-sector">📍 ${esc(coupon.sector)}</span>
-            ${coupon.requiresStudentId ? '<span class="badge badge-tne">🎓 TNE</span>' : ''}
+            ${renderPaymentBadgesHTML(coupon)}
             ${coupon.offerType === 'group' ? `<span class="badge badge-group">👥 ${esc(coupon.groupMinPeople || 3)}+ amigos</span>` : ''}
             ${coupon.featured ? '<span class="badge badge-sector">★ Destacado</span>' : ''}
           </div>
@@ -4135,49 +5129,85 @@ tbody tr:hover {
   }
 
   /* =========================================================================
-   * VISTA CLIENTE: Filtros y Catálogo
+   * VISTA CLIENTE: Categorías por color, Mi Billetera y Filtros
    * ========================================================================= */
   function populateStaticSelects() {
-    // Categorías (chips cliente + select admin)
+    // Categorías (chips con punto de color + select admin)
     const catStrip = document.getElementById('categoryStrip');
     const allCats = [''].concat(Seed.CATEGORIES);
     catStrip.innerHTML = allCats
       .map((cat) => {
         const label = cat || 'Todas las categorías';
-        return `<button class="cat-chip ${state.filters.category === cat ? 'active' : ''}" type="button" data-cat="${esc(cat)}">${esc(label)}</button>`;
+        const dot = cat
+          ? `<span class="cat-dot" data-cat-slug="${esc(Seed.getCategorySlug(cat))}" aria-hidden="true"></span>`
+          : '';
+        return `<button class="cat-chip ${state.filters.category === cat ? 'active' : ''}" type="button" data-cat="${esc(cat)}">${dot}${esc(label)}</button>`;
       })
       .join('');
 
-    const fieldCat = document.getElementById('fieldCategory');
-    fieldCat.innerHTML = Seed.CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    document.getElementById('fieldCategory').innerHTML = Seed.CATEGORIES.map(
+      (c) => `<option value="${esc(c)}">${esc(c)}</option>`
+    ).join('');
 
-    // Sectores (cliente + admin)
-    const filterSector = document.getElementById('filterSectorSelect');
-    const fieldSector = document.getElementById('fieldSector');
-    filterSector.innerHTML =
+    // Sectores
+    document.getElementById('filterSectorSelect').innerHTML =
       '<option value="">Todos los sectores</option>' +
       Seed.SECTORS.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    fieldSector.innerHTML = Seed.SECTORS.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    document.getElementById('fieldSector').innerHTML = Seed.SECTORS.map(
+      (s) => `<option value="${esc(s)}">${esc(s)}</option>`
+    ).join('');
 
-    // Tipos de oferta (cliente + admin)
-    const filterOffer = document.getElementById('filterOfferTypeSelect');
-    const fieldOffer = document.getElementById('fieldOfferType');
-    filterOffer.innerHTML =
+    // Tipos de oferta
+    document.getElementById('filterOfferTypeSelect').innerHTML =
       '<option value="">Todos los tipos de oferta</option>' +
       Seed.OFFER_TYPES.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
-    fieldOffer.innerHTML = Seed.OFFER_TYPES.map(
+    document.getElementById('fieldOfferType').innerHTML = Seed.OFFER_TYPES.map(
       (o) => `<option value="${esc(o.value)}">${esc(o.label)} (${esc(o.hint)})</option>`
     ).join('');
 
-    // Tipos de fuente (cliente + admin)
-    const filterSource = document.getElementById('filterSourceTypeSelect');
-    const fieldSourceType = document.getElementById('fieldSourceType');
-    filterSource.innerHTML =
+    // Tipos de fuente
+    document.getElementById('filterSourceTypeSelect').innerHTML =
       '<option value="">Todas las fuentes</option>' +
       Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    fieldSourceType.innerHTML =
+    document.getElementById('fieldSourceType').innerHTML =
       '<option value="">Sin especificar</option>' +
       Seed.SOURCE_TYPES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+    // Checkboxes de medios de pago en Admin CRUD
+    document.getElementById('fieldPaymentMethodsGroup').innerHTML = Seed.PAYMENT_METHODS.map(
+      (pm) => `
+        <label class="payment-check-label">
+          <input type="checkbox" name="paymentMethod" value="${esc(pm)}" />
+          <span>${esc(pm)}</span>
+        </label>
+      `
+    ).join('');
+  }
+
+  function renderWalletBar() {
+    const selected = store.getWallet();
+    const chipsWrap = document.getElementById('walletChips');
+    chipsWrap.innerHTML = Seed.WALLET_SELECTABLE_METHODS.map((method) => {
+      const isSel = selected.includes(method);
+      return `<button class="wallet-chip ${isSel ? 'selected' : ''}" type="button" data-wallet-method="${esc(method)}" aria-pressed="${isSel}">${isSel ? '✓ ' : ''}${esc(method)}</button>`;
+    }).join('');
+
+    const summary = document.getElementById('walletSummaryLabel');
+    const clearBtn = document.getElementById('walletClearBtn');
+    clearBtn.hidden = selected.length === 0;
+
+    if (selected.length === 0) {
+      summary.textContent = 'Marca tus tarjetas, apps o TNE para filtrar lo que puedes usar';
+    } else if (state.filters.onlyWallet) {
+      summary.textContent = `Filtro activo: cupones abiertos + tus ${selected.length} ${selected.length === 1 ? 'medio' : 'medios'}`;
+    } else {
+      summary.textContent = `${selected.length} seleccionados · Toca "💳 Mi Billetera" arriba para filtrar`;
+    }
+
+    const toggleBtn = document.getElementById('filterWalletOnlyBtn');
+    toggleBtn.textContent = selected.length > 0 ? `💳 Mi Billetera (${selected.length})` : '💳 Mi Billetera';
+    toggleBtn.classList.toggle('active', state.filters.onlyWallet);
+    toggleBtn.setAttribute('aria-pressed', String(state.filters.onlyWallet));
   }
 
   function populateDynamicStoreSelect() {
@@ -4206,7 +5236,8 @@ tbody tr:hover {
         f.sourceType ||
         f.status ||
         f.onlyTne ||
-        f.onlyFavorites
+        f.onlyFavorites ||
+        f.onlyWallet
     );
   }
 
@@ -4236,7 +5267,10 @@ tbody tr:hover {
 
   function renderClient() {
     populateDynamicStoreSelect();
+    renderWalletBar();
     syncClientFilterControls();
+    updateSyncBanner();
+    updatePendingBadges();
 
     const metrics = store.getMetrics();
     document.getElementById('statAvailable').textContent = String(metrics.available);
@@ -4244,7 +5278,6 @@ tbody tr:hover {
     document.getElementById('statSaved').textContent = String(metrics.favoritesCount);
     document.getElementById('topFavoritesCount').textContent = String(metrics.favoritesCount);
 
-    // Banner por vencer
     const banner = document.getElementById('expiringBanner');
     const bannerMsg = document.getElementById('expiringBannerMsg');
     if (metrics.por_vencer > 0 && state.filters.status !== 'por_vencer') {
@@ -4265,6 +5298,7 @@ tbody tr:hover {
     if (state.filters.store) summaryParts.push(state.filters.store);
     if (state.filters.offerType) summaryParts.push(offerTypeLabel(state.filters.offerType));
     if (state.filters.sourceType) summaryParts.push(`Fuente: ${state.filters.sourceType}`);
+    if (state.filters.onlyWallet) summaryParts.push('Mi Billetera');
     if (state.filters.onlyTne) summaryParts.push('Solo TNE');
     if (state.filters.onlyFavorites) summaryParts.push('Guardados');
     if (state.filters.status) summaryParts.push(`Estado: ${state.filters.status.replace('_', ' ')}`);
@@ -4275,7 +5309,7 @@ tbody tr:hover {
       grid.innerHTML = `
         <div class="empty-state">
           <h3>No encontramos cupones con esos filtros</h3>
-          <p>${state.filters.onlyFavorites ? 'Aún no tienes cupones guardados que coincidan con tu búsqueda. Toca el corazón ♡ en cualquier oferta para armar tu ruta.' : 'Prueba ampliando el sector, quitando el filtro TNE o limpiando tu búsqueda.'}</p>
+          <p>${state.filters.onlyFavorites ? 'Aún no tienes cupones guardados que coincidan con tu búsqueda. Toca el corazón ♡ en cualquier oferta para armar tu ruta.' : 'Prueba agregando más medios en Mi Billetera, ampliando el sector o limpiando tus filtros.'}</p>
           <button class="btn btn-primary" type="button" id="emptyClearBtn">Ver todos los cupones</button>
         </div>
       `;
@@ -4300,13 +5334,15 @@ tbody tr:hover {
       status: '',
       onlyTne: false,
       onlyFavorites: false,
+      onlyWallet: false,
       sortBy: 'recommended'
     };
+    store.setWalletOnly(false);
     renderClient();
   }
 
   /* =========================================================================
-   * MODAL DE CANJE (QR + Code 128 + Maps + IG/WhatsApp + Copiar)
+   * MODAL DE CANJE (QR + Code 128 + Maps + IG/WhatsApp + Fuente + Billetera)
    * ========================================================================= */
   function openRedeemModal(couponId) {
     const coupon = store.getCouponById(couponId);
@@ -4331,6 +5367,10 @@ tbody tr:hover {
     const sourceUrl = safeHref(coupon.sourceUrl);
     const sourceDisplay =
       [coupon.sourceType, coupon.source].filter(Boolean).join(' · ') || 'No especificada';
+    const paymentDisplay = StoreLib.normalizePaymentMethods(
+      coupon.paymentMethods,
+      coupon.requiresStudentId
+    ).join(', ');
     const cuposText =
       coupon.maxRedemptions > 0
         ? `${coupon.redemptionCount} usados de ${coupon.maxRedemptions} (${Math.max(0, coupon.maxRedemptions - coupon.redemptionCount)} disp.)`
@@ -4343,7 +5383,7 @@ tbody tr:hover {
           <div class="modal-discount-val">${esc(coupon.discountLabel)}</div>
           <div class="tags-row" style="margin-top:6px;">
             <span class="badge badge-${esc(statusInfo.status)}">${esc(statusInfo.label)}</span>
-            ${coupon.requiresStudentId ? '<span class="badge badge-tne">🎓 Requiere TNE / Credencial U</span>' : ''}
+            ${renderPaymentBadgesHTML(coupon)}
             ${coupon.offerType === 'group' ? `<span class="badge badge-group">👥 Oferta grupal (${esc(coupon.groupMinPeople || 3)}+ personas)</span>` : ''}
           </div>
         </div>
@@ -4381,6 +5421,10 @@ tbody tr:hover {
           <div class="info-cell-val">${esc(coupon.address || channelLabel(coupon.redemptionChannel))}</div>
         </div>
         <div class="info-cell">
+          <div class="info-cell-label">Medio de pago / acceso</div>
+          <div class="info-cell-val">${esc(paymentDisplay)}</div>
+        </div>
+        <div class="info-cell">
           <div class="info-cell-label">Compra mínima</div>
           <div class="info-cell-val">${coupon.minPurchase > 0 ? esc(StoreLib.formatCLP(coupon.minPurchase)) + ' CLP' : 'Sin mínimo de compra'}</div>
         </div>
@@ -4388,11 +5432,11 @@ tbody tr:hover {
           <div class="info-cell-label">Vigencia y cupos</div>
           <div class="info-cell-val">Hasta ${esc(formatDisplayDate(coupon.expiresAt))} · ${esc(cuposText)}</div>
         </div>
-        <div class="info-cell" style="grid-column: 1 / -1;">
-          <div class="info-cell-label">Fuente / Origen del cupón</div>
+        <div class="info-cell">
+          <div class="info-cell-label">Fuente / Origen</div>
           <div class="info-cell-val">
             ${sourceIcon(coupon.sourceType)} ${esc(sourceDisplay)}
-            ${sourceUrl ? ` — <a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver fuente original ↗</a>` : ''}
+            ${sourceUrl ? ` · <a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Abrir ↗</a>` : ''}
           </div>
         </div>
       </div>
@@ -4449,7 +5493,7 @@ tbody tr:hover {
   }
 
   /* =========================================================================
-   * VISTA ADMINISTRADOR: Métricas, Validador, CRUD, Vista Previa y JSON
+   * VISTA ADMINISTRADOR: Métricas, Pendientes, Fuentes, Validador y CRUD
    * ========================================================================= */
   function renderAdmin() {
     const metrics = store.getMetrics();
@@ -4458,19 +5502,110 @@ tbody tr:hover {
     document.getElementById('kpiAvailable').textContent = String(metrics.available);
     document.getElementById('kpiInactiveSub').textContent = `${metrics.inactivo} inactivos`;
     document.getElementById('kpiExpiring').textContent = String(metrics.por_vencer);
+    document.getElementById('kpiPending').textContent = String(metrics.pendingCandidatesCount);
     document.getElementById('kpiRedemptions').textContent = String(metrics.totalRedemptions);
     document.getElementById('kpiExpiredSub').textContent = `${metrics.agotado} agotados · ${metrics.vencido} vencidos`;
     document.getElementById('topFavoritesCount').textContent = String(metrics.favoritesCount);
+    updatePendingBadges();
+    updateSyncBanner();
 
-    // Datalist para validador
     const dl = document.getElementById('couponCodesDatalist');
     dl.innerHTML = store
       .getCoupons()
       .map((c) => `<option value="${esc(c.code)}">${esc(c.store)} — ${esc(c.title)}</option>`)
       .join('');
 
+    renderCandidatesInbox();
+    renderSourcesList();
     renderAdminTable();
     renderLivePreview();
+  }
+
+  function renderCandidatesInbox() {
+    const allPending = store.getPendingCandidates();
+    document.getElementById('candidatesCountTitle').textContent = String(allPending.length);
+
+    const q = state.candidatesQuery.trim().toLowerCase();
+    const list = allPending.filter((c) => {
+      if (!q) return true;
+      return `${c.store} ${c.title} ${c.code} ${c.category} ${c.sector} ${c.source} ${(c.paymentMethods || []).join(' ')}`
+        .toLowerCase()
+        .includes(q);
+    });
+
+    const grid = document.getElementById('candidatesGrid');
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="padding:26px 18px;">
+          <h3 style="font-size:15px;">${allPending.length === 0 ? 'Bandeja al día: sin cupones pendientes' : 'Sin coincidencias en pendientes'}</h3>
+          <p style="margin-bottom:0;">${allPending.length === 0 ? 'Los nuevos hallazgos de GitHub Actions (data/candidatos.json) aparecerán aquí para tu aprobación.' : 'Prueba con otro término de búsqueda.'}</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((c) => {
+        const catSlug = Seed.getCategorySlug(c.category);
+        const srcUrl = safeHref(c.sourceUrl);
+        return `
+          <article class="candidate-card" data-cat-slug="${esc(catSlug)}">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="coupon-cat">${esc(c.category)}</span>
+                <span style="font-size:12px; font-weight:800; color:var(--primary);">${esc(c.discountLabel)}</span>
+              </div>
+              <div style="font-size:14.5px; font-weight:700; line-height:1.3;">${esc(c.store)} — ${esc(c.title)}</div>
+              <div class="tags-row">
+                <span class="badge badge-sector">📍 ${esc(c.sector)}</span>
+                ${renderPaymentBadgesHTML(c)}
+              </div>
+              <div style="font-size:12px; color:var(--muted);">
+                🕒 ${esc(c.validSchedule || 'Consultar horario')} · 📅 Hasta ${esc(formatDisplayDate(c.expiresAt))}
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary);">
+                ${sourceIcon(c.sourceType)} ${esc(c.source || c.sourceType || 'Fuente')}
+                ${srcUrl ? ` · <a class="source-link" href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">Ver fuente ↗</a>` : ''}
+              </div>
+              ${c.notes ? `<div style="font-size:12px; color:var(--muted);">${esc(c.notes.slice(0, 150))}${c.notes.length > 150 ? '…' : ''}</div>` : ''}
+            </div>
+            <div class="candidate-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-cand-action="approve" data-id="${esc(c.id)}">✓ Aprobar</button>
+              <button class="btn btn-sm" type="button" data-cand-action="edit" data-id="${esc(c.id)}">✎ Editar</button>
+              <button class="btn btn-sm btn-danger" type="button" data-cand-action="discard" data-id="${esc(c.id)}">✕ Descartar</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function renderSourcesList() {
+    const wrap = document.getElementById('sourcesList');
+    const sources = store.getSources();
+    wrap.innerHTML = sources
+      .map((s) => {
+        const href = safeHref(s.url);
+        const modeBadge =
+          s.mode === 'auto'
+            ? '<span class="badge badge-activo">Auto · Actions</span>'
+            : '<span class="badge badge-sector">Watchlist</span>';
+        return `
+          <div class="source-item">
+            <div class="source-item-head">
+              <strong>${esc(s.name)}</strong>
+              ${modeBadge}
+            </div>
+            <div style="color:var(--muted); font-size:11.5px;">${esc(s.group || '')}${s.regionScope ? ' · ' + esc(s.regionScope) : ''}</div>
+            ${s.notes ? `<div style="color:var(--text-secondary); font-size:12px;">${esc(s.notes)}</div>` : ''}
+            <div style="margin-top:auto; padding-top:4px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:var(--muted);">${s.lastStatus ? esc(s.lastStatus) : 'Configurada'}</span>
+              ${href ? `<a class="source-link" style="font-size:12px;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir fuente ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
   }
 
   function runValidatorCheck(rawCode) {
@@ -4507,7 +5642,7 @@ tbody tr:hover {
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>${res.valid ? '✓ Cupón válido' : '✗ No canjeable'}</strong>
           <span class="badge badge-${esc(res.statusInfo.status)}">${esc(res.statusInfo.label)}</span>
-          ${c.requiresStudentId ? '<span class="badge badge-tne">🎓 Solicitar TNE</span>' : ''}
+          ${renderPaymentBadgesHTML(c)}
         </div>
         <div style="font-size:14px; font-weight:700; margin-top:6px;">
           ${esc(c.store)} — ${esc(c.title)} (${esc(c.discountLabel)})
@@ -4543,11 +5678,28 @@ tbody tr:hover {
   }
 
   /* --- Formulario CRUD + Vista previa en vivo --- */
+  function readSelectedPaymentMethodsFromForm() {
+    const checked = Array.from(
+      document.querySelectorAll('#fieldPaymentMethodsGroup input[type="checkbox"]:checked')
+    ).map((cb) => cb.value);
+    const reqTne = document.getElementById('fieldRequiresStudentId').checked;
+    return StoreLib.normalizePaymentMethods(checked, reqTne);
+  }
+
+  function setPaymentMethodsInForm(methods, requiresStudentId) {
+    const norm = StoreLib.normalizePaymentMethods(methods, requiresStudentId);
+    document.querySelectorAll('#fieldPaymentMethodsGroup input[type="checkbox"]').forEach((cb) => {
+      cb.checked = norm.includes(cb.value);
+    });
+    document.getElementById('fieldRequiresStudentId').checked = norm.includes('TNE');
+  }
+
   function readFormDraft() {
     const offerType = document.getElementById('fieldOfferType').value;
     const discountValueRaw = document.getElementById('fieldDiscountValue').value;
     const groupMinRaw = document.getElementById('fieldGroupMinPeople').value;
     const manualLabel = document.getElementById('fieldDiscountLabel').value.trim();
+    const paymentMethods = readSelectedPaymentMethodsFromForm();
 
     return {
       id: document.getElementById('fieldId').value || 'preview',
@@ -4567,6 +5719,8 @@ tbody tr:hover {
         ),
       groupMinPeople: offerType === 'group' && groupMinRaw ? Number(groupMinRaw) : null,
       minPurchase: Number(document.getElementById('fieldMinPurchase').value) || 0,
+      paymentMethods,
+      requiresStudentId: paymentMethods.includes('TNE'),
       redemptionChannel: document.getElementById('fieldChannel').value,
       expiresAt: document.getElementById('fieldExpiresAt').value || Seed.addDaysISO(new Date(), 30),
       validSchedule: document.getElementById('fieldValidSchedule').value.trim(),
@@ -4580,7 +5734,6 @@ tbody tr:hover {
       source: document.getElementById('fieldSource').value.trim(),
       sourceUrl: document.getElementById('fieldSourceUrl').value.trim(),
       notes: document.getElementById('fieldNotes').value.trim(),
-      requiresStudentId: document.getElementById('fieldRequiresStudentId').checked,
       active: document.getElementById('fieldActive').checked,
       featured: document.getElementById('fieldFeatured').checked
     };
@@ -4613,13 +5766,16 @@ tbody tr:hover {
 
   function resetCouponForm() {
     state.editingId = null;
+    state.editingCandidateId = null;
     document.getElementById('couponForm').reset();
     document.getElementById('fieldId').value = '';
+    document.getElementById('fieldCandidateId').value = '';
     document.getElementById('fieldExpiresAt').value = Seed.addDaysISO(new Date(), 30);
     document.getElementById('fieldMaxRedemptions').value = '50';
     document.getElementById('fieldRedemptionCount').value = '0';
     document.getElementById('fieldMinPurchase').value = '0';
     document.getElementById('fieldActive').checked = true;
+    setPaymentMethodsInForm(['Abierto'], false);
     document.getElementById('editorHeading').textContent = 'Crear nuevo cupón';
     document.getElementById('saveCouponBtn').textContent = 'Guardar cupón';
     document.getElementById('newCouponResetBtn').hidden = true;
@@ -4627,23 +5783,24 @@ tbody tr:hover {
     renderLivePreview();
   }
 
-  function loadCouponIntoForm(id) {
-    const c = store.getCouponById(id);
-    if (!c) return;
-    state.editingId = c.id;
-    document.getElementById('fieldId').value = c.id;
-    document.getElementById('fieldCode').value = c.code;
-    document.getElementById('fieldStore').value = c.store;
-    document.getElementById('fieldTitle').value = c.title;
-    document.getElementById('fieldCategory').value = c.category;
-    document.getElementById('fieldSector').value = c.sector;
-    document.getElementById('fieldOfferType').value = c.offerType;
+  function fillFormFromData(c, modeOpts) {
+    const opts = modeOpts || {};
+    state.editingId = opts.editingId || null;
+    state.editingCandidateId = opts.candidateId || null;
+    document.getElementById('fieldId').value = opts.editingId || '';
+    document.getElementById('fieldCandidateId').value = opts.candidateId || '';
+    document.getElementById('fieldCode').value = c.code || '';
+    document.getElementById('fieldStore').value = c.store || '';
+    document.getElementById('fieldTitle').value = c.title || '';
+    document.getElementById('fieldCategory').value = c.category || Seed.CATEGORIES[0];
+    document.getElementById('fieldSector').value = c.sector || Seed.SECTORS[0];
+    document.getElementById('fieldOfferType').value = c.offerType || 'percentage';
     document.getElementById('fieldDiscountValue').value = c.discountValue != null ? c.discountValue : '';
     document.getElementById('fieldDiscountLabel').value = c.discountLabel || '';
     document.getElementById('fieldGroupMinPeople').value = c.groupMinPeople != null ? c.groupMinPeople : '';
     document.getElementById('fieldMinPurchase').value = c.minPurchase || 0;
     document.getElementById('fieldChannel').value = c.redemptionChannel || 'presencial';
-    document.getElementById('fieldExpiresAt').value = c.expiresAt || '';
+    document.getElementById('fieldExpiresAt').value = c.expiresAt || Seed.addDaysISO(new Date(), 30);
     document.getElementById('fieldValidSchedule').value = c.validSchedule || '';
     document.getElementById('fieldMaxRedemptions').value = c.maxRedemptions || 0;
     document.getElementById('fieldRedemptionCount').value = c.redemptionCount || 0;
@@ -4655,16 +5812,28 @@ tbody tr:hover {
     document.getElementById('fieldSource').value = c.source || '';
     document.getElementById('fieldSourceUrl').value = c.sourceUrl || '';
     document.getElementById('fieldNotes').value = c.notes || '';
-    document.getElementById('fieldRequiresStudentId').checked = Boolean(c.requiresStudentId);
+    setPaymentMethodsInForm(c.paymentMethods, Boolean(c.requiresStudentId));
     document.getElementById('fieldActive').checked = c.active !== false;
     document.getElementById('fieldFeatured').checked = Boolean(c.featured);
 
-    document.getElementById('editorHeading').textContent = `Editando cupón: ${c.code}`;
-    document.getElementById('saveCouponBtn').textContent = 'Actualizar cupón';
+    document.getElementById('editorHeading').textContent =
+      opts.heading || (opts.editingId ? `Editando cupón: ${c.code}` : 'Revisando candidato');
+    document.getElementById('saveCouponBtn').textContent =
+      opts.submitLabel || (opts.editingId ? 'Actualizar cupón' : 'Aprobar y guardar cupón');
     document.getElementById('newCouponResetBtn').hidden = false;
     hideFormError();
     renderLivePreview();
     document.getElementById('editorHeading').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function loadCouponIntoForm(id) {
+    const c = store.getCouponById(id);
+    if (!c) return;
+    fillFormFromData(c, {
+      editingId: c.id,
+      heading: `Editando cupón: ${c.code}`,
+      submitLabel: 'Actualizar cupón'
+    });
   }
 
   function showFormError(msg) {
@@ -4686,9 +5855,14 @@ tbody tr:hover {
     const draft = readFormDraft();
     draft.code = StoreLib.normalizeCode(rawCode);
 
-    const res = state.editingId
-      ? store.updateCoupon(state.editingId, draft)
-      : store.createCoupon(draft);
+    let res;
+    if (state.editingId) {
+      res = store.updateCoupon(state.editingId, draft);
+    } else if (state.editingCandidateId) {
+      res = store.approveCandidate(state.editingCandidateId, draft);
+    } else {
+      res = store.createCoupon(draft);
+    }
 
     if (!res.ok) {
       showFormError(res.error);
@@ -4699,7 +5873,9 @@ tbody tr:hover {
     showToast(
       state.editingId
         ? `Cupón ${res.coupon.code} actualizado correctamente.`
-        : `Cupón ${res.coupon.code} creado correctamente.`,
+        : state.editingCandidateId
+          ? `Candidato ${res.coupon.code} aprobado y publicado en tu catálogo.`
+          : `Cupón ${res.coupon.code} creado correctamente.`,
       'success'
     );
     resetCouponForm();
@@ -4712,7 +5888,7 @@ tbody tr:hover {
     const soonDays = store.getCatalog().settings.expiringSoonDays;
     const rows = store.getCoupons().filter((c) => {
       if (!q) return true;
-      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category} ${c.sourceType} ${c.source}`
+      return `${c.code} ${c.store} ${c.title} ${c.sector} ${c.category} ${c.sourceType} ${c.source} ${(c.paymentMethods || []).join(' ')}`
         .toLowerCase()
         .includes(q);
     });
@@ -4728,13 +5904,16 @@ tbody tr:hover {
         const cupos = c.maxRedemptions > 0 ? `${c.redemptionCount}/${c.maxRedemptions}` : `${c.redemptionCount}/∞`;
         const isPendingDel = state.pendingDeleteId === c.id;
         const sourceSummary = [c.sourceType, c.source].filter(Boolean).join(' · ');
+        const paySummary = StoreLib.normalizePaymentMethods(c.paymentMethods, c.requiresStudentId).join(', ');
         return `
           <tr>
             <td><span class="code-chip">${esc(c.code)}</span></td>
             <td>
               <strong>${esc(c.store)}</strong>
               <div style="color:var(--muted); font-size:12.5px;">${esc(c.title)}</div>
-              ${sourceSummary ? `<div style="color:var(--text-secondary); font-size:11.5px; margin-top:2px;">${sourceIcon(c.sourceType)} ${esc(sourceSummary)}</div>` : ''}
+              <div style="color:var(--text-secondary); font-size:11.5px; margin-top:2px;">
+                💳 ${esc(paySummary)}${sourceSummary ? ` · ${sourceIcon(c.sourceType)} ${esc(sourceSummary)}` : ''}
+              </div>
             </td>
             <td>${esc(c.sector)}</td>
             <td>
@@ -4793,7 +5972,6 @@ tbody tr:hover {
    * Enlace de eventos
    * ========================================================================= */
   function bindEvents() {
-    // Selector Cliente / Admin
     document.querySelectorAll('.mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => setMode(btn.dataset.mode));
     });
@@ -4814,7 +5992,12 @@ tbody tr:hover {
       applyTheme(dark ? 'light' : 'dark');
     });
 
-    // Filtros Cliente
+    // Banner sync
+    document.getElementById('syncApplyRemoteBtn').addEventListener('click', () => syncFromRepository(true));
+    document.getElementById('syncExportLocalBtn').addEventListener('click', handleExportJSON);
+    document.getElementById('syncFromRepoBtn').addEventListener('click', () => syncFromRepository(true));
+
+    // Filtros Cliente + Mi Billetera
     document.getElementById('clientSearchInput').addEventListener('input', (e) => {
       state.filters.query = e.target.value;
       renderClient();
@@ -4824,6 +6007,35 @@ tbody tr:hover {
       const chip = e.target.closest('.cat-chip');
       if (!chip) return;
       state.filters.category = chip.dataset.cat;
+      renderClient();
+    });
+
+    document.getElementById('walletChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-wallet-method]');
+      if (!chip) return;
+      const beforeLen = store.getWallet().length;
+      const updated = store.toggleWalletMethod(chip.dataset.walletMethod);
+      // Si el usuario marca su primera tarjeta, activamos automáticamente el filtro Mi Billetera
+      if (beforeLen === 0 && updated.length > 0 && !state.filters.onlyWallet) {
+        state.filters.onlyWallet = true;
+        store.setWalletOnly(true);
+      } else if (updated.length === 0 && state.filters.onlyWallet) {
+        state.filters.onlyWallet = false;
+        store.setWalletOnly(false);
+      }
+      renderClient();
+    });
+
+    document.getElementById('walletClearBtn').addEventListener('click', () => {
+      store.setWallet([]);
+      state.filters.onlyWallet = false;
+      store.setWalletOnly(false);
+      renderClient();
+    });
+
+    document.getElementById('filterWalletOnlyBtn').addEventListener('click', () => {
+      state.filters.onlyWallet = !state.filters.onlyWallet;
+      store.setWalletOnly(state.filters.onlyWallet);
       renderClient();
     });
 
@@ -4874,7 +6086,7 @@ tbody tr:hover {
       renderClient();
     });
 
-    // Acciones en tarjetas de cupones
+    // Tarjetas Cliente
     document.getElementById('couponGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -4897,6 +6109,68 @@ tbody tr:hover {
       if (e.key === 'Escape' && state.modalCouponId) closeRedeemModal();
     });
 
+    // Bandeja de Pendientes
+    document.getElementById('candidatesSearchInput').addEventListener('input', (e) => {
+      state.candidatesQuery = e.target.value;
+      renderCandidatesInbox();
+    });
+
+    document.getElementById('restoreDiscardedBtn').addEventListener('click', () => {
+      store.restoreDiscardedCandidates();
+      renderAdmin();
+      showToast('Candidatos descartados restaurados en la bandeja.');
+    });
+
+    document.getElementById('candidatesGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cand-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.candAction;
+
+      if (action === 'approve') {
+        const res = store.approveCandidate(id);
+        if (!res.ok) {
+          showToast(res.error, 'error');
+          return;
+        }
+        showToast(`¡${res.coupon.store} (${res.coupon.code}) aprobado y agregado al catálogo!`, 'success');
+        renderAdmin();
+      } else if (action === 'edit') {
+        const cand = store.getCandidateById(id);
+        if (!cand) return;
+        fillFormFromData(cand, {
+          candidateId: cand.id,
+          heading: `Revisando candidato: ${cand.store}`,
+          submitLabel: 'Aprobar y guardar cupón'
+        });
+      } else if (action === 'discard') {
+        store.discardCandidate(id);
+        showToast('Candidato descartado.');
+        renderAdmin();
+      }
+    });
+
+    // Captura rápida de Instagram / WhatsApp
+    document.getElementById('quickCaptureParseBtn').addEventListener('click', () => {
+      const text = document.getElementById('quickCaptureText').value.trim();
+      const url = document.getElementById('quickCaptureUrl').value.trim();
+      if (!text) {
+        showToast('Pega primero el texto de la publicación o promoción.', 'error');
+        return;
+      }
+      const draft = StoreLib.parseCaptionToDraft(text, url);
+      fillFormFromData(draft, {
+        heading: 'Borrador extraído (Captura rápida)',
+        submitLabel: 'Guardar cupón extraído'
+      });
+      showToast('Datos extraídos al formulario. Revisa y guarda el cupón.', 'success');
+    });
+
+    document.getElementById('quickCaptureClearBtn').addEventListener('click', () => {
+      document.getElementById('quickCaptureText').value = '';
+      document.getElementById('quickCaptureUrl').value = '';
+    });
+
     // Validador Admin
     document.getElementById('validatorForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -4907,6 +6181,26 @@ tbody tr:hover {
       document.getElementById('validatorCodeInput').value = '';
       state.validatorLastCode = '';
       document.getElementById('validatorResult').hidden = true;
+    });
+
+    // Sincronizar checkbox TNE con el grupo de medios de pago
+    document.getElementById('fieldPaymentMethodsGroup').addEventListener('change', (e) => {
+      const cb = e.target;
+      if (cb.type !== 'checkbox') return;
+      if (cb.value === 'TNE') {
+        document.getElementById('fieldRequiresStudentId').checked = cb.checked;
+      }
+      if (cb.value !== 'Abierto' && cb.checked) {
+        const openCb = document.querySelector('#fieldPaymentMethodsGroup input[value="Abierto"]');
+        if (openCb) openCb.checked = false;
+      }
+      renderLivePreview();
+    });
+
+    document.getElementById('fieldRequiresStudentId').addEventListener('change', (e) => {
+      const tneCb = document.querySelector('#fieldPaymentMethodsGroup input[value="TNE"]');
+      if (tneCb) tneCb.checked = e.target.checked;
+      renderLivePreview();
     });
 
     // CRUD Form
@@ -5000,11 +6294,20 @@ tbody tr:hover {
    * Arranque
    * ========================================================================= */
   function init() {
+    if (Array.isArray(window.CROWFFERS_EMBEDDED_SOURCES)) {
+      store.setSources(window.CROWFFERS_EMBEDDED_SOURCES);
+    }
+    if (Array.isArray(window.CROWFFERS_EMBEDDED_CANDIDATES)) {
+      store.setCandidates(window.CROWFFERS_EMBEDDED_CANDIDATES);
+    }
+
     initTheme();
     populateStaticSelects();
     resetCouponForm();
     bindEvents();
     renderClient();
+    // Carga silenciosa en vivo si estamos sobre HTTP/HTTPS (GitHub Pages)
+    syncFromRepository(false);
   }
 
   if (document.readyState === 'loading') {
