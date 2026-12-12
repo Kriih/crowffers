@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-04T00:00:00Z",
+  "updatedAt": "2026-12-12T05:28:41.854Z",
   "sources": [
     {
       "id": "bancochile-sabores",
@@ -10,11 +10,15 @@
       "parser": "bancochile_sabores",
       "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Banco de Chile / FAN"],
+      "defaultPaymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "defaultSector": "Viña Centro",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Descuentos por día en restaurantes y cadenas de comida presentes en Valparaíso y Viña del Mar."
+      "notes": "Descuentos por día en restaurantes y cadenas de comida presentes en Valparaíso y Viña del Mar.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "descuentosrata-cupones",
@@ -25,11 +29,15 @@
       "url": "https://descuentosrata.com/cupones",
       "fallbackUrl": "https://descuentosrata.com/guata",
       "sourceType": "Comunidad",
-      "defaultPaymentMethods": ["Abierto"],
+      "defaultPaymentMethods": [
+        "Abierto"
+      ],
       "defaultSector": "Online / Delivery",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Red comunitaria chilena de cupones, delivery y ofertas de comida."
+      "notes": "Red comunitaria chilena de cupones, delivery y ofertas de comida.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "manual_review (HTTP 403)"
     },
     {
       "id": "chocale-rss",
@@ -39,11 +47,15 @@
       "parser": "chocale_rss",
       "url": "https://chocale.cl/feed/",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Abierto"],
+      "defaultPaymentMethods": [
+        "Abierto"
+      ],
       "defaultSector": "Online / Delivery",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Artículos mensuales con descuentos en delivery (PedidosYa, Rappi), restaurantes y tarjetas en Chile."
+      "notes": "Artículos mensuales con descuentos en delivery (PedidosYa, Rappi), restaurantes y tarjetas en Chile.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "entel-beneficios",
@@ -53,11 +65,15 @@
       "parser": "html_generic",
       "url": "https://www.entel.cl/beneficios",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Entel"],
+      "defaultPaymentMethods": [
+        "Entel"
+      ],
       "defaultSector": "Viña Centro",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Descuentos en Cinemark (Mall Marina / Espacio Urbano), comida rápida y bebidas."
+      "notes": "Descuentos en Cinemark (Mall Marina / Espacio Urbano), comida rápida y bebidas.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "mach-beneficios",
@@ -67,11 +83,15 @@
       "parser": "html_generic",
       "url": "https://www.machbank.cl/beneficios",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["MACH"],
+      "defaultPaymentMethods": [
+        "MACH"
+      ],
       "defaultSector": "Online / Delivery",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Cashback y descuentos en PedidosYa, locales y comercios para estudiantes."
+      "notes": "Cashback y descuentos en PedidosYa, locales y comercios para estudiantes.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "tenpo-beneficios",
@@ -81,11 +101,15 @@
       "parser": "html_generic",
       "url": "https://www.tenpo.cl/beneficios",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Tenpo"],
+      "defaultPaymentMethods": [
+        "Tenpo"
+      ],
       "defaultSector": "Online / Delivery",
       "regionScope": "Nacional / V Región",
       "enabled": true,
-      "notes": "Devoluciones y descuentos en comida, delivery y comercios en Chile."
+      "notes": "Devoluciones y descuentos en comida, delivery y comercios en Chile.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "bancoestado-beneficios",
@@ -95,7 +119,9 @@
       "parser": "manual_watchlist",
       "url": "https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["BancoEstado"],
+      "defaultPaymentMethods": [
+        "BancoEstado"
+      ],
       "defaultSector": "Viña Centro",
       "regionScope": "Nacional / V Región",
       "enabled": true,
@@ -109,7 +135,9 @@
       "parser": "manual_watchlist",
       "url": "https://banco.santander.cl/beneficios",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Santander"],
+      "defaultPaymentMethods": [
+        "Santander"
+      ],
       "defaultSector": "Viña Centro",
       "regionScope": "Nacional / V Región",
       "enabled": true,
@@ -123,11 +151,15 @@
       "parser": "cuponatic_valpo",
       "url": "https://www.cuponatic.com/descuentos/panoramas/1",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["Abierto"],
+      "defaultPaymentMethods": [
+        "Abierto"
+      ],
       "defaultSector": "Plan / Bellavista",
       "regionScope": "Valparaíso / Viña del Mar",
       "enabled": true,
-      "notes": "Filtra automáticamente ofertas que mencionan Valparaíso, Viña del Mar, Reñaca o Concón."
+      "notes": "Filtra automáticamente ofertas que mencionan Valparaíso, Viña del Mar, Reñaca o Concón.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "ok"
     },
     {
       "id": "pucv-convenios",
@@ -137,11 +169,15 @@
       "parser": "html_generic",
       "url": "https://vrafpucv.cl/beneficios/convenios/",
       "sourceType": "Convenio directo",
-      "defaultPaymentMethods": ["TNE"],
+      "defaultPaymentMethods": [
+        "TNE"
+      ],
       "defaultSector": "Plan / Bellavista",
       "regionScope": "Valparaíso / Viña del Mar",
       "enabled": true,
-      "notes": "Convenios locales en Valparaíso y Viña del Mar para la comunidad universitaria."
+      "notes": "Convenios locales en Valparaíso y Viña del Mar para la comunidad universitaria.",
+      "lastCheckedAt": "2026-12-12T05:28:41.854Z",
+      "lastStatus": "manual_review (HTTP 403)"
     },
     {
       "id": "insomnia-condell",
@@ -151,7 +187,9 @@
       "parser": "manual_watchlist",
       "url": "https://www.passline.com/sitio/insomnia-teatro-condell",
       "sourceType": "Web oficial",
-      "defaultPaymentMethods": ["TNE"],
+      "defaultPaymentMethods": [
+        "TNE"
+      ],
       "defaultSector": "Plan / Bellavista",
       "regionScope": "Valparaíso",
       "enabled": true,
@@ -165,7 +203,9 @@
       "parser": "manual_watchlist",
       "url": "https://www.instagram.com/explore/tags/valparaiso/",
       "sourceType": "Instagram",
-      "defaultPaymentMethods": ["Abierto"],
+      "defaultPaymentMethods": [
+        "Abierto"
+      ],
       "defaultSector": "Cerro Alegre",
       "regionScope": "Valparaíso / Viña del Mar",
       "enabled": true,
@@ -179,7 +219,9 @@
       "parser": "manual_watchlist",
       "url": "https://github.com/Kriih/crowffers/issues/new?template=proponer-cupon.yml",
       "sourceType": "Comunidad",
-      "defaultPaymentMethods": ["Abierto"],
+      "defaultPaymentMethods": [
+        "Abierto"
+      ],
       "defaultSector": "Plan / Bellavista",
       "regionScope": "Valparaíso / Viña del Mar",
       "enabled": true,

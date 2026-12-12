@@ -1,17 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-04T23:35:00Z",
-  "lastRunReport": [
-    { "id": "bancochile-sabores", "name": "Banco de Chile — Big 5 / Beneficios", "status": "ok", "found": 5 },
-    { "id": "entel-beneficios", "name": "Club Entel — Beneficios", "status": "ok", "found": 3 },
-    { "id": "bancoestado-beneficios", "name": "BancoEstado — Bieeeneficios / BOLD", "status": "ok", "found": 2 },
-    { "id": "liderbci-descuentos", "name": "Lider Bci — Descuentos", "status": "ok", "found": 2 },
-    { "id": "wom-beneficios", "name": "WOM — Beneficios", "status": "ok", "found": 2 },
-    { "id": "pedidosya-bancos", "name": "PedidosYa — Santander / BCI", "status": "ok", "found": 2 },
-    { "id": "mach-tenpo-mpago", "name": "MACHBANK / Tenpo / Mercado Pago", "status": "ok", "found": 3 },
-    { "id": "cmr-falabella", "name": "Banco Falabella / CMR", "status": "ok", "found": 1 },
-    { "id": "valpo-vina-tne", "name": "Valpo / Viña Local (Baburizza, JBN, Fonck)", "status": "ok", "found": 3 }
-  ],
+  "updatedAt": "2026-12-12T05:28:41.854Z",
   "candidates": [
     {
       "id": "cand-001",
@@ -26,7 +15,9 @@
       "groupMinPeople": null,
       "minPurchase": 3000,
       "requiresStudentId": false,
-      "paymentMethods": ["Lider BCI"],
+      "paymentMethods": [
+        "Lider BCI"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Miércoles · Horario de local",
       "address": "Locales Burger King en Viña del Mar (Mall Marina / Espacio Urbano) y Valparaíso",
@@ -57,7 +48,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Santander"],
+      "paymentMethods": [
+        "Santander"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Miércoles · Todo el día en App PedidosYa",
       "address": "Delivery en Valparaíso, Viña del Mar y Reñaca vía App PedidosYa",
@@ -88,7 +81,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["MACH"],
+      "paymentMethods": [
+        "MACH"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Todos los días · En restaurantes seleccionados",
       "address": "Delivery en Valparaíso, Viña del Mar y Reñaca vía web/app adherida",
@@ -119,7 +114,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Tenpo"],
+      "paymentMethods": [
+        "Tenpo"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Viernes · Horario de local vía App Copec",
       "address": "Estaciones Pronto Copec con Sbarro en Viña del Mar y Valparaíso",
@@ -150,7 +147,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Martes · Online, App y presencial",
       "address": "Locales Domino's Pizza en Viña del Mar, Reñaca y Valparaíso + delivery",
@@ -181,7 +180,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Miércoles · En tótems de local y por la app",
       "address": "Locales en Valparaíso (Paseo Ross / Av. Pedro Montt) y Viña del Mar (Mall Marina)",
@@ -212,7 +213,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Entel"],
+      "paymentMethods": [
+        "Entel"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Martes y miércoles · Horario de local",
       "address": "Locales Starbucks en Viña del Mar (Mall Marina, Av. Libertad) y Valparaíso",
@@ -243,7 +246,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Lunes y miércoles · Presencial y online",
       "address": "Locales Dunkin' en Viña del Mar (Mall Marina / Espacio Urbano) y Valparaíso",
@@ -274,7 +279,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Lunes · Horario de local",
       "address": "OAKBERRY Viña del Mar (Mall Marina / zona centro)",
@@ -305,7 +312,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Entel"],
+      "paymentMethods": [
+        "Entel"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Todos los días ($3.600 lun-mié · $4.300 jue-dom)",
       "address": "Cinemark Mall Marina y Cinemark Espacio Urbano 15 Norte, Viña del Mar",
@@ -336,7 +345,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["WOM"],
+      "paymentMethods": [
+        "WOM"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Todos los días · Hasta 4 entradas por código",
       "address": "Cinépolis Valparaíso (Mall Paseo Ross, Av. Argentina 51) y todo Chile",
@@ -367,7 +378,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Lider BCI"],
+      "paymentMethods": [
+        "Lider BCI"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Jueves a domingo · 2 cupones al mes",
       "address": "Cinépolis Valparaíso (Mall Paseo Ross, Av. Argentina 51) y todo Chile",
@@ -398,7 +411,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": true,
-      "paymentMethods": ["TNE"],
+      "paymentMethods": [
+        "TNE"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Martes a domingo · 10:00 a 18:00 hrs",
       "address": "Paseo Yugoslavo 176, Cerro Alegre, Valparaíso",
@@ -429,7 +444,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": true,
-      "paymentMethods": ["TNE"],
+      "paymentMethods": [
+        "TNE"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Lun-vie 09:00-17:30 · Sáb-dom y festivos 09:00-18:00",
       "address": "Camino El Olivar 305, Sector El Salto, Viña del Mar",
@@ -460,7 +477,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Abierto"],
+      "paymentMethods": [
+        "Abierto"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Primer domingo de cada mes · 10:00 a 14:00 hrs",
       "address": "4 Norte 784, esquina 1 Oriente, Viña del Mar",
@@ -491,7 +510,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Entel"],
+      "paymentMethods": [
+        "Entel"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Todos los días · En ecocitex.cl y tiendas",
       "address": "Compra online en www.ecocitex.cl con despacho a V Región",
@@ -522,7 +543,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["BancoEstado"],
+      "paymentMethods": [
+        "BancoEstado"
+      ],
       "redemptionChannel": "presencial",
       "validSchedule": "Sábados 5 y 12 de diciembre 2026 · Horario de mall",
       "address": "BOLD Mall Marina Arauco, Av. Libertad 1348, Viña del Mar",
@@ -553,7 +576,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Miércoles a viernes · Online en adidas.cl/alianza",
       "address": "Tienda online adidas.cl/alianza con despacho a Valparaíso y Viña del Mar",
@@ -584,7 +609,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Banco de Chile / FAN"],
+      "paymentMethods": [
+        "Banco de Chile / FAN"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Todos los días · Online y sedes adheridas (incl. Montemar)",
       "address": "Sportlife Sede Montemar (sector Reñaca / Concón) y sedes adheridas",
@@ -615,7 +642,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["CMR Falabella"],
+      "paymentMethods": [
+        "CMR Falabella"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Lunes · Reservas en App easycancha",
       "address": "Club de Tenis Concón y clubes adheridos en V Región vía App easycancha",
@@ -646,7 +675,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["BancoEstado"],
+      "paymentMethods": [
+        "BancoEstado"
+      ],
       "redemptionChannel": "ambos",
       "validSchedule": "Jueves (03 al 31 de diciembre 2026) · Tiendas y web",
       "address": "Casaideas Mall Marina Arauco, Viña del Mar y casaideas.cl",
@@ -677,7 +708,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["BCI"],
+      "paymentMethods": [
+        "BCI"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Todos los días · En categoría Mercados",
       "address": "PedidosYa Market y supermercados con despacho en Valparaíso y Viña del Mar",
@@ -708,7 +741,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["Mercado Pago"],
+      "paymentMethods": [
+        "Mercado Pago"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Todos los días · Pedidos vía LipiApp MiCilindro",
       "address": "Despacho a domicilio en Valparaíso, Viña del Mar y V Región",
@@ -739,7 +774,9 @@
       "groupMinPeople": null,
       "minPurchase": 0,
       "requiresStudentId": false,
-      "paymentMethods": ["WOM"],
+      "paymentMethods": [
+        "WOM"
+      ],
       "redemptionChannel": "online",
       "validSchedule": "Todos los días · Vigencia 01/12/2026 al 30/12/2026",
       "address": "Terminales de Valparaíso y Viña del Mar · Compra vía App FlixBus",
@@ -756,6 +793,86 @@
       "active": true,
       "featured": false,
       "notes": "Obtener código único en App WOM e ingresarlo antes de pagar en la App FlixBus. Máximo 3 códigos por cliente al mes (1 por compra). Válido para compras del 01/12/2026 al 30/12/2026 y viajes con salida hasta el 31/12/2026."
+    }
+  ],
+  "lastRunReport": [
+    {
+      "id": "bancochile-sabores",
+      "name": "Banco de Chile — Sabores",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "descuentosrata-cupones",
+      "name": "Descuentos Rata — Cupones y Guata",
+      "status": "error: HTTP 403",
+      "found": 0
+    },
+    {
+      "id": "chocale-rss",
+      "name": "Chócale — Guías de Descuentos (RSS)",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "entel-beneficios",
+      "name": "Club Entel — Beneficios",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "mach-beneficios",
+      "name": "MACHBANK — Beneficios y Cashback",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "tenpo-beneficios",
+      "name": "Tenpo — Beneficios Mastercard",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "bancoestado-beneficios",
+      "name": "BancoEstado — Todosuma / Bieeeneficios",
+      "status": "watchlist",
+      "found": 0
+    },
+    {
+      "id": "santander-bci-cmr",
+      "name": "Santander / BCI / CMR Falabella",
+      "status": "watchlist",
+      "found": 0
+    },
+    {
+      "id": "cuponatic-valpo",
+      "name": "Cuponatic — Panoramas y Gastronomía V Región",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "id": "pucv-convenios",
+      "name": "PUCV — Convenios y Beneficios",
+      "status": "error: HTTP 403",
+      "found": 0
+    },
+    {
+      "id": "insomnia-condell",
+      "name": "Insomnia Teatro Condell — Cartelera",
+      "status": "watchlist",
+      "found": 0
+    },
+    {
+      "id": "instagram-picadas-valpo",
+      "name": "Watchlist Instagram — Picadas y Cafés Valpo/Viña",
+      "status": "watchlist",
+      "found": 0
+    },
+    {
+      "id": "comunidad-github-issues",
+      "name": "Aportes Comunidad Crowffers (GitHub Issues)",
+      "status": "watchlist",
+      "found": 0
     }
   ]
 }
